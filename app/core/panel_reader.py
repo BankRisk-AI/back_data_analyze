@@ -10,7 +10,10 @@ import hashlib
 import json
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
 from typing import Any, Sequence
+
+import yaml
 
 INDICATORS = (
     "cet1_ratio", "tier1_ratio", "total_capital_ratio", "leverage_ratio", "npl_ratio",
@@ -18,6 +21,27 @@ INDICATORS = (
     "loan_growth_yoy", "npl_delta_qoq", "cet1_delta_qoq", "min_headroom",
 )
 SPECIALIST_FLAG = "specialist_institution"
+
+PANEL_CONFIG = "panel.yaml"
+
+
+def _break(root: str | Path, key: str) -> date:
+    path = Path(root) / PANEL_CONFIG
+    cfg = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    if key not in cfg:
+        raise KeyError(f"{key} missing in {path}")
+    return date.fromisoformat(str(cfg[key]))
+
+
+def npl_series_break(root: str | Path = "config") -> date:
+    """NPL series break date from `<root>/panel.yaml` (key `npl_series_break`, required)."""
+    return _break(root, "npl_series_break")
+
+
+def loan_series_break(root: str | Path = "config") -> date:
+    """Loans series break date from `<root>/panel.yaml` (key `loan_series_break`, required)."""
+    return _break(root, "loan_series_break")
+
 
 PANEL_QUERY = f"""SELECT p.bank_id, v.period_end, p.version_id, p.flags, {", ".join("p." + c for c in INDICATORS)}
     FROM panel_row p JOIN dataset_version v USING (version_id)

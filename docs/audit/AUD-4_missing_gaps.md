@@ -46,3 +46,11 @@ The `scripts/analyses/*` changes were not made by this investigation (the owner'
 3. **Capital ratios 2016-12 (3 banks) and 2025-03 (5 banks)**: source gaps, no fix. Rows are kept.
 4. **ROE flags**: a missing profit (numerator) now sets `numerator_missing`; a missing/zero CET1 amount (denominator) keeps `denominator_missing`; both flags when both are missing. Values unchanged. `numerator_missing` added to `FLAG_NAMES` and `docs/design/panel_design.md`.
 5. The configuration hash stored in the panel provenance changes once (`config/ml.yaml` is hashed); no value changes.
+
+## Decisions (AUD-4c)
+
+1. **One source for series breaks, owned by the panel**: `npl_series_break` and `loan_series_break` moved from `config/ml.yaml` to `config/panel.yaml` (same values and comments). `app/core/panel.py` reads only that file; both keys required (`KeyError` otherwise). `eba_ml` gets the NPL break through `app.core.panel_reader.npl_series_break()`; it no longer reads it from `ml.yaml`, and there is no default date any more.
+2. Quarterly loan growth uses the loan break too (`ctx.loan_break`); the NPL `series_break` flag in `_npl_ratio` uses the NPL break (`ctx.npl_break`). No hardcoded break date remains in `core/panel.py`.
+3. **`npl_delta_qoq`** is NULL + `series_break` flag when the quarter pair crosses the NPL break (same rule as the other changes). Before, a delta across the break was computed from two NPL definitions. Rows changed: see the AUD-4c report in the task output.
+4. Remaining hardcoded NPL break: `app/modules/eba_rules/domain/rule_evaluation.py:14` (`BREAK_PERIOD = date(2020, 6, 30)`) is still a separate constant in the rules module (open item: make it read `npl_series_break()`).
+5. The configuration hash in the panel provenance changes once (`config/panel.yaml` added, `ml.yaml` changed).

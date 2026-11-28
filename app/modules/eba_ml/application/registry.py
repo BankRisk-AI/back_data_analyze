@@ -7,11 +7,11 @@ import json
 import platform
 import subprocess
 import tempfile
-from datetime import date
 from pathlib import Path
 
 import numpy as np
 
+from app.core.panel_reader import npl_series_break
 from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
 from app.modules.eba_rules.public import regulatory_levels
 
@@ -140,7 +140,7 @@ def update_t3_shap_model_cards(
     dataset_obj = build_dataset(conn, result["grid"], robustness=True)
     r0_levels = regulatory_levels()
     horizon = cfg.get("horizon_months", 12)
-    npl_break = date.fromisoformat(cfg.get("npl_series_break", "2020-06-30"))
+    npl_break = npl_series_break()
     y_full, included, _ = build_labels(
         dataset_obj["rows"], result["label"], 0.95, horizon, r0_levels, npl_break)
     pred_idx = np.flatnonzero(included)
@@ -308,7 +308,7 @@ def import_t3_primary_experiment(
         dataset_obj = build_dataset(conn, grid, robustness=True)
         r0_levels = regulatory_levels()
         horizon_months = cfg.get("horizon_months", 12)
-        npl_break = date.fromisoformat(cfg.get("npl_series_break", "2020-06-30"))
+        npl_break = npl_series_break()
         y_full, included, _ = build_labels(
             dataset_obj["rows"], label, tail_quantile, horizon_months, r0_levels, npl_break)
         pred_idx = np.flatnonzero(included)

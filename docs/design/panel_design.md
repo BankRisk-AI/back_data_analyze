@@ -68,6 +68,16 @@ full bank coverage from 201612 onward: 201412 105; 201506 105; 201612 132;
 fully-loaded leverage where available, or exclude the feature until 2017;
 the first preserves information and exposes the gap.
 
+### Series breaks (one source)
+
+`config/panel.yaml` holds `npl_series_break` and `loan_series_break` (both required, no default; the
+panel builder reads only this file). Core exposes them as `app.core.panel_reader.npl_series_break()` /
+`loan_series_break()`; `eba_ml` takes the NPL break from there (label evaluability), so ML and the panel
+share one source. Rules: see AUD-4 (open item). The panel uses them as follows: `loan_growth_yoy` and
+`loan_growth_qoq` are NULL + `series_break` when the comparison crosses the loan break and carry the flag
+before it; `npl_ratio` carries `series_break` before the NPL break; `npl_delta_qoq` is NULL +
+`series_break` when the comparison crosses the NPL break. The break moves with the file, not with code.
+
 ### `npl_ratio`
 
 Use master `2520603`, “Gross carrying amount on Loans and advances (including

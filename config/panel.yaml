@@ -1,0 +1,9 @@
+# Panel series breaks: the only source for the panel builder (app/core/panel.py), the rules and ML.
+# Read through app.core.panel_reader (npl_series_break / loan_series_break); both keys are required.
+
+# NPL series break date — E3 changes spanning this date are not evaluable
+npl_series_break: "2020-06-30"
+
+# Loans series break date — FINREP 2020 template changed the loans definition (AUD-4: median yoy
+# across the break about -9% vs +1.5..+5% nearby); loan_growth_yoy across it is NULL + series_break
+loan_series_break: "2020-06-30"

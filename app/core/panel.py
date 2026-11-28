@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 from psycopg2.extras import Json
 
+from app.core.panel_reader import loan_series_break, npl_series_break  # noqa: F401  (re-exported)
 from app.core.hooks import PanelRebuilt, run_after_panel_rebuild
 from app.core.specialists import specialist_leis
 
@@ -63,7 +64,7 @@ def growth_rate(current, prior):
 
 def is_quarter_pair(current_period, prior_period, prior_frequency):
     return (
-        current_period >= __import__("datetime").date(2018, 12, 1)
+        current_period >= date(2018, 12, 1)
         and prior_frequency == "quarterly"
         and _month_key(prior_period) == _subtract_months(current_period, 3)
     )
@@ -89,14 +90,6 @@ def hhi(values: list[float]) -> float | None:
     if total <= 0:
         return None
     return sum((value / total) ** 2 for value in positive)
-
-
-def loan_series_break(root: Path) -> date:
-    """Loans series break date from `<root>/ml.yaml` (key `loan_series_break`, required)."""
-    cfg = yaml.safe_load((root / "ml.yaml").read_text(encoding="utf-8")) or {}
-    if "loan_series_break" not in cfg:
-        raise KeyError(f"loan_series_break missing in {root / 'ml.yaml'}")
-    return date.fromisoformat(str(cfg["loan_series_break"]))
 
 
 def _config_hash(root: Path) -> str:
@@ -166,6 +159,7 @@ class PanelContext:
     edition: dict[int, str]
     bank_leis: dict[int, str]
     loan_break: date
+    npl_break: date
 
 
 @dataclass
@@ -197,7 +191,7 @@ def _active_versions(cur) -> list[tuple]:
     return cur.fetchall()
 
 
-def _context(cur, versions: list[tuple], loan_break: date) -> PanelContext:
+def _context(cur, versions: list[tuple], loan_break: date, npl_break: date) -> PanelContext:
     cur.execute("SELECT bank_id, lei FROM bank")
     return PanelContext(
         version_ids=[row[0] for row in versions],
@@ -205,7 +199,7 @@ def _context(cur, versions: list[tuple], loan_break: date) -> PanelContext:
         year={row[0]: row[2] for row in versions},
         edition={row[0]: row[4] for row in versions},
         bank_leis={bank_id: lei.strip() for bank_id, lei in cur.fetchall()},
-        loan_break=loan_break)
+        loan_break=loan_break, npl_break=npl_break)
 
 
 def _base_rows(cur, ctx: PanelContext, crosswalk_leis: dict, specialists: set) -> list[dict]:
@@ -293,8 +287,9 @@ def _total_loans(row: dict, key: tuple, facts: FactIndex) -> list:
     return [x for x in facts.loans.get(key, []) if all((x[i] or "0") == "0" for i in (4, 5, 6, 7, 8))]
 
 
-def _npl_ratio(row: dict, total_loans: list, period: date, year: int, dimension_codes, edition: str) -> None:
-    """NPL = 'Non Performing' / 'No breakdown' loans; flags the series break before 2020-06-30."""
+def _npl_ratio(row: dict, total_loans: list, period: date, year: int, dimension_codes, edition: str,
+               npl_break: date) -> None:
+    """NPL = 'Non Performing' / 'No breakdown' loans; flags the series break before `npl_break`."""
     total_codes = dimension_codes(edition, "Perf_status", "No breakdown")
     npl_codes = dimension_codes(edition, "Perf_status", "Non Performing", exact=True)
     denom = sum(x[3] or 0 for x in total_loans if x[9] in total_codes)
@@ -304,7 +299,7 @@ def _npl_ratio(row: dict, total_loans: list, period: date, year: int, dimension_
         _add_flag(row["_flags"], "npl_ratio", "template_gap" if row["npl_ratio"] is None else "series_break")
     elif row["npl_ratio"] is None:
         _add_flag(row["_flags"], "npl_ratio", "invalid_denominator")
-    elif period < date(2020, 6, 30):
+    elif period < npl_break:
         _add_flag(row["_flags"], "npl_ratio", "series_break")
 
 
@@ -368,7 +363,7 @@ def _own_features(rows: list[dict], ctx: PanelContext, facts: FactIndex, dimensi
         row["frequency"] = "semi_annual" if period <= date(2018, 6, 30) else "quarterly"
         _capital_ratios(row, key, facts)
         total_loans = _total_loans(row, key, facts)
-        _npl_ratio(row, total_loans, period, year, dimension_codes, edition)
+        _npl_ratio(row, total_loans, period, year, dimension_codes, edition, ctx.npl_break)
         _stage2_share(row, facts.stage.get(key, []), period, edition, dimension_codes)
         _roe(row, key, period.month, facts)
         total_codes = dimension_codes(edition, "Perf_status", "No breakdown")
@@ -377,11 +372,10 @@ def _own_features(rows: list[dict], ctx: PanelContext, facts: FactIndex, dimensi
 
 
 def _growth_features(rows: list[dict], ctx: PanelContext) -> None:
-    """QoQ/YoY growth and deltas through the continuity key; NULL + series_break across 2020-06-30."""
+    """QoQ/YoY growth and deltas through the continuity key; NULL + series_break across the configured breaks."""
     ordered = sorted(rows, key=lambda x: (x["continuity_key"], ctx.period[x["version_id"]]))
     by_period = {(row["continuity_key"], (ctx.period[row["version_id"]].year,
                                           ctx.period[row["version_id"]].month)): row for row in rows}
-    break_period = date(2020, 6, 30)
     previous: dict[str, dict] = {}
     for row in ordered:
         bank, period = row["continuity_key"], ctx.period[row["version_id"]]
@@ -389,23 +383,30 @@ def _growth_features(rows: list[dict], ctx: PanelContext) -> None:
         immediate = prior if (prior and is_quarter_pair(
             period, ctx.period[prior["version_id"]], prior["frequency"])) else None
         annual_prior = by_period.get((bank, _subtract_months(period, 12)))
-        _quarterly_changes(row, immediate, period, break_period, ctx)
+        _quarterly_changes(row, immediate, period, ctx)
         _yearly_growth(row, annual_prior, period, ctx)
         previous[bank] = row
 
 
-def _quarterly_changes(row: dict, immediate, period: date, break_period: date, ctx: PanelContext) -> None:
-    crosses = immediate and crosses_series_break(period, ctx.period[immediate["version_id"]], break_period)
+def _quarterly_changes(row: dict, immediate, period: date, ctx: PanelContext) -> None:
+    prior_period = ctx.period[immediate["version_id"]] if immediate else None
+    loan_crosses = bool(immediate) and crosses_series_break(period, prior_period, ctx.loan_break)
+    npl_crosses = bool(immediate) and crosses_series_break(period, prior_period, ctx.npl_break)
     if immediate and row["frequency"] == "quarterly":
-        if crosses:
+        if loan_crosses:
             row["loan_growth_qoq"] = None
             _add_flag(row["_flags"], "loan_growth_qoq", "series_break")
         else:
             row["loan_growth_qoq"] = growth_rate(row["_loan"], immediate["_loan"])
-            if period < break_period:
+            if period < ctx.loan_break:
                 _add_flag(row["_flags"], "loan_growth_qoq", "series_break")
-        row["npl_delta_qoq"] = (row["npl_ratio"] - immediate["npl_ratio"]
-                                if row["npl_ratio"] is not None and immediate["npl_ratio"] is not None else None)
+        if npl_crosses:
+            row["npl_delta_qoq"] = None
+            row["_flags"].setdefault("npl_delta_qoq", [])   # delta is not an outlier-checked feature
+            _add_flag(row["_flags"], "npl_delta_qoq", "series_break")
+        else:
+            row["npl_delta_qoq"] = (row["npl_ratio"] - immediate["npl_ratio"]
+                                    if row["npl_ratio"] is not None and immediate["npl_ratio"] is not None else None)
         row["cet1_delta_qoq"] = (row["cet1_ratio"] - immediate["cet1_ratio"]
                                  if row["cet1_ratio"] is not None and immediate["cet1_ratio"] is not None else None)
     else:
@@ -462,7 +463,7 @@ def compute_panel(cur, dimensions_root: str | Path = "config/dimensions",
     if not versions:
         return None
     root = Path(dictionary_root)
-    ctx = _context(cur, versions, loan_series_break(root))
+    ctx = _context(cur, versions, loan_series_break(root), npl_series_break(root))
     rows = _base_rows(cur, ctx, _approved_crosswalks(root), specialist_leis(root))
     facts, _ = _load_facts(cur, ctx.version_ids)
     _own_features(rows, ctx, facts, Path(dimensions_root))
