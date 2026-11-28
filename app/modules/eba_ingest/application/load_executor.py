@@ -54,12 +54,12 @@ def _decision_condition(decision: DataDecision, columns: list[str], cur):
     for column, value in values.items():
         if column not in columns:
             raise LoadError(f"data decision {decision.id} references missing column {column}")
-        parts.append(sql.SQL("btrim({}) = %s").format(sql.Identifier(column)))
+        parts.append(sql.SQL("btrim(s.{}) = %s").format(sql.Identifier(column)))   # alias s: also used in the insert join
         params.append(value)
     if decision.action == "keep_amount":
         if "amount" not in columns or decision.amount is None:
             raise LoadError(f"data decision {decision.id} requires an amount")
-        parts.append(sql.SQL("btrim(amount) = %s").format(sql.Identifier("amount")))
+        parts.append(sql.SQL("btrim(s.amount) = %s"))
         params.append(decision.amount)
     return sql.SQL(" AND ").join(parts), params
 
@@ -185,7 +185,7 @@ def _match_decisions(cur, plan: LoadPlan):
             if not {"lei_code", "period", "item", *decision.dimensions}.issubset(plan.staging_columns[fid]):
                 continue
             condition, params = _decision_condition(decision, plan.staging_columns[fid], cur)
-            cur.execute(sql.SQL("SELECT count(*) FROM {} WHERE ").format(staging_identifier(fid)) + condition, params)
+            cur.execute(sql.SQL("SELECT count(*) FROM {} s WHERE ").format(staging_identifier(fid)) + condition, params)
             count = cur.fetchone()[0]
             if count == 0:
                 continue
@@ -236,19 +236,9 @@ def _create_temp_tables(cur) -> None:
         indicator_id integer NOT NULL, PRIMARY KEY (file_group, item, label)) ON COMMIT DROP""")
 
 
-def _file_exclusions(cur, plan: LoadPlan, fid: int, typ: str, decision_exclusions: dict):
-    """(SQL fragment ' AND NOT (...)', params) excluding the rows named by this file's data decisions."""
+def _file_exclusions(decision_exclusions: dict, fid: int):
+    """(SQL fragment ' AND NOT (...)', params) excluding the rows named by THIS file's own owner decisions."""
     exclusions = decision_exclusions.get(fid, [])
-    if not exclusions:
-        for decision in load_data_decisions():
-            if decision.file_type != typ:
-                continue
-            if not {"lei_code", "period", "item", *decision.dimensions}.issubset(plan.staging_columns[fid]):
-                continue
-            condition, params = _decision_condition(decision, plan.staging_columns[fid], cur)
-            cur.execute(sql.SQL("SELECT count(*) FROM {} WHERE ").format(staging_identifier(fid)) + condition, params)
-            if cur.fetchone()[0] == 2 and decision.action == "exclude":
-                exclusions.append((condition, params))
     if not exclusions:
         return sql.SQL(""), []
     fragment = sql.SQL(" AND NOT (") + sql.SQL(" OR ").join(
@@ -358,15 +348,16 @@ def _resolve_items(cur, plan: LoadPlan, fid: int, typ: str, table, non_aggregate
 
 def _refuse_conflicting_amounts(cur, plan: LoadPlan, fid: int, typ: str, table, non_aggregate: str,
                                 exclusion_sql, exclusion_params: list) -> list[str]:
-    """Same identity with different amounts (except tr_cre) refuses the load; returns the duplicate key columns."""
+    """Same identity with different amounts refuses the load (all file types, AUD-3: no value is ever picked
+    between conflicting copies; an owner exclusion of this file removes them first). Returns the duplicate key columns."""
     columns = plan.staging_columns[fid]
     duplicate_key = [c for c in columns if c not in DUPLICATE_IGNORED]
     conflict_key = [c for c in duplicate_key if c != "amount"]
     conflict_columns = sql.SQL(", ").join(sql.Identifier(c) for c in conflict_key)
-    if "amount" in columns and conflict_key and typ != "tr_cre":
+    if "amount" in columns and conflict_key:
         cur.execute(sql.SQL("""
             SELECT count(*) FROM (
-                SELECT {} FROM {} WHERE NOT {} {} GROUP BY {}
+                SELECT {} FROM {} s WHERE NOT {} {} GROUP BY {}
                 HAVING count(DISTINCT CASE WHEN btrim(amount) ~ %s
                                            THEN btrim(amount)::numeric::text ELSE btrim(amount) END) > 1
             ) conflicts
@@ -417,8 +408,12 @@ def _insert_facts(cur, plan: LoadPlan, fid: int, typ: str, name: str, table, ver
     duplicate_order = sql.SQL(", ").join(
         sql.SQL(f"CASE WHEN btrim(s.amount) ~ '{NUMBER_REGEX}' THEN btrim(s.amount)::numeric::text ELSE btrim(s.amount) END")
         if c == "amount" else sql.SQL("btrim(s.{})").format(sql.Identifier(c)) for c in duplicate_key)
-    source = sql.SQL("(SELECT DISTINCT ON ({}) s.* FROM {} s ORDER BY {}, s.ctid) s").format(
-        duplicate_order, table, duplicate_order)
+    # Identical-amount copies: the kept copy is the first by (footnote, source row/column/sheet), then file order.
+    tie_break = sql.SQL(", ").join(sql.SQL("btrim(s.{}) NULLS LAST").format(sql.Identifier(c))
+                                   for c in ("footnote", "row", "column", "sheet") if c in plan.staging_columns[fid])
+    tie_break = (tie_break + sql.SQL(", ")) if tie_break.as_string(cur) else sql.SQL("")
+    source = sql.SQL("(SELECT DISTINCT ON ({}) s.* FROM {} s ORDER BY {}, {}s.ctid) s").format(
+        duplicate_order, table, duplicate_order, tie_break)
     prior_loaded, prior_amount = _version_totals(cur, typ, versions)
     cur.execute("SET LOCAL enable_nestloop = off")
     cur.execute(sql.SQL("""
@@ -430,7 +425,7 @@ def _insert_facts(cur, plan: LoadPlan, fid: int, typ: str, name: str, table, ver
         JOIN tmp_load_banks tb ON tb.lei = btrim(s.lei_code)
         JOIN tmp_load_items ti
           ON ti.file_group = {} AND ti.item = coalesce(btrim(s.item), '') AND ti.label = coalesce({}, '')
-        WHERE NOT {}
+        WHERE NOT {}{}
         ON CONFLICT DO NOTHING
     """).format(sql.Identifier(TARGET_TABLES[typ]), sql.SQL(", ").join(map(sql.Identifier, fields)),
                 sql.SQL(", ").join(sql.SQL(expression) for expression in expressions), source,
@@ -480,12 +475,9 @@ def _load(cur, import_id: int, emit):
     _merge_metadata_banks(cur, plan.paths.get("TR_Metadata", ""))
     _create_temp_tables(cur)
     non_aggregate = aggregate_rows_predicate()
-    for fid, typ, _ in plan.data:
-        exclusion_sql, exclusion_params = _file_exclusions(cur, plan, fid, typ, decision_exclusions)
+    for fid, _typ, _ in plan.data:
         _register_banks(cur, staging_identifier(fid), non_aggregate)
     timings["bank_resolution"] = round(time.perf_counter() - started, 2)
-    # KNOWN DEFECT (AUD-2 finding, behaviour preserved): the exclusions of the LAST data file are the ones
-    # applied to every file in the insert loop below (they were a loop variable of the bank loop).
     started = time.perf_counter()
     cur.execute("SELECT indicator_id, std_code FROM indicator")
     indicator_cache = {code: indicator_id for indicator_id, code in cur.fetchall()}
@@ -497,6 +489,7 @@ def _load(cur, import_id: int, emit):
         table = staging_identifier(fid)
         _create_versions(cur, table, name, versions, import_id, non_aggregate, emit)
         _resolve_items(cur, plan, fid, typ, table, non_aggregate, indicator_cache, resolution)
+        exclusion_sql, exclusion_params = _file_exclusions(decision_exclusions, fid)   # AUD-3: per file
         _insert_facts(cur, plan, fid, typ, name, table, versions, non_aggregate,
                       exclusion_sql, exclusion_params, quality, emit)
     timings["fact_inserts"] = round(time.perf_counter() - started, 2)

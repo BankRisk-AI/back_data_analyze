@@ -92,6 +92,15 @@ def _application_database(url: str):
             os.environ["DATABASE_URL"] = previous
 
 
+def _empty_test_database(cur) -> None:
+    """Leave eba_test without application rows (everything except the migration ledger)."""
+    cur.execute("SELECT tablename FROM pg_tables WHERE schemaname = %s AND tablename <> 'schema_migrations'", (SCHEMA,))
+    tables = [name for (name,) in cur.fetchall()]
+    if tables:
+        cur.execute(sql.SQL("TRUNCATE {} RESTART IDENTITY CASCADE").format(
+            sql.SQL(", ").join(sql.Identifier(name) for name in tables)))
+
+
 @pytest.fixture()
 def db(database_url, tmp_path):
     """Clean application data and temporary storage for one test (cursor, connection, paths)."""
@@ -106,6 +115,11 @@ def db(database_url, tmp_path):
     helper = SimpleNamespace(cur=cur, conn=conn, database_url=database_url, storage=str(tmp_path / "storage"),
                              dir=tmp_path, schema=SCHEMA)
     with _application_database(database_url):
-        yield helper
+        try:
+            yield helper
+        finally:
+            _empty_test_database(cur)                 # AUD-3: no rows left in eba_test after a test
+            cur.execute("DROP SCHEMA IF EXISTS staging CASCADE")
+            cur.execute("CREATE SCHEMA staging")
     cur.close()
     conn.close()

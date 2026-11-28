@@ -9,9 +9,16 @@ from __future__ import annotations
 import calendar
 from dataclasses import dataclass
 from datetime import date
+from functools import lru_cache
 from typing import Any
 
-BREAK_PERIOD = date(2020, 6, 30)   # NPL series break (definition change), thesis §3.2
+from app.core.panel_reader import npl_series_break
+
+
+@lru_cache(maxsize=1)
+def npl_break() -> date:
+    """NPL series break (definition change, thesis §3.2): the one source is config/panel.yaml."""
+    return npl_series_break()
 
 
 @dataclass
@@ -101,7 +108,7 @@ def _trend(rule: dict, row: dict, value, flags: list[str], index: PanelIndex) ->
     prior = index.by_key.get((row["bank_id"], prior_period)) if prior_period else None
     prior_value = prior.get(feature) if prior else None
     not_evaluated = value is None or prior_value is None
-    if prior and feature == "npl_ratio" and prior_period < BREAK_PERIOD <= row["period"]:
+    if prior and feature == "npl_ratio" and prior_period < npl_break() <= row["period"]:
         not_evaluated = True
         flags = sorted(set(flags + row_flags(prior, feature) + ["series_break"]))
     if not_evaluated:
@@ -116,7 +123,7 @@ def _persistence(rule: dict, row: dict, value, flags: list[str], index: PanelInd
     prior = index.by_key.get((row["bank_id"], prior_period))
     values = [prior.get(feature) if prior else None, value]
     not_evaluated = prior is None or any(v is None for v in values)
-    if feature == "npl_ratio" and prior and prior_period < BREAK_PERIOD <= row["period"]:
+    if feature == "npl_ratio" and prior and prior_period < npl_break() <= row["period"]:
         not_evaluated = True
         flags = sorted(set(flags + ["series_break"]))
     triggered = (not not_evaluated) and all(_condition(v, rule) for v in values)

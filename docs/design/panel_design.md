@@ -271,8 +271,16 @@ version and must rebuild all affected rows plus every dependent growth row.
 
 ## Feature flags
 
+The complete list is `FLAG_NAMES` in `app/core/panel.py`:
 `missing_in_source`, `invalid_denominator`, `not_applicable_before_ifrs9`,
 `template_gap`, `not_reported_this_period`, `fiscal_year_assumed`,
 `denominator_missing`, `numerator_missing`, `fiscal_year_mismatch`, `no_prior_period`,
-`bank_entry_exit`, `lei_change`, `identity_crosswalk`, `missing_sector`,
-`outlier`, `extreme_growth`, `implausible_value`, `specialist_institution`.
+`bank_entry_exit`, `lei_change`, `identity_crosswalk`, `group_crosswalk`, `missing_sector`,
+`outlier`, `extreme_growth`, `implausible_value`, `specialist_institution`, `series_break`.
+
+- `series_break`: the value is on the old definition (before the break date of its feature in
+  `config/panel.yaml`), or the change/growth compares two definitions and is NULL
+  (`loan_growth_*`, `npl_delta_qoq`).
+- `group_crosswalk`: the bank continues under an approved group crosswalk (`config/bank_crosswalk.yaml`).
+- `specialist_institution`: the bank is in `config/specialist_institutions.yaml`; the capital
+  ratios are flagged, not changed.
