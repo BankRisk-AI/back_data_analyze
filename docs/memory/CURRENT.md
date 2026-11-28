@@ -4,6 +4,9 @@
 Stage R-1 complete (2026-11-25): structural refactor. `app/` = API, worker, services, domain; all terminal commands in `scripts/` (see `scripts/README.md`); thesis hypotheses in `scripts/hypotheses/` (`python -m scripts.hypotheses.main --run <dir> [--quick]`). `python -m app` only has `serve` and `worker`. Behaviour unchanged: golden (a) hypotheses on T3_primary identical; golden (b) retrain in `data/ml/R1_golden` is verified with `python -m scripts.ml.compare_runs data/ml/T3_primary data/ml/R1_golden` (log: R1 background run).
 Previous: T-4c (test suite cannot touch prod; DATABASE_URL locked to eba_test). 110 unit tests pass.
 
+## PROD-1 (2026-11-28)
+Prod `eba` restored from `/home/enigma/backups/eba_prod_20261128_115140.dump` after the 2020S reload corrupted bank metadata/versions; verified identical to the pre-reload snapshot. Failed copy kept as DB `eba_failed_reload_20261128`. Next: fix importer (no bank-metadata merge, no active-version flip on reload) before any 2020S re-import. See `docs/audit/PROD-1_rebuild.md`.
+
 ## AUD-4
 Missing-value audit (read-only): leverage 2015-12/2016-06 absent from the 2016 edition files; yoy 2020-06…2021-03 NULL by the series-break guard in `core/panel.py:403` (median −9 % across the break); 2016-12 and 2025-03 gaps are source gaps. See `docs/audit/AUD-4_missing_gaps.md`. AUD-4b done: `loan_series_break` (required). AUD-4c done (2026-11-28): both breaks now in `config/panel.yaml` (read via `core/panel_reader.py:npl_series_break/loan_series_break`; eba_ml uses the same; panel build roots need `panel.yaml`); quarterly loan growth uses the loan break; `npl_delta_qoq` NULL + series_break across the NPL break (119 rows, 12 more flag-only).; ROE sets `numerator_missing` / `denominator_missing`. Values identical (eba_test check). Prod panel not rebuilt (flags change on next rebuild).
 
