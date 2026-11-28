@@ -273,8 +273,12 @@ def _register_banks(cur, table, non_aggregate: str) -> None:
     """).format(table, sql.SQL(non_aggregate)))
 
 
-def _create_versions(cur, table, name: str, versions: dict, import_id: int, non_aggregate: str, emit) -> None:
-    """One dataset_version per (year, quarter) of the file; the previous active version of that quarter is deactivated."""
+def _create_versions(cur, table, name: str, versions: dict, import_id: int, non_aggregate: str, emit,
+                     replaces_import: int | None = None, superseded: list | None = None) -> None:
+    """One dataset_version per (year, quarter) of the file; the previous active version of that quarter is deactivated.
+
+    This is the only place where a load supersedes versions. A reload (`replaces_import`) may only supersede versions
+    of the import it replaces (same edition, same periods); a version of any other import stops the load."""
     cur.execute(sql.SQL("SELECT DISTINCT btrim(period) FROM {} WHERE NOT {}").format(table, sql.SQL(non_aggregate)))
     for period in [row[0] or "" for row in cur.fetchall()]:
         if not re.fullmatch(r"\d{6}", period):
@@ -284,10 +288,15 @@ def _create_versions(cur, table, name: str, versions: dict, import_id: int, non_
         if key in versions:
             continue
         emit(f"creating version {year} Q{key[1]}", 25)
-        cur.execute("SELECT version_id FROM dataset_version WHERE year=%s AND quarter=%s AND is_active FOR UPDATE", key)
+        cur.execute("SELECT version_id, import_id FROM dataset_version WHERE year=%s AND quarter=%s AND is_active FOR UPDATE", key)
         old = cur.fetchone()
         if old:
-            cur.execute("UPDATE dataset_version SET is_active=false WHERE version_id=%s", old)
+            if replaces_import is not None and old[1] != replaces_import:
+                raise LoadError(f"reload of import {replaces_import} would supersede the active version {old[0]} "
+                                f"of import {old[1]} ({key[0]} Q{key[1]})")
+            cur.execute("UPDATE dataset_version SET is_active=false WHERE version_id=%s", (old[0],))   # the supersede
+            if superseded is not None:
+                superseded.append(old[0])
         cur.execute("SELECT COALESCE(max(version_no),0)+1 FROM dataset_version WHERE year=%s AND quarter=%s", key)
         version_no = cur.fetchone()[0]
         cur.execute("""INSERT INTO dataset_version(year,quarter,period_end,import_id,version_no,is_active,quality)
@@ -458,6 +467,23 @@ def _post_checks(cur, import_id: int, versions: dict, quality: dict) -> None:
             raise LoadError(f"load-mismatch in {report['file']}")
 
 
+def _reload_request(cur, import_id: int) -> dict | None:
+    """The reload registered with this import at upload (decision_log 'reload_request'), or None."""
+    cur.execute("SELECT detail FROM decision_log WHERE import_id = %s AND step = 'reload_request' "
+                "ORDER BY log_id DESC LIMIT 1", (import_id,))
+    row = cur.fetchone()
+    return row[0] if row else None
+
+
+def _audit_reload(cur, import_id: int, head, reload: dict, superseded: list[int], created: list[int]) -> None:
+    """One audit_log entry per reload: edition, user, reason, file hashes, old (superseded) and new version ids."""
+    cur.execute("INSERT INTO audit_log(user_id, action, entity, entity_id, detail) VALUES (%s,'reload_edition','import_batch',%s,%s)",
+                (head[2], str(import_id), Json({
+                    "edition": reload["edition"], "user_id": head[2], "reason": reload["reason"],
+                    "replaces_import": reload["replaces_import"], "file_sha256": reload["file_sha256"],
+                    "old_version_ids": sorted(superseded), "new_version_ids": sorted(created)})))
+
+
 def _load(cur, import_id: int, emit):
     """Load one validated import into the fact tables (recipe); returns (version ids, timings).
 
@@ -482,12 +508,15 @@ def _load(cur, import_id: int, emit):
     cur.execute("SELECT indicator_id, std_code FROM indicator")
     indicator_cache = {code: indicator_id for indicator_id, code in cur.fetchall()}
     versions: dict = {}
+    superseded: list[int] = []
+    reload = _reload_request(cur, import_id)
     resolution: Counter = Counter()
     quality = defaultdict(lambda: {"files": [], "rows_staged": 0, "aggregate_rows_excluded": 0,
                                    "rows_loaded": 0, "amount_sum": 0.0})
     for fid, typ, name in plan.data:
         table = staging_identifier(fid)
-        _create_versions(cur, table, name, versions, import_id, non_aggregate, emit)
+        _create_versions(cur, table, name, versions, import_id, non_aggregate, emit,
+                         reload["replaces_import"] if reload else None, superseded)
         _resolve_items(cur, plan, fid, typ, table, non_aggregate, indicator_cache, resolution)
         exclusion_sql, exclusion_params = _file_exclusions(decision_exclusions, fid)   # AUD-3: per file
         _insert_facts(cur, plan, fid, typ, name, table, versions, non_aggregate,
@@ -496,6 +525,8 @@ def _load(cur, import_id: int, emit):
     started = time.perf_counter()
     _post_checks(cur, import_id, versions, quality)
     timings["post_checks"] = round(time.perf_counter() - started, 2)
+    if reload:
+        _audit_reload(cur, import_id, head, reload, superseded, list(versions.values()))
     cur.execute("INSERT INTO decision_log(import_id,step,detail) VALUES (%s,'item_resolution',%s)",
                 (import_id, Json({"counts": dict(resolution)})))
     for decision_id, rows_affected in applied_decisions:

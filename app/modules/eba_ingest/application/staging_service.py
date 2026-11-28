@@ -11,7 +11,9 @@ from app.core.database import connect
 from app.core.logging import get_logger
 from app.modules.eba_ingest.application.upload_service import (
     DEFAULT_MAX_BYTES,
+    Reload,
     check_before_registering,
+    register_reload,
     register_files,
     remove_files,
     store_files,
@@ -174,7 +176,8 @@ def process_import(import_id: int, schema: str | None = None, emit=None, job_id:
 
 
 def ingest(paths, storage_dir: str, user_id: int | None = None, edition_label: str | None = None,
-           max_bytes: int = DEFAULT_MAX_BYTES, schema: str = "public", progress=None) -> IngestReport:
+           max_bytes: int = DEFAULT_MAX_BYTES, schema: str = "public", progress=None,
+           reload: Reload | None = None) -> IngestReport:
     """Synchronous, all-or-nothing: stores, registers and stages in ONE transaction. On any error nothing is left behind
     (the stored copies created by this call are removed too). Raises FileTooLarge, DuplicateFile or UnreadableFile."""
     t0 = time.perf_counter()
@@ -186,9 +189,10 @@ def ingest(paths, storage_dir: str, user_id: int | None = None, edition_label: s
     try:
         conn = connect(schema)
         cur = conn.cursor()
-        check_before_registering(cur, stored, user_id)
+        replaced = check_before_registering(cur, stored, user_id, edition_label, reload)
         import_id = repo.create_import(cur, user_id, edition_label)
         register_files(cur, import_id, stored)
+        register_reload(cur, import_id, replaced, reload, stored)
         files = repo.source_files(cur, import_id)
         report = _process(cur, import_id, files, lambda message, percent: say(message), None, user_id, t0)
         conn.commit()

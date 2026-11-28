@@ -59,12 +59,50 @@ def store_files(paths, storage_dir: str, max_bytes: int, say=None) -> tuple[list
     return stored, created_now
 
 
-def check_before_registering(cur, stored: list[StoredFile], user_id: int | None) -> None:
+@dataclass(frozen=True)
+class Reload:
+    """Explicit, audited re-import of an edition whose files are all loaded and unchanged (see docs/design/ingest_reload.md).
+    Use only after an importer fix, then rebuild the panel."""
+    edition: str
+    reason: str
+
+
+def check_before_registering(cur, stored: list[StoredFile], user_id: int | None, edition_label: str | None = None,
+                             reload: Reload | None = None) -> int | None:
+    """Refuse unknown users and files already loaded (same sha256). A `reload` is the ONLY exception: it names its
+    edition, needs a reason, and applies only when the new files are exactly the files (same names and sha256) of the
+    newest loaded import of that edition and of no other edition. Returns the import id being replaced (or None)."""
     if user_id is not None and not repo.user_exists(cur, user_id):
         raise IngestError(f"user {user_id} does not exist")
-    duplicate = repo.find_loaded_duplicate(cur, [s.sha256 for s in stored])
-    if duplicate:
-        raise DuplicateFile(f"{duplicate[0]} was already loaded in import {duplicate[1]} (same sha256)")
+    if reload is None:
+        duplicate = repo.find_loaded_duplicate(cur, [s.sha256 for s in stored])
+        if duplicate:
+            raise DuplicateFile(f"{duplicate[0]} was already loaded in import {duplicate[1]} (same sha256)")
+        return None
+    if not (reload.reason or "").strip():
+        raise IngestError("a reload needs a reason")
+    if not reload.edition or edition_label != reload.edition:
+        raise IngestError(f"a reload names its edition: edition_label {edition_label!r} != {reload.edition!r}")
+    current = repo.current_loaded_import(cur, reload.edition)
+    if current is None:
+        raise IngestError(f"edition {reload.edition} has no loaded import to reload")
+    replaced, loaded_files = current
+    new_files = {s.name: s.sha256 for s in stored}
+    if new_files != loaded_files:
+        raise DuplicateFile(f"reload of {reload.edition}: the files differ from import {replaced} "
+                            f"(a reload needs every file of the edition, unchanged)")
+    other = repo.find_loaded_duplicate(cur, list(new_files.values()), except_import=replaced)
+    if other:
+        raise DuplicateFile(f"{other[0]} was already loaded in import {other[1]} (same sha256)")
+    return replaced
+
+
+def register_reload(cur, import_id: int, replaced: int | None, reload: Reload | None, stored: list[StoredFile]) -> None:
+    """Remember the reload with the import (decision_log); the load writes the audit_log entry."""
+    if reload is not None and replaced is not None:
+        repo.log_reload_request(cur, import_id, {"edition": reload.edition, "reason": reload.reason.strip(),
+                                                 "replaces_import": replaced,
+                                                 "file_sha256": {s.name: s.sha256 for s in stored}})
 
 
 def register_files(cur, import_id: int, stored: list[StoredFile]) -> None:
@@ -73,7 +111,7 @@ def register_files(cur, import_id: int, stored: list[StoredFile]) -> None:
 
 
 def enqueue_import(paths, storage_dir: str, user_id: int | None = None, edition_label: str | None = None,
-                   max_bytes: int | None = None, schema: str = "public") -> int:
+                   max_bytes: int | None = None, schema: str = "public", reload: Reload | None = None) -> int:
     """Stores the files, registers an import and queues a 'stage' job. The worker does the reading (see staging_service)."""
     max_bytes = max_bytes or get_max_upload_bytes()
     stored, created_now = store_files(paths, storage_dir, max_bytes)
@@ -81,9 +119,10 @@ def enqueue_import(paths, storage_dir: str, user_id: int | None = None, edition_
     try:
         conn = connect(schema)
         with conn.cursor() as cur:
-            check_before_registering(cur, stored, user_id)
+            replaced = check_before_registering(cur, stored, user_id, edition_label, reload)
             import_id = repo.create_import(cur, user_id, edition_label)
             register_files(cur, import_id, stored)
+            register_reload(cur, import_id, replaced, reload, stored)
             repo.enqueue_job(cur, import_id)
         conn.commit()
         return import_id
