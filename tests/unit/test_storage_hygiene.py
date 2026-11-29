@@ -47,6 +47,7 @@ def test_no_test_module_reads_database_url_directly():
 def test_unit_and_integration_tests_can_never_reach_a_database():
     """DATABASE_URL is an unreachable sentinel in every session and psycopg2.connect fails the test."""
     from urllib.parse import urlparse
+
     import psycopg2
     from app.core.config import get_database_url
     assert urlparse(get_database_url()).hostname == "invalid-host"

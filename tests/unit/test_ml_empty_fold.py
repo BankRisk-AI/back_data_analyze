@@ -8,8 +8,6 @@ from __future__ import annotations
 from datetime import date
 
 import numpy as np
-import pytest
-
 from app.modules.eba_ml.application.dataset import folds
 from app.modules.eba_ml.application.training.assembly import build_split_report
 

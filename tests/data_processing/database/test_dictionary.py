@@ -1,6 +1,5 @@
-from openpyxl import Workbook
-
 from app.core.dictionary import build_dictionary
+from openpyxl import Workbook
 
 
 def _sdd(path, rows):

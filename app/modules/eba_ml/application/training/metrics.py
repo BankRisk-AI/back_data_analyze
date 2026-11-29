@@ -17,7 +17,11 @@ def compute_pooled_metrics(
     predictions: dict[str, dict], key_to_index: dict,
 ) -> dict[str, dict]:
     """Compute pooled OOF PR-AUC, ROC-AUC, Brier for each ML model (§3.5)."""
-    from sklearn.metrics import average_precision_score, roc_auc_score, brier_score_loss
+    from sklearn.metrics import (
+        average_precision_score,
+        brier_score_loss,
+        roc_auc_score,
+    )
     pooled: dict[str, dict] = {}
     for name, values in predictions.items():
         keys = list(values)

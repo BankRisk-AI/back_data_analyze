@@ -1,10 +1,10 @@
 import math
 
 import pytest
-
 from app.core.exceptions import InvalidParameter
 from app.modules.eba_processing.application import analytics as A
 from app.modules.eba_processing.domain import Filters
+
 from processing_helpers import banks, lei, stage
 
 AGG = ["XXXXXXXXXXXXXXXXXXXX,OT,202003,I1,Item one,0,5,", "XXXXXXXXXXXXXXXXXXXX,OT,202006,I1,Item one,0,5,"]
@@ -17,7 +17,13 @@ def hist(db, fid, **k):
 
 # ------------------------------------------------------------------------------------------------ profile
 def test_profile_counts_nulls_blanks_and_distincts_exactly(db):
-    rows = ["A0000000000000000001,DE,202003,I1,x,0,1,", "A0000000000000000002,DE,202003,I1,x,,2,note", "A0000000000000000003,FR,202003,I2,x,   ,abc,", "A0000000000000000004,FR,202003,I2,x,1,,", "A0000000000000000005,FR,202006,I2,,1,5,"]
+    rows = [
+        "A0000000000000000001,DE,202003,I1,x,0,1,",
+        "A0000000000000000002,DE,202003,I1,x,,2,note",
+        "A0000000000000000003,FR,202003,I2,x,   ,abc,",
+        "A0000000000000000004,FR,202003,I2,x,1,,",
+        "A0000000000000000005,FR,202006,I2,,1,5,",
+    ]
     _, fid = stage(db, rows)
     p = A.profile(fid, db.schema, Filters())
     by = {c["name"]: c for c in p["columns"]}
@@ -35,12 +41,19 @@ def test_profile_options_and_filters(db):
     _, fid = stage(db, banks(10) + AGG)
     p = A.profile(fid, db.schema, Filters(period="202003", exclude_aggregate=True), distinct=False, top=0)
     assert p["rows"] == 20 and all(c["distinct"] is None and c["top_values"] == [] for c in p["columns"])
-    with pytest.raises(InvalidParameter, match="top"): A.profile(fid, db.schema, Filters(), top=99)
+    with pytest.raises(InvalidParameter, match="top"):
+        A.profile(fid, db.schema, Filters(), top=99)
 
 
 # ---------------------------------------------------------------------------------------------------- nulls
 def test_nulls_by_period_matrix(db):
-    rows = ["A0000000000000000001,DE,202003,I1,x,0,1,", "A0000000000000000002,DE,202003,I1,x,0,,", "A0000000000000000003,DE,202003,I2,x,,3,", "A0000000000000000004,DE,202006,I1,x,0,,", "A0000000000000000005,DE,202006,I2,x,0,5,"]
+    rows = [
+        "A0000000000000000001,DE,202003,I1,x,0,1,",
+        "A0000000000000000002,DE,202003,I1,x,0,,",
+        "A0000000000000000003,DE,202003,I2,x,,3,",
+        "A0000000000000000004,DE,202006,I1,x,0,,",
+        "A0000000000000000005,DE,202006,I2,x,0,5,",
+    ]
     _, fid = stage(db, rows)
     n = A.nulls(fid, db.schema, Filters(), "period", ["amount", "portfolio"])
     assert n["by"] == "period" and n["columns"] == ["amount", "portfolio"]
@@ -48,7 +61,8 @@ def test_nulls_by_period_matrix(db):
     assert g["202003"]["rows"] == 3 and g["202003"]["nulls"] == {"amount": 1, "portfolio": 1}
     assert g["202006"]["null_pct"] == {"amount": 50.0, "portfolio": 0.0}
     assert "lei_code" in A.nulls(fid, db.schema, Filters(), "period", None)["columns"]
-    with pytest.raises(InvalidParameter, match="unknown column"): A.nulls(fid, db.schema, Filters(), "period", ["nope"])
+    with pytest.raises(InvalidParameter, match="unknown column"):
+        A.nulls(fid, db.schema, Filters(), "period", ["nope"])
 
 
 def test_nulls_by_item_lists_the_worst_first(db):
@@ -58,7 +72,8 @@ def test_nulls_by_item_lists_the_worst_first(db):
     n = A.nulls(fid, db.schema, Filters(), "item", None, 10)
     assert [(g["group"], g["nulls"]["amount"], g["null_pct"]["amount"]) for g in n["groups"]] == [("I2", 2, 100.0), ("I1", 1, 50.0)]   # I3 has none
     assert A.nulls(fid, db.schema, Filters(), "item", None, 1)["groups"][0]["group"] == "I2"
-    with pytest.raises(InvalidParameter): A.nulls(fid, db.schema, Filters(), "country")
+    with pytest.raises(InvalidParameter):
+        A.nulls(fid, db.schema, Filters(), "country")
 
 
 # ------------------------------------------------------------------------------------------------ histogram
@@ -103,19 +118,24 @@ def test_histogram_log_scale_and_non_positive_values(db):
     assert [round(h["bins"][i]["x1"] / h["bins"][i]["x0"], 3) for i in range(4)] == [10.0] * 4         # equal ratios
     assert h["bins"][0]["x0"] == pytest.approx(1) and h["bins"][-1]["x1"] == pytest.approx(10000) and h["outside"] == 0
     _, fid2 = stage(db, ["B0000000000000000001,DE,202003,I1,x,0,-1,", "B0000000000000000002,DE,202003,I1,x,0,-2,"], name="tr_cre_neg.csv")
-    with pytest.raises(InvalidParameter, match="positive"): hist(db, fid2, scale="log")
+    with pytest.raises(InvalidParameter, match="positive"):
+        hist(db, fid2, scale="log")
 
 
 def test_histogram_edge_cases(db):
-    _, fid = stage(db, ["A0000000000000000001,DE,202003,I1,x,0,7,", "A0000000000000000002,DE,202003,I1,x,0,7,", "A0000000000000000003,DE,202003,I2,x,0,abc,", "A0000000000000000004,DE,202003,I2,x,0,,"])
+    _, fid = stage(
+        db, ["A0000000000000000001,DE,202003,I1,x,0,7,", "A0000000000000000002,DE,202003,I1,x,0,7,", "A0000000000000000003,DE,202003,I2,x,0,abc,", "A0000000000000000004,DE,202003,I2,x,0,,"]
+    )
     same = hist(db, fid, item="I1")
     assert same["bins"] == [{"x0": 7, "x1": 7, "count": 2}]                                             # all equal: one bin
     none = hist(db, fid, item="I2")
     assert (none["n"], none["nulls"], none["non_numeric"], none["bins"], none["stats"]) == (0, 1, 1, [], None)
     assert hist(db, fid, item="NOPE")["n"] == 0
-    with pytest.raises(InvalidParameter, match="item is required"): A.histogram(fid, db.schema, Filters(), 10)
+    with pytest.raises(InvalidParameter, match="item is required"):
+        A.histogram(fid, db.schema, Filters(), 10)
     for kw in ({"bins": 0}, {"bins": 999}, {"scale": "sqrt"}, {"clip": "winsor"}):
-        with pytest.raises(InvalidParameter): A.histogram(fid, db.schema, Filters(item="I1"), **{"bins": 10, **kw})
+        with pytest.raises(InvalidParameter):
+            A.histogram(fid, db.schema, Filters(item="I1"), **{"bins": 10, **kw})
 
 
 def test_histogram_pools_periods_when_none_is_given(db):
@@ -127,7 +147,9 @@ def test_histogram_pools_periods_when_none_is_given(db):
 # --------------------------------------------------------------------------------------------------- scatter
 def sc(db, fid, **k):
     xi, yi = k.pop("x", ("I1", "202003")), k.pop("y", ("I2", "202003"))
-    return A.scatter(fid, db.schema, Filters(item=xi[0], period=xi[1], exclude_aggregate=True, dims=k.pop("xdims", {})), Filters(item=yi[0], period=yi[1], exclude_aggregate=True, dims=k.pop("ydims", {})), **k)
+    return A.scatter(
+        fid, db.schema, Filters(item=xi[0], period=xi[1], exclude_aggregate=True, dims=k.pop("xdims", {})), Filters(item=yi[0], period=yi[1], exclude_aggregate=True, dims=k.pop("ydims", {})), **k
+    )
 
 
 def test_scatter_pairs_banks_and_computes_correlations(db):
@@ -161,7 +183,8 @@ def test_scatter_samples_reproducibly_and_reports_the_full_count(db):
 def test_scatter_refuses_ambiguous_items_unless_told_how_to_combine(db):
     rows = [f"{lei(i)},DE,202003,I1,a,{p},{i + p}," for i in range(12) for p in (0, 1)] + [f"{lei(i)},DE,202003,I2,b,0,{i}," for i in range(12)]
     _, fid = stage(db, rows)
-    with pytest.raises(InvalidParameter, match="several rows for 12 banks"): sc(db, fid)
+    with pytest.raises(InvalidParameter, match="several rows for 12 banks"):
+        sc(db, fid)
     assert sc(db, fid, agg="sum")["n_pairs"] == 12
     narrowed = sc(db, fid, xdims={"portfolio": "1"})
     assert narrowed["n_pairs"] == 12 and narrowed["points"][0]["x"] - 1 == pytest.approx(next(p["y"] for p in narrowed["points"] if p["lei"] == narrowed["points"][0]["lei"]) , abs=100)
@@ -170,8 +193,11 @@ def test_scatter_refuses_ambiguous_items_unless_told_how_to_combine(db):
 
 def test_scatter_parameter_errors(db):
     _, fid = stage(db, banks(12))
-    with pytest.raises(InvalidParameter, match="agg"): sc(db, fid, agg="median")
-    with pytest.raises(InvalidParameter, match="max_points"): sc(db, fid, max_points=3)
-    with pytest.raises(InvalidParameter, match="x_item and x_period"): A.scatter(fid, db.schema, Filters(item="I1"), Filters(item="I2", period="202003"), "single", 100)
+    with pytest.raises(InvalidParameter, match="agg"):
+        sc(db, fid, agg="median")
+    with pytest.raises(InvalidParameter, match="max_points"):
+        sc(db, fid, max_points=3)
+    with pytest.raises(InvalidParameter, match="x_item and x_period"):
+        A.scatter(fid, db.schema, Filters(item="I1"), Filters(item="I2", period="202003"), "single", 100)
     empty = sc(db, fid, x=("NOPE", "202003"))
     assert (empty["n_pairs"], empty["points"], empty["stats"]["pearson"]) == (0, [], None)

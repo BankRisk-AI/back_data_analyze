@@ -4,7 +4,6 @@ from __future__ import annotations
 from contextlib import contextmanager
 
 import psycopg2.errors
-
 from app.core.database import connect
 from app.core.exceptions import AppError
 

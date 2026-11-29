@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-
 from app.core.panel_reader import load_panel
 from app.modules.eba_rules.public import load_profile
 

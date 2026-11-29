@@ -10,7 +10,11 @@ from typing import Any
 import numpy as np
 
 from scripts.hypotheses.context import RunContext
-from scripts.hypotheses.stats import bootstrap_metric_difference, holm_adjust, wilcoxon_one_sided
+from scripts.hypotheses.stats import (
+    bootstrap_metric_difference,
+    holm_adjust,
+    wilcoxon_one_sided,
+)
 
 CHALLENGERS = ("RF", "XGB")
 

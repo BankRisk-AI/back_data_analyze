@@ -3,10 +3,23 @@ from __future__ import annotations
 
 import logging
 import sys
+from contextvars import ContextVar
 
+# who is calling: set per request by the request-context and the auth middleware, shown in every log line of the request
+request_id_var: ContextVar[str] = ContextVar("request_id", default="-")
+user_id_var: ContextVar[str] = ContextVar("user_id", default="-")
 
-LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s %(message)s"
+LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s user_id=%(user_id)s %(message)s"
 _HANDLER_MARKER = "_eba_console_handler"
+
+
+class ContextFilter(logging.Filter):
+    """Adds user_id and request_id of the current request to every record."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        record.user_id = user_id_var.get()
+        record.request_id_ctx = request_id_var.get()
+        return True
 
 
 def configure_logging(level: int = logging.INFO) -> None:
@@ -16,6 +29,7 @@ def configure_logging(level: int = logging.INFO) -> None:
     if not any(getattr(handler, _HANDLER_MARKER, False) for handler in root.handlers):
         handler = logging.StreamHandler(sys.stderr)
         setattr(handler, _HANDLER_MARKER, True)
+        handler.addFilter(ContextFilter())
         handler.setFormatter(logging.Formatter(LOG_FORMAT))
         root.addHandler(handler)
 

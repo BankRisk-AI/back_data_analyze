@@ -7,6 +7,7 @@ Writes docs/design/rule_evaluation.md.
 from __future__ import annotations
 
 import argparse
+
 from scripts.common import select_target, target_summary
 from scripts.ml.event_evaluation import evaluate_events, write_report
 

@@ -5,10 +5,22 @@ from collections.abc import Callable
 
 from psycopg2 import sql
 
-from app.modules.eba_processing.domain import ANNOTATION_COLUMNS, LABEL_COLUMN, MAX_EXAMPLES, MEASURE_COLUMN, RULES_BY_ID, ValidationIssue
-from app.modules.eba_processing.infrastructure.datasets import Dataset
 from app.core.data_decisions import decision_matches_row, load_data_decisions
-from app.shared.sql.predicates import NUMBER_REGEX, aggregate_rows_predicate, blank_text, numeric_amount
+from app.modules.eba_processing.domain import (
+    ANNOTATION_COLUMNS,
+    LABEL_COLUMN,
+    MAX_EXAMPLES,
+    MEASURE_COLUMN,
+    RULES_BY_ID,
+    ValidationIssue,
+)
+from app.modules.eba_processing.infrastructure.datasets import Dataset
+from app.shared.sql.predicates import (
+    NUMBER_REGEX,
+    aggregate_rows_predicate,
+    blank_text,
+    numeric_amount,
+)
 
 AGG = aggregate_rows_predicate()
 # SQL does not guarantee the order in which AND operands are evaluated, so a cast must never rely on a regex placed before it:

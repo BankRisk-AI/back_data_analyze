@@ -7,11 +7,8 @@ from __future__ import annotations
 
 import json
 from datetime import date
-from pathlib import Path
 
 import numpy as np
-import pytest
-
 
 # ---------------------------------------------------------------------------
 # Helpers shared by synthetic SHAP tests
@@ -67,8 +64,6 @@ def test_global_oof_shap_structure(monkeypatch):
 
     monkeypatch.setattr(search_mod, "_search_configs", _two_configs)
 
-    from app.modules.eba_ml.domain.labels import LABEL_OPTIONS, build_labels
-    from datetime import date as dt
 
     ds = _synthetic_dataset()
     # Positives from 2015 onward so early folds (training ends at test_year-2) have mixed classes

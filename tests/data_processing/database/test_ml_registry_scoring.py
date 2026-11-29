@@ -10,17 +10,17 @@ import json
 import joblib
 import numpy as np
 import pytest
-from fastapi.testclient import TestClient
-from ml_synthetic import clear_panel, seed_panel
-
 from app.core.worker import Job
 from app.modules.eba_ml.application import service
+from app.modules.eba_ml.application.dataset import build_dataset
 from app.modules.eba_ml.application.models import model_factory
 from app.modules.eba_ml.application.worker_handlers import _score
-from app.modules.eba_ml.application.dataset import build_dataset
 from app.modules.eba_ml.domain.constants import FEATURES
 from app.modules.eba_ml.domain.exceptions import ProtectedModelError
 from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
+from fastapi.testclient import TestClient
+
+from ml_synthetic import clear_panel, seed_panel
 
 
 def _insert_model(cur, experiment_id: int, name: str, status: str, protected: bool,
@@ -45,10 +45,12 @@ def registry(db, monkeypatch):
     y = (np.nan_to_num(dataset["X"][:, 0]) < np.nanmedian(dataset["X"][:, 0])).astype(int)
     fitted = model_factory("LR", {}, 1.0)
     fitted.fit(dataset["X"], y)
-    buffer = io.BytesIO(); joblib.dump(fitted, buffer)
+    buffer = io.BytesIO()
+    joblib.dump(fitted, buffer)
     store = ArtifactStore()
     sha = store.put(buffer.getvalue(), {})
-    background = io.BytesIO(); joblib.dump(fitted[:-1].transform(dataset["X"][:50]), background)
+    background = io.BytesIO()
+    joblib.dump(fitted[:-1].transform(dataset["X"][:50]), background)
     card = {"format": "joblib", "algorithm": "LR", "grid": "semiannual", "operating_point": 0.5,
             "shap_background_sha256": store.put(background.getvalue(), {})}
     db.cur.execute("""INSERT INTO ml_dataset(target,grid,feature_set,panel_hash,content_hash,manifest,row_count,status)
@@ -136,7 +138,7 @@ def test_score_panel_writes_all_modes_and_r0_breach_rows_with_reproducible_named
 
 def test_api_ml_contract_422_409_pagination_and_problem_json(registry):
     from app.main import create_app
-    client = TestClient(create_app(schema=registry.schema))
+    client = TestClient(create_app(schema=registry.schema), headers=registry.bearer())
     champion = registry.add("champ-api", "champion", True)
     for i in range(3):
         registry.add(f"extra-{i}", "validated", False)

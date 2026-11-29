@@ -5,7 +5,11 @@ import warnings
 from collections import defaultdict
 
 import numpy as np
-from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
+from sklearn.metrics import (
+    average_precision_score,
+    brier_score_loss,
+    roc_auc_score,
+)
 
 SEED = 20261121
 REPLICATES = 2000

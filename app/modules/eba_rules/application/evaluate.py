@@ -3,10 +3,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.modules.eba_rules.application.profiles import load_profile
-from app.modules.eba_rules.domain.alert_level import evaluate_rows as _evaluate_rows
-from app.modules.eba_rules.domain.profile_schema import validate_profile
 from app.core.panel_reader import load_panel
+from app.modules.eba_rules.application.profiles import load_profile
+from app.modules.eba_rules.domain.alert_level import (
+    evaluate_rows as _evaluate_rows,
+)
+from app.modules.eba_rules.domain.profile_schema import validate_profile
 from app.modules.eba_rules.infrastructure.alert_repository import replace_alerts
 
 

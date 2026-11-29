@@ -1,4 +1,10 @@
-from .registry import GiveUpHandler, Job, JobHandlerRegistry, JobHandler, ProgressReporter
+from .registry import (
+    GiveUpHandler,
+    Job,
+    JobHandler,
+    JobHandlerRegistry,
+    ProgressReporter,
+)
 from .worker import Worker
 
 __all__ = [

@@ -1,7 +1,18 @@
 from app.core.database import init_database
-from app.modules.eba_ingest.application.queries import drop_staging, get_import, list_imports, show
-from app.modules.eba_ingest.application.staging_service import ingest, process_import
-from app.modules.eba_ingest.application.upload_service import DEFAULT_MAX_BYTES, enqueue_import
+from app.modules.eba_ingest.application.queries import (
+    drop_staging,
+    get_import,
+    list_imports,
+    show,
+)
+from app.modules.eba_ingest.application.staging_service import (
+    ingest,
+    process_import,
+)
+from app.modules.eba_ingest.application.upload_service import (
+    DEFAULT_MAX_BYTES,
+    enqueue_import,
+)
 
 
 def init_db(schema: str = "public") -> None:

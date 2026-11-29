@@ -2,15 +2,23 @@
 (`python -m scripts.data.ingest_cli serve`, or its presentation/api/api.py:create_app)."""
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 
 from app.core.api import create_base_app, mount_ui
 from app.core.api.system import build_system_router, call_with_options
-from app.core.config import get_cors_origins, get_max_upload_bytes, get_schema, get_storage_dir, get_ui_dir, get_user_id
+from app.core.config import (
+    get_cors_origins,
+    get_max_upload_bytes,
+    get_schema,
+    get_storage_dir,
+    get_ui_dir,
+    get_user_id,
+)
 from app.core.hooks import register_module_hooks
+from app.core.logging import get_logger
 from app.core.module import ModuleSpec
 from app.core.worker import JobHandlerRegistry
-from app.core.logging import get_logger
+from app.modules.auth.public import install_auth, require_user
 
 logger = get_logger(__name__)
 
@@ -29,8 +37,10 @@ def create_app(modules: list[ModuleSpec] | None = None, schema: str | None = Non
     modules = MODULES if modules is None else modules
     schema = schema or get_schema()
     options = {"schema": schema, "storage_dir": storage_dir or get_storage_dir(), "max_bytes": max_bytes or get_max_upload_bytes(),
-               "user_id": user_id if user_id is not None else get_user_id()}
-    app = create_base_app("EBA Data Explorer", DESCRIPTION, VERSION, cors_origins=get_cors_origins())
+               "user_id": user_id if user_id is not None else get_user_id(),
+               "guard": [Depends(require_user)]}
+    app = create_base_app("EBA Data Explorer", DESCRIPTION, VERSION, cors_origins=get_cors_origins(),
+                          auth_installer=lambda a: install_auth(a, schema))
     def log_database() -> None:
         from app.core.database import connect
         conn = connect(schema)
@@ -48,7 +58,7 @@ def create_app(modules: list[ModuleSpec] | None = None, schema: str | None = Non
         if module.register_handlers:
             module.register_handlers(registry)
     job_kinds = sorted(registry.kinds())
-    app.include_router(build_system_router(schema, VERSION, [m.name for m in modules], job_kinds))
+    app.include_router(build_system_router(schema, VERSION, [m.name for m in modules], job_kinds, user_dependency=require_user))
     for spec in modules:
         if spec.router_factory:
             app.include_router(call_with_options(spec.router_factory, options))

@@ -16,7 +16,12 @@ import numpy as np
 
 from scripts.ml.t7 import hypotheses as hyp
 from scripts.ml.t7 import models as mdl
-from scripts.ml.t7.dataset import FEATURES, build_data, cv_groups, load_panel_rows
+from scripts.ml.t7.dataset import (
+    FEATURES,
+    build_data,
+    cv_groups,
+    load_panel_rows,
+)
 from scripts.ml.t7.evaluate import SEED
 from scripts.ml.t7.run import Variant, search_cached
 
@@ -39,7 +44,8 @@ def main(argv=None) -> None:
     level_names = [f for f in FEATURES if not f.endswith(TREND_SUFFIXES)]
     lv = Variant(data, train, test, groups, level_names)
     lf = search_cached(lv, selected, scratch, "h3_literal", 3)
-    yr = lambda f: {int(k): v for k, v in f["best"]["pr_auc_by_year"].items()}
+    def yr(f):
+        return {int(k): v for k, v in f["best"]["pr_auc_by_year"].items()}
     units = np.array([str(i["unit"]) for i in train])
     st = hyp.settings()
     res = hyp.h3(primary.design.y, main_found["oof"], lf["oof"], units, yr(main_found), yr(lf), st,

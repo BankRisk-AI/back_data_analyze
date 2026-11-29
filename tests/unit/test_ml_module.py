@@ -1,15 +1,11 @@
 import hashlib
-import json
-from pathlib import Path
 
 import pytest
-
-from app.modules.eba_ml.application import lifecycle
-from app.modules.eba_ml.application.lifecycle import can_delete
-from app.modules.eba_ml.domain.exceptions import ProtectedModelError
 from app.core.exceptions import InvalidParameter
-from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
+from app.modules.eba_ml.application.lifecycle import can_delete
 from app.modules.eba_ml.application.models import _search_configs
+from app.modules.eba_ml.domain.exceptions import ProtectedModelError
+from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
 
 
 def test_artifact_store_verifies_sha(tmp_path):
@@ -28,6 +24,7 @@ def test_artifact_store_round_trips_joblib_model(tmp_path):
 
     model = LogisticRegression().fit([[0], [1]], [0, 1])
     import io
+
     import joblib
     payload = io.BytesIO()
     joblib.dump(model, payload)
@@ -58,6 +55,7 @@ def test_protected_and_champion_models_cannot_be_deleted():
 
 def test_list_predictions_returns_correct_shape(monkeypatch):
     from contextlib import contextmanager
+
     from app.modules.eba_ml.application import service
 
     class FakeCursor:
@@ -88,6 +86,7 @@ def test_list_predictions_returns_correct_shape(monkeypatch):
 
 def test_list_predictions_champion_only_passes_where_clause(monkeypatch):
     from contextlib import contextmanager
+
     from app.modules.eba_ml.application import service
 
     captured = {}

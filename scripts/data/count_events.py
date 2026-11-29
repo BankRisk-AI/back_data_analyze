@@ -11,20 +11,14 @@ from __future__ import annotations
 import os
 from collections import defaultdict
 from datetime import date
-from pathlib import Path
 
 import psycopg2
-import yaml
-from dotenv import load_dotenv
-
+from app.core.panel_reader import load_panel
 from app.modules.eba_ml.domain.labels import (
     build_labels,
-    compute_tail_threshold,
-    _add_months,
-    _forward_four_q_change,
 )
-from app.core.panel_reader import load_panel
-from app.modules.eba_rules.public import compliant, regulatory_levels
+from app.modules.eba_rules.public import regulatory_levels
+from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -119,9 +113,11 @@ def main():
             continue
         win = window(row["period"])
         if win == "train_val" and y_comb[i] == 1:
-            tv_r += 1; tv_b.add(row["bank_id"])
+            tv_r += 1
+            tv_b.add(row["bank_id"])
         elif win == "test" and y_comb[i] == 1:
-            te_r += 1; te_b.add(row["bank_id"])
+            te_r += 1
+            te_b.add(row["bank_id"])
     print(f"  train_val: {tv_r} rows, {len(tv_b)} banks")
     print(f"  test:      {te_r} rows, {len(te_b)} banks")
     print(f"  excluded:  {meta_comb['excluded_counts']}")

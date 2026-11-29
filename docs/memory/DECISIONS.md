@@ -65,3 +65,8 @@ Decisions shared across all AI coding agents.
 - Status: Accepted
 - Decision: where "the same bank" matters (E4 exits, episode starts, bank bootstrap, bank overlap train/test, event profiles) the analyses use the continuity key of the approved crosswalk (`unit`: group id, else bank_id); a bank leaves the sample only when its group does. `bank_id` stays for display and per-bank pages. The panel's own semantics and LabelSpec/thresholds are unchanged.
 
+## D012 — Authentication and roles (STAGE-6)
+
+- Decision: JWT (HS256, PyJWT) access 15 min + rotated refresh 8 h, argon2id passwords, roles `user` (read and analyse) and `admin` (imports, training, model lifecycle, users); the role is read from the database on every request, never from the token; deny by default in a pure-ASGI middleware, authorisation by `require_user` / `require_admin` on every route; browser sessions use HttpOnly cookies with a session-bound CSRF token, scripts use Bearer. `audit_log` is append-only; `data/ml/reference`, `data/ml/T7_final`, the frozen v1.1 profile, raw files and audit rows are never deletable through the app.
+- Reason: the application had no users; admin actions (train, delete) must be attributable and restricted. Details: `docs/design/auth.md`.
+

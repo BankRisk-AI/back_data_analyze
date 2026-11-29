@@ -6,8 +6,6 @@ has fewer than 6 positive examples.
 from __future__ import annotations
 
 import numpy as np
-import pytest
-
 from scripts.ml.smote_comparison import smote_fold_comparison
 
 

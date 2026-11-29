@@ -24,10 +24,18 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from scripts.hypotheses.h5 import _linear_shap
-from scripts.hypotheses.stats import bootstrap_metric_difference, wilcoxon_one_sided
+from scripts.hypotheses.stats import (
+    bootstrap_metric_difference,
+    wilcoxon_one_sided,
+)
 from scripts.ml.t7 import hypotheses as hyp
 from scripts.ml.t7 import models as mdl
-from scripts.ml.t7.dataset import FEATURES, build_data, cv_groups, load_panel_rows
+from scripts.ml.t7.dataset import (
+    FEATURES,
+    build_data,
+    cv_groups,
+    load_panel_rows,
+)
 from scripts.ml.t7.evaluate import SEED
 from scripts.ml.t7.run import Variant, search_cached
 
@@ -97,7 +105,8 @@ def main(argv=None) -> None:
     for fam in dict.fromkeys((selected, "LR")):
         fb = pickle.loads((scratch / f"search_primary_{fam}.pkl").read_bytes())
         fa = search_cached(A, fam, scratch, "h3_ch3_A", 3)
-        yr = lambda f: {int(k): v for k, v in f["best"]["pr_auc_by_year"].items()}
+        def yr(f):
+            return {int(k): v for k, v in f["best"]["pr_auc_by_year"].items()}
         m = np.isfinite(fb["oof"]) & np.isfinite(fa["oof"])
         d_pr = bootstrap_metric_difference(y_tr[m], fb["oof"][m], fa["oof"][m], units_tr[m], "pr", st.seed, st.replicates)
         d_roc = bootstrap_metric_difference(y_tr[m], fb["oof"][m], fa["oof"][m], units_tr[m], "roc", st.seed + 1, st.replicates)

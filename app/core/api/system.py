@@ -4,13 +4,12 @@ from __future__ import annotations
 import inspect
 from typing import Any
 
-from fastapi import APIRouter
-from pydantic import BaseModel, Field
-from starlette.exceptions import HTTPException as StarletteHTTPException
-
 from app.core.api.schemas import problem_responses
 from app.core.database import connect
 from app.core.exceptions import AppError
+from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
 class QueueState(BaseModel):
@@ -18,6 +17,10 @@ class QueueState(BaseModel):
     processing: int
     failed_last_24h: int
     oldest_pending_seconds: float | None = Field(default=None, description="Age of the oldest job still waiting")
+
+
+class PublicHealth(BaseModel):
+    status: str = Field(description="ok, or degraded when the database or the worker looks wrong", examples=["ok"])
 
 
 class Health(BaseModel):
@@ -81,10 +84,21 @@ def problem_catalogue() -> list[dict[str, Any]]:
     return sorted(seen.values(), key=lambda d: d["type"])
 
 
-def build_system_router(schema: str, version: str, module_names: list[str], job_kinds: list[str]) -> APIRouter:
+def build_system_router(schema: str, version: str, module_names: list[str], job_kinds: list[str], user_dependency=None) -> APIRouter:
+    """`user_dependency` (require_user, passed by the composition root: core knows no module) protects every route except /health."""
+    guard = [Depends(user_dependency)] if user_dependency else []
     router = APIRouter(prefix="/api", tags=["system"])
 
-    @router.get("/health", response_model=Health, operation_id="get_health", summary="Is the application usable?")
+    @router.get("/health", response_model=PublicHealth, operation_id="get_health", summary="Is the application usable? (public, status only)")
+    def public_health():
+        """Public liveness check: only `status`. Details are in `GET /api/health/details` (login required)."""
+        return PublicHealth(status=health().status)
+
+    @router.get("/health/details", response_model=Health, operation_id="get_health_details", summary="Database, queue and worker state",
+                dependencies=guard, responses=problem_responses(401))
+    def health_details():
+        return health()
+
     def health():
         """Database reachability and queue state. `worker_hint` tells the interface to warn the user that the worker process is not running."""
         try:
@@ -104,7 +118,7 @@ def build_system_router(schema: str, version: str, module_names: list[str], job_
         return Health(status="degraded" if hint else "ok", version=version, database=True, modules=module_names,
                       queue=QueueState(pending=pending, processing=processing, failed_last_24h=failed, oldest_pending_seconds=round(oldest, 1) if oldest is not None else None), worker_hint=hint)
 
-    @router.get("/meta", response_model=Meta, operation_id="get_meta", summary="Enumerations and error types for the client")
+    @router.get("/meta", response_model=Meta, operation_id="get_meta", summary="Enumerations and error types for the client", dependencies=guard)
     def meta():
         return Meta(import_statuses=IMPORT_STATUSES, job_statuses=JOB_STATUSES, job_kinds=sorted(job_kinds), file_types=FILE_TYPES,
                     problem_types=[ProblemType(**p) for p in problem_catalogue()])
@@ -116,7 +130,7 @@ def build_system_router(schema: str, version: str, module_names: list[str], job_
 
     cols = "job_id, import_id, kind, status, progress, message, error, attempts, created_at, started_at, finished_at"
 
-    @router.get("/jobs/{job_id}", response_model=JobInfo, operation_id="get_job", summary="State of any job", responses=problem_responses(404))
+    @router.get("/jobs/{job_id}", response_model=JobInfo, operation_id="get_job", summary="State of any job", responses=problem_responses(404), dependencies=guard)
     def get_job(job_id: int):
         """Generic polling endpoint: works for every job kind of every module."""
         conn = connect(schema)
@@ -130,7 +144,7 @@ def build_system_router(schema: str, version: str, module_names: list[str], job_
             raise StarletteHTTPException(404, f"job {job_id} does not exist")
         return _job(row)
 
-    @router.get("/imports/{import_id}/jobs", response_model=list[JobInfo], operation_id="list_import_jobs", summary="Every job of an import, newest first")
+    @router.get("/imports/{import_id}/jobs", response_model=list[JobInfo], operation_id="list_import_jobs", summary="Every job of an import, newest first", dependencies=guard)
     def import_jobs(import_id: int):
         conn = connect(schema)
         try:

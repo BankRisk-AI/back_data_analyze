@@ -4,10 +4,10 @@ from __future__ import annotations
 from app.core.config import get_schema
 from app.core.database import connect
 from app.core.worker import Job, JobHandlerRegistry, ProgressReporter
+from app.modules.eba_ingest.application.load_service import run_load
 from app.modules.eba_ingest.application.staging_service import process_import
 from app.modules.eba_ingest.domain import IngestError
 from app.modules.eba_ingest.infrastructure.database import repositories as repo
-from app.modules.eba_ingest.application.load_service import run_load
 
 
 def handle_stage(job: Job, progress: ProgressReporter, schema: str | None = None) -> None:

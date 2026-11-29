@@ -7,11 +7,10 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from openpyxl import load_workbook
 import yaml
-
 from app.core.config import get_schema
 from app.core.database import connect, migrate
+from openpyxl import load_workbook
 
 EDITIONS = ("2015", "2016", "2017", "2018", "2019", "2020S", "2020A",
             "2021", "2022", "2023", "2024", "2025")

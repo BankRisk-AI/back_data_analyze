@@ -44,7 +44,8 @@ def migrate(schema: str = "public", modules: dict[str, Path] | None = None) -> l
             if not done:                                                            # a database created before migrations existed
                 cur.execute("SELECT to_regclass(%s) IS NOT NULL", (f"{schema}.import_batch",))
                 if cur.fetchone()[0]:
-                    cur.execute("INSERT INTO schema_migrations(version) VALUES ('core/001_baseline')"); done.add("core/001_baseline")
+                    cur.execute("INSERT INTO schema_migrations(version) VALUES ('core/001_baseline')")
+                    done.add("core/001_baseline")
             for m in discover(modules):
                 if m.version in done:
                     continue

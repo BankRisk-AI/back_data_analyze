@@ -6,11 +6,28 @@ import math
 from psycopg2 import sql
 
 from app.core.exceptions import InvalidParameter
-from app.modules.eba_processing.domain import DEFAULT_BINS, TOP_VALUES_MAX_DISTINCT, Filters, column_role
-from app.modules.eba_processing.domain.binning import clip_bounds, make_edges, transform_bounds
+from app.modules.eba_processing.domain import (
+    TOP_VALUES_MAX_DISTINCT,
+    Filters,
+    column_role,
+)
+from app.modules.eba_processing.domain.binning import (
+    clip_bounds,
+    make_edges,
+    transform_bounds,
+)
 from app.modules.eba_processing.infrastructure.datasets import Dataset
-from app.modules.eba_processing.infrastructure.sql_filters import clause, conditions, where
-from app.shared.sql.predicates import NUMBER_REGEX, aggregate_rows_predicate, blank_text, numeric_amount
+from app.modules.eba_processing.infrastructure.sql_filters import (
+    clause,
+    conditions,
+    where,
+)
+from app.shared.sql.predicates import (
+    NUMBER_REGEX,
+    aggregate_rows_predicate,
+    blank_text,
+    numeric_amount,
+)
 
 NUM = numeric_amount("amount")
 BLANK_AMOUNT = blank_text("amount")
@@ -64,7 +81,9 @@ def items(cur, ds: Dataset, f: Filters, q: str | None, page: int, page_size: int
 def periods(cur, ds: Dataset) -> tuple[int, list[dict]]:
     """Total rows and the periods with their banks and rows (aggregate bucket excluded)."""
     total = _one(cur, sql.SQL("SELECT count(*) FROM {}").format(ds.table))[0]
-    cur.execute(sql.SQL("SELECT period, count(DISTINCT lei_code), count(*) FROM {} WHERE NOT " + aggregate_rows_predicate() + " AND period ~ '^[0-9]{{6}}$' GROUP BY period ORDER BY period").format(ds.table))
+    cur.execute(
+        sql.SQL("SELECT period, count(DISTINCT lei_code), count(*) FROM {} WHERE NOT " + aggregate_rows_predicate() + " AND period ~ '^[0-9]{{6}}$' GROUP BY period ORDER BY period").format(ds.table)
+    )
     out = []
     for period, banks, rows in cur.fetchall():
         month = int(period[4:6])
@@ -208,7 +227,8 @@ def scatter(cur, ds: Dataset, fx: Filters, fy: Filters, agg: str, max_points: in
                SELECT corr(rx, ry) FROM r"""), params)[0]
     cur.execute(joined + sql.SQL("SELECT lei_code, nsa, xv, yv FROM j ORDER BY md5(lei_code) LIMIT %s"), params + [max_points])
     pts = [{"lei": r[0], "country": r[1], "x": r[2], "y": r[3]} for r in cur.fetchall()]
-    clean = lambda v: None if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))) else v
+    def clean(v):
+        return None if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))) else v
     return {"n_pairs": n_pairs, "points": pts, "sampled": n_pairs > len(pts), "stats": {"pearson": clean(pearson), "spearman": clean(spearman)}}
 
 

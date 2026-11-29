@@ -22,7 +22,12 @@ import tempfile
 import time
 from pathlib import Path
 
-from scripts.common import EDITIONS, init_all_modules, select_target, target_summary
+from scripts.common import (
+    EDITIONS,
+    init_all_modules,
+    select_target,
+    target_summary,
+)
 
 PRODUCTION_DATABASE = "eba"
 REPO = Path(__file__).resolve().parents[2]
@@ -148,10 +153,10 @@ def seed_state(raw: Path, timings: dict) -> dict:
     rule profiles); it is validated here and the rebuild itself is recorded in audit_log. users, ML registry, alert
     history and jobs start empty by design."""
     import yaml
-    from psycopg2.extras import Json
     from app.core.config import get_schema, get_user_id
     from app.core.database import connect
     from app.modules.eba_rules.public import active_profile_name
+    from psycopg2.extras import Json
     for name in ("data_decisions.yaml", "bank_crosswalk.yaml", "specialist_institutions.yaml"):
         yaml.safe_load((CONFIG / name).read_text(encoding="utf-8"))
     profile = active_profile_name()

@@ -1,11 +1,10 @@
 import time
 
 import pytest
-from openpyxl import Workbook
-
 from app.core.preflight import collision_check
 from app.modules.eba_ingest import ingest
 from app.modules.eba_ingest.application.load_service import LoadError, run_load
+from openpyxl import Workbook
 
 
 def _book(path, rows, sheet="Sheet"):

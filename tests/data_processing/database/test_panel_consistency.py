@@ -1,11 +1,11 @@
 """Rules and ML start from the same panel: the indicator values they use are equal."""
 import pytest
-from ml_synthetic import clear_panel, seed_panel
-
 from app.core.panel_reader import load_panel
 from app.modules.eba_ml.application.dataset import build_dataset
 from app.modules.eba_ml.domain.constants import FEATURES
 from app.modules.eba_rules.public import evaluate_panel
+
+from ml_synthetic import clear_panel, seed_panel
 
 
 @pytest.fixture()

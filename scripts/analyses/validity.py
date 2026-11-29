@@ -21,8 +21,8 @@ from datetime import date
 
 import matplotlib.pyplot as plt
 import numpy as np
-
 from app.core.panel_reader import approved_crosswalks
+
 from scripts.analyses.dataset import TEST_END, TEST_START, TRAIN_END
 from scripts.analyses.draw_graph import (
     DEFAULT_INDICATORS,
@@ -30,7 +30,15 @@ from scripts.analyses.draw_graph import (
     _month_end,
     winsorised_rows,
 )
-from scripts.analyses.events import E1_MINIMA, HORIZON, auc, episode_starts, period_medians, unit, unit_sort_key
+from scripts.analyses.events import (
+    E1_MINIMA,
+    HORIZON,
+    auc,
+    episode_starts,
+    period_medians,
+    unit,
+    unit_sort_key,
+)
 from scripts.analyses.feature_cards import (
     _auc,
     _bootstrap_ci,

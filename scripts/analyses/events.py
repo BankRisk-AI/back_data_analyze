@@ -16,13 +16,16 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import date
 
 import matplotlib.pyplot as plt
 import numpy as np
 
 from scripts.analyses.dataset import TRAIN_END
-from scripts.analyses.draw_graph import DEFAULT_INDICATORS, NPL_BREAK, _month_end
+from scripts.analyses.draw_graph import (
+    DEFAULT_INDICATORS,
+    NPL_BREAK,
+    _month_end,
+)
 
 E1_MINIMA = {"cet1_ratio": 0.07, "tier1_ratio": 0.085, "total_capital_ratio": 0.105}
 TAIL = 0.05

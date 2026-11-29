@@ -1,9 +1,12 @@
 from datetime import date
 
 import pytest
-
 from app.core.panel import (
-    _outliers, annualise_profit, crosses_series_break, growth_rate, hhi,
+    _outliers,
+    annualise_profit,
+    crosses_series_break,
+    growth_rate,
+    hhi,
     is_quarter_pair,
 )
 
@@ -50,8 +53,17 @@ def test_permanent_series_break_only_nulls_cross_definition_growth():
 
 # --- AUD-4b: configurable loan series break, ROE flags ---------------------------------
 
-from app.core.panel import (FactIndex, PanelContext, _flags, _npl_ratio, _quarterly_changes, _roe,  # noqa: E402
-                            _yearly_growth, loan_series_break, npl_series_break)
+from app.core.panel import (  # noqa: E402
+    FactIndex,
+    PanelContext,
+    _flags,
+    _npl_ratio,
+    _quarterly_changes,
+    _roe,
+    _yearly_growth,
+    loan_series_break,
+    npl_series_break,
+)
 
 
 def _ctx(loan_break, npl_break=date(2020, 6, 30), periods=(date(2019, 12, 31), date(2020, 12, 31))):
@@ -89,8 +101,9 @@ def test_series_breaks_are_read_from_panel_yaml_and_required(tmp_path):
 
 
 def test_breaks_not_in_ml_yaml_and_ml_uses_core_interface():
-    import yaml
     from pathlib import Path
+
+    import yaml
     assert "npl_series_break" not in yaml.safe_load(Path("config/ml.yaml").read_text())
     assert "loan_series_break" not in yaml.safe_load(Path("config/ml.yaml").read_text())
     cfg = yaml.safe_load(Path("config/panel.yaml").read_text())

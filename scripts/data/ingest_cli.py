@@ -1,8 +1,8 @@
 import argparse
 import json
 import sys
-from app.core.config import get_max_upload_bytes, get_schema, get_storage_dir
 
+from app.core.config import get_max_upload_bytes, get_schema, get_storage_dir
 from app.modules.eba_ingest.application.ingest_service import (
     drop_staging,
     ingest,

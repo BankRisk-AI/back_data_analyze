@@ -15,10 +15,19 @@ from psycopg2.extras import Json
 
 from app.core.data_decisions import DataDecision, load_data_decisions
 from app.core.preflight import collision_check
-from app.modules.eba_ingest.domain.bank_identity import BankMetadata, merge_metadata, resolve_leis
+from app.modules.eba_ingest.domain.bank_identity import (
+    BankMetadata,
+    merge_metadata,
+    resolve_leis,
+)
 from app.modules.eba_ingest.domain.exceptions import LoadError
+from app.shared.sql.predicates import (
+    NUMBER_REGEX,
+    aggregate_rows_predicate,
+    blank_text,
+    numeric_amount,
+)
 from app.shared.staging import staging_identifier
-from app.shared.sql.predicates import NUMBER_REGEX, aggregate_rows_predicate, blank_text, numeric_amount
 
 
 def _norm(value) -> str:
@@ -97,7 +106,9 @@ LEI_SHAPE = re.compile(r"[A-Za-z0-9]{20}")        # a history cell that is not a
 def _metadata(path: str):
     if not path:
         return []
-    from app.modules.eba_ingest.infrastructure.readers.readers import xlsx_bank_list_sheet
+    from app.modules.eba_ingest.infrastructure.readers.readers import (
+        xlsx_bank_list_sheet,
+    )
 
     sheet = xlsx_bank_list_sheet(path)
     if sheet is None:

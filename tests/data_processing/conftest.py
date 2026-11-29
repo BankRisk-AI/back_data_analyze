@@ -14,10 +14,9 @@ from urllib.parse import urlparse
 
 import psycopg2
 import pytest
+from app.core.database import init_database
 from dotenv import dotenv_values
 from psycopg2 import sql
-
-from app.core.database import init_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL") or dotenv_values(PROJECT_ROOT / ".env").get("TEST_DATABASE_URL")
@@ -109,11 +108,13 @@ def db(database_url, tmp_path):
     cur = conn.cursor()
     cur.execute(sql.SQL("SET search_path TO {}, public").format(sql.Identifier(SCHEMA)))
     cur.execute("""TRUNCATE audit_log, decision_log, job, source_file, import_batch, app_user RESTART IDENTITY CASCADE""")
-    cur.execute("INSERT INTO app_user(username, password_hash, role) VALUES ('admin', 'x', 'administrator')")
+    cur.execute("INSERT INTO app_user(username, password_hash, role) VALUES ('admin', 'x', 'admin')")
     cur.execute("DROP SCHEMA IF EXISTS staging CASCADE")
     cur.execute("CREATE SCHEMA staging")
     helper = SimpleNamespace(cur=cur, conn=conn, database_url=database_url, storage=str(tmp_path / "storage"),
                              dir=tmp_path, schema=SCHEMA)
+    helper.bearer = lambda role="admin", username=None: bearer(helper, role, username)       # Authorization header of a logged-in user
+    helper.login_as = lambda role="admin", username=None: login_as(helper, role, username)      # the Session of a real login
     with _application_database(database_url):
         try:
             yield helper
@@ -123,3 +124,35 @@ def db(database_url, tmp_path):
             cur.execute("CREATE SCHEMA staging")
     cur.close()
     conn.close()
+
+
+# ---- authentication helpers (STAGE-6) -------------------------------------------------------------------------------
+TEST_PASSWORD = "correct-horse-battery-1"
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _cheap_argon2():
+    """argon2id with the minimum cost: the tests hash many passwords."""
+    from app.modules.auth.application.config import (
+        override_settings,
+        reset_settings,
+    )
+    override_settings(argon2_memory_kib=8, argon2_time_cost=1, argon2_parallelism=1)
+    yield
+    reset_settings()
+
+
+def login_as(db, role: str = "admin", username: str | None = None):
+    """A real login (argon2 + refresh token family) of a test user; returns the Session. 'admin' is the user the db fixture creates."""
+    from app.modules.auth.application import passwords, sessions
+    username = username or ("admin" if role == "admin" else "analyst")
+    db.cur.execute("SELECT 1 FROM app_user WHERE username = %s", (username,))
+    if db.cur.fetchone():
+        db.cur.execute("UPDATE app_user SET password_hash = %s, role = %s WHERE username = %s", (passwords.hash_password(TEST_PASSWORD), role, username))
+    else:
+        db.cur.execute("INSERT INTO app_user(username, password_hash, role) VALUES (%s, %s, %s)", (username, passwords.hash_password(TEST_PASSWORD), role))
+    return sessions.login(db.schema, username, TEST_PASSWORD)
+
+
+def bearer(db, role: str = "admin", username: str | None = None) -> dict:
+    return {"Authorization": f"Bearer {login_as(db, role, username).access.token}"}

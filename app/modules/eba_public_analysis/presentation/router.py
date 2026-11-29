@@ -1,17 +1,30 @@
 from __future__ import annotations
 
 from typing import Annotated, Literal
-from fastapi import APIRouter, Path, Query
+
+from fastapi import APIRouter, Depends, Path, Query
 
 from app.core.api import problem_responses
 from app.core.config import get_schema
+from app.modules.auth.public import require_user
 from app.modules.eba_public_analysis.application import datasets as dataset_svc
 from app.modules.eba_public_analysis.application import panel as panel_svc
 from app.modules.eba_public_analysis.domain import MAX_PAGE_SIZE
 from app.modules.eba_public_analysis.presentation.schemas import (
-    Aggregate, BankList, CrossSection, Histogram, IndicatorSeries, PanelFeatures,
-    PanelSeries, Preview, Profile, PublicPeriod, ReportQuarter, ReportType,
-    ReportYear, Scatter,
+    Aggregate,
+    BankList,
+    CrossSection,
+    Histogram,
+    IndicatorSeries,
+    PanelFeatures,
+    PanelSeries,
+    Preview,
+    Profile,
+    PublicPeriod,
+    ReportQuarter,
+    ReportType,
+    ReportYear,
+    Scatter,
 )
 
 TAG = "public-analysis"
@@ -21,7 +34,7 @@ AggregateFunction = Literal["sum", "avg", "min", "max", "count"]
 
 def build_router(schema: str | None = None) -> APIRouter:
     schema = schema or get_schema()
-    router = APIRouter(prefix="/api/public", tags=[TAG])
+    router = APIRouter(prefix="/api/public", tags=[TAG], dependencies=[Depends(require_user)])
 
     @router.get("/periods", response_model=list[PublicPeriod], operation_id="list_public_analysis_periods",
                 summary="List active public periods")

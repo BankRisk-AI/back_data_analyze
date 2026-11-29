@@ -10,8 +10,15 @@ import argparse
 import time
 from pathlib import Path
 
-from scripts.common import (EDITIONS, edition_files, make_import_worker, run_job, select_target,
-                            stage_job_id, target_summary)
+from scripts.common import (
+    EDITIONS,
+    edition_files,
+    make_import_worker,
+    run_job,
+    select_target,
+    stage_job_id,
+    target_summary,
+)
 from scripts.data.reset_data import recreate_staging_schema
 from scripts.data.smoke_sample import DEFAULT_LEIS, build_sample
 
@@ -20,9 +27,9 @@ REPORT = Path("docs/design/stage2_smoke.md")
 
 def _truncate_test_tables() -> None:
     """Truncate every table of the test schema (schema_migrations kept)."""
-    from psycopg2 import sql
     from app.core.config import get_schema
     from app.core.database import connect
+    from psycopg2 import sql
     with connect(get_schema()) as conn, conn.cursor() as cur:
         cur.execute("""SELECT tablename FROM pg_tables
                        WHERE schemaname=current_schema() AND tablename <> 'schema_migrations'""")
@@ -37,7 +44,9 @@ def _run_edition(worker, sample_root: Path, label: str) -> tuple[str, str, str, 
     from app.core.config import get_schema, get_storage_dir, get_user_id
     from app.modules.eba_ingest.application.load_service import enqueue_load
     from app.modules.eba_ingest.application.upload_service import enqueue_import
-    from app.modules.eba_processing.application.validation import enqueue_validation
+    from app.modules.eba_processing.application.validation import (
+        enqueue_validation,
+    )
     phase, error, started = "register", "", time.perf_counter()
     try:
         import_id = enqueue_import(edition_files(sample_root / label), get_storage_dir(),

@@ -27,9 +27,19 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "config":
         from app.modules.eba_processing.domain import (
-            AGGREGATIONS, CLIPS, DEFAULT_BINS, DEFAULT_PAGE_SIZE, DEFAULT_SCATTER_POINTS,
-            DEFAULT_TOP_VALUES, MAX_BINS, MAX_PAGE_SIZE, MAX_SCATTER_POINTS, MAX_TOP_VALUES,
-            QUERY_TIMEOUT_SECONDS, RULES, SCALES, SEVERITIES,
+            AGGREGATIONS,
+            CLIPS,
+            DEFAULT_BINS,
+            DEFAULT_PAGE_SIZE,
+            DEFAULT_SCATTER_POINTS,
+            MAX_BINS,
+            MAX_PAGE_SIZE,
+            MAX_SCATTER_POINTS,
+            MAX_TOP_VALUES,
+            QUERY_TIMEOUT_SECONDS,
+            RULES,
+            SCALES,
+            SEVERITIES,
         )
         config = {
             "default_page_size": DEFAULT_PAGE_SIZE, "max_page_size": MAX_PAGE_SIZE,
@@ -44,7 +54,10 @@ def main(argv=None) -> int:
         print(json.dumps(config, indent=2))
         return 0
     from app.core.exceptions import AppError
-    from app.modules.eba_processing.application.validation import report_to_dict, run_validation
+    from app.modules.eba_processing.application.validation import (
+        report_to_dict,
+        run_validation,
+    )
     try:
         report = report_to_dict(run_validation(a.import_id, get_schema(), emit=lambda message, percent: print(f"  {percent:3d}%  {message}", file=sys.stderr)))
     except AppError as e:

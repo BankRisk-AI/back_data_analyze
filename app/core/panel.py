@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import math
 import statistics
 from collections import defaultdict
@@ -11,11 +10,10 @@ from datetime import date
 from pathlib import Path
 
 import yaml
-from psycopg2.extras import Json
-
-from app.core.panel_reader import loan_series_break, npl_series_break  # noqa: F401  (re-exported)
 from app.core.hooks import PanelRebuilt, run_after_panel_rebuild
+from app.core.panel_reader import loan_series_break, npl_series_break  # noqa: F401  (re-exported)
 from app.core.specialists import specialist_leis
+from psycopg2.extras import Json
 
 FLAG_NAMES = {
     "missing_in_source", "invalid_denominator", "not_applicable_before_ifrs9",

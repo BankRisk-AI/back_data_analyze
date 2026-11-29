@@ -12,7 +12,7 @@ import numpy as np
 from sklearn.metrics import average_precision_score
 
 from app.modules.eba_ml.application.dataset import folds
-from app.modules.eba_ml.application.models import model_factory, _search_configs
+from app.modules.eba_ml.application.models import _search_configs, model_factory
 
 
 def run_fold_search(

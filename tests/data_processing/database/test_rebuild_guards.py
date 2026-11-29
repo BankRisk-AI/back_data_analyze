@@ -1,6 +1,5 @@
 """AUD-5: the rebuild command refuses a database that holds data and a database named `eba` without --confirm-prod."""
 import pytest
-
 from scripts.data import rebuild_all
 
 

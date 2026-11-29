@@ -1,4 +1,3 @@
-from pathlib import Path
 
 from app.core.module import ModuleSpec
 from app.modules.eba_ingest.application.worker_handler import register_handlers

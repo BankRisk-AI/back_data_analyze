@@ -8,16 +8,28 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from scripts.common import (EDITIONS, edition_files, make_import_worker, run_job, select_target,
-                            stage_job_id, target_summary)
+from scripts.common import (
+    EDITIONS,
+    edition_files,
+    make_import_worker,
+    run_job,
+    select_target,
+    stage_job_id,
+    target_summary,
+)
 
 
 def import_edition(worker, directory: Path, label: str, reload_reason: str | None = None) -> None:
     """Stage, validate and load one edition; SystemExit names the failing phase."""
     from app.core.config import get_schema, get_storage_dir, get_user_id
     from app.modules.eba_ingest.application.load_service import enqueue_load
-    from app.modules.eba_ingest.application.upload_service import Reload, enqueue_import
-    from app.modules.eba_processing.application.validation import enqueue_validation
+    from app.modules.eba_ingest.application.upload_service import (
+        Reload,
+        enqueue_import,
+    )
+    from app.modules.eba_processing.application.validation import (
+        enqueue_validation,
+    )
     import_id = enqueue_import(edition_files(directory), get_storage_dir(), user_id=get_user_id(),
                                edition_label=label, schema=get_schema(),
                                reload=Reload(label, reload_reason) if reload_reason is not None else None)

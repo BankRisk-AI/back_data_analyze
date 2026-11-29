@@ -3,8 +3,6 @@ import re
 from datetime import date
 from pathlib import Path
 
-import pytest
-
 from app.core.panel_reader import npl_series_break
 from app.modules.eba_rules.domain import rule_evaluation as ev
 

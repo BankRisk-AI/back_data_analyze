@@ -4,6 +4,9 @@
 Stage R-1 complete (2026-11-25): structural refactor. `app/` = API, worker, services, domain; all terminal commands in `scripts/` (see `scripts/README.md`); thesis hypotheses in `scripts/hypotheses/` (`python -m scripts.hypotheses.main --run <dir> [--quick]`). `python -m app` only has `serve` and `worker`. Behaviour unchanged: golden (a) hypotheses on T3_primary identical; golden (b) retrain in `data/ml/R1_golden` is verified with `python -m scripts.ml.compare_runs data/ml/T3_primary data/ml/R1_golden` (log: R1 background run).
 Previous: T-4c (test suite cannot touch prod; DATABASE_URL locked to eba_test). 110 unit tests pass.
 
+## STAGE-6 AUTH (2026-11-29)
+JWT authentication + roles `user`/`admin`: `app/modules/auth/`, migration `core/016_auth.sql` (applied to `eba_test`; **not yet to `eba`**: owner runs `python -m scripts.data.init_db --target prod`), `config/auth.yaml`, `JWT_SECRET` in `.env` (required), first admin `python -m app create-admin --username NAME`. Every route needs a login except login/refresh/logout and `GET /api/health` (status only); admin-only routes = import upload/load/validation/drop staging, ML dataset/train/cancel/promote/archive/delete, user management, audit. Browser: HttpOnly cookies + `X-CSRF-Token`; scripts: Bearer. `audit_log` append-only (row trigger). Design `docs/design/auth.md`, UI contract `docs/design/ui_auth_contract.md`. Dependencies `argon2-cffi`, `PyJWT` (`requirements.txt`).
+
 ## T-7 (2026-11-29)
 Revised design (post-hoc) on the rebuilt `eba`: `python -m scripts.ml.t7.run --scratch DIR`; outputs only in `data/ml/T7_final/` (README there). Checkpoint reproduced exactly (2,099 / 88 / 49 / 37 / 23; test 529 rows, 21 events). Selected XGB by best mean CV PR-AUC (0.221; LR 0.210, RF 0.202); test ROC 0.753, PR-AUC 0.099 (base 0.040), wide CIs. H1a, H1b, H3 not supported (H3 as chapter 3 defines it (trend = loan_growth_yoy): mean CV dROC-AUC +0.008, Wilcoxon exploratory, test dROC -0.019 CI includes 0), H2 descriptive only, H5 not supported (Table 3.6 families: Earnings > Asset quality > Concentration > Capital, Liquidity empty; H1a, H3, H5 aligned with chapter 3 in T-7e; T-7d also publication-aligned and implausible-value sensitivities, numbers in results.json). Results `docs/audit/T-7_results.md`, choices `docs/ml/T-7_decisions.md` (rows 4, 6, 9 confirmed: test-period data visible when chosen). Code `scripts/ml/t7/`, tests `tests/unit/test_t7_dataset.py`. Nothing registered; T3 (`data/ml/reference`) stays the pre-specified result.
 
@@ -136,3 +139,6 @@ Alert API default = active profile (module.yaml), labels by sha; F5/F6 in eba_ru
 
 ## Next step
 T-4b complete. All 5 items done.
+
+## DOCS-AUTH (2026-11-29)
+`/api/auth/token` returns the access token only (no refresh token; `/api/auth/token/refresh` removed). OpenAPI has an `HTTPBearer` scheme on every non-public operation. `/docs`, `/redoc`, `/openapi.json` need no login only with `EBA_ENABLE_DOCS=1` and `EBA_ENV=development`; otherwise login (off by default). New setting `EBA_ENV` (default production). Tests in `tests/data_processing/database/auth/test_auth_api.py`.

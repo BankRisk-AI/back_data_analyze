@@ -7,8 +7,8 @@ import threading
 import time
 
 from app.core.database import connect
-from app.core.worker.registry import Job, JobHandlerRegistry
 from app.core.logging import get_logger
+from app.core.worker.registry import Job, JobHandlerRegistry
 
 logger = get_logger(__name__)
 

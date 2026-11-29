@@ -3,7 +3,6 @@ Synthetic panel only; no database."""
 from datetime import date
 
 import numpy as np
-
 from scripts.analyses.events import RECOMMENDED, label_rows
 from scripts.analyses.features import build_features
 from scripts.ml.t7 import models as mdl

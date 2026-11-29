@@ -1,16 +1,14 @@
 """Reproducible PNG figures for the rule-engine and panel results."""
 from __future__ import annotations
 
-from collections import defaultdict
-from datetime import date, datetime
 import csv
 import hashlib
 import json
+from collections import defaultdict
+from datetime import date, datetime
 from pathlib import Path
-from typing import Any
 
 import yaml
-
 from app.core.database import connect
 from app.core.panel_reader import load_panel
 
@@ -95,7 +93,8 @@ def _f1(cur, out, labels):
         ax.plot([_date(p) for p in periods], shares, label=version)
         csv_rows.extend([[version, p, f"{s:.8f}"] for p, s in zip(periods, shares)])
     ax.set(title="Share of banks in red alert by profile", xlabel=labels["period"], ylabel=labels["share"])
-    ax.legend(); ax.tick_params(axis="x", rotation=60)
+    ax.legend()
+    ax.tick_params(axis="x", rotation=60)
     _period_marker(ax, "201809", "quarterly data from here")
     _period_marker(ax, "202006", "NPL definition change")
     _save(fig, out, "F1", csv_rows, "Share of evaluated non-specialist banks in red alert by profile version.")
@@ -119,7 +118,8 @@ def _f2(cur, out, labels):
                  labels=[labels[level] for level in ("green", "amber", "red", "not_evaluated")])
     ax.set_xticks(list(x), periods)
     ax.set(title="Alert levels over time", xlabel=labels["period"], ylabel="Share (%)")
-    ax.legend(); ax.tick_params(axis="x", rotation=60)
+    ax.legend()
+    ax.tick_params(axis="x", rotation=60)
     _save(fig, out, "F2", [["period", "green", "amber", "red", "not_evaluated"]] +
           [[p] + [f"{shares[i][j]:.8f}" for i in range(4)] for j, p in enumerate(periods)],
           "Shares of evaluated non-specialist alert levels; specialists are excluded.")
@@ -152,7 +152,8 @@ def _f3(cur, out, labels, names):
     ax.set(xlim=(0, len(periods)), ylim=(0, len(banks)), yticks=[i + .5 for i in range(len(banks))],
            yticklabels=banks, xticks=[i + .5 for i in range(len(periods))], xticklabels=periods,
            title="Bank-period alert levels", xlabel=labels["period"])
-    ax.invert_yaxis(); ax.tick_params(axis="x", rotation=60)
+    ax.invert_yaxis()
+    ax.tick_params(axis="x", rotation=60)
     _save(fig, out, "F3", [["bank", *periods]] + [[bank, *row] for bank, row in zip(banks, matrix)],
           "Bank-period alert levels; white is not in sample and grey is not evaluated.")
 
@@ -164,17 +165,24 @@ def _f4(cur, out):
         year = prow["period"].strftime("%Y")
         features = [prow[f] for f in ("cet1_ratio", "npl_ratio", "roe_annualised", "leverage_ratio")]
         for key, value in zip(("CET1 ratio", "NPL ratio", "RoCET1", "Leverage ratio"), features):
-            if value is not None: values[key][year].append(value)
+            if value is not None:
+                values[key][year].append(value)
     fig, axes = plt.subplots(2, 2, figsize=(11, 7), sharex=True)
     for index, (ax, key) in enumerate(zip(axes.flat, values)):
         years = sorted(values[key])
         x = [int(year) for year in years]
         med, lo, hi = [], [], []
         for year in years:
-            data = sorted(values[key][year]); n = len(data)
-            med.append(data[n // 2] * 100); lo.append(data[n // 4] * 100); hi.append(data[(3 * n) // 4] * 100)
-        ax.plot(x, med); ax.fill_between(x, lo, hi, alpha=.2)
-        ax.set_title(key); ax.set_ylabel("%"); ax.tick_params(axis="x", rotation=60)
+            data = sorted(values[key][year])
+            n = len(data)
+            med.append(data[n // 2] * 100)
+            lo.append(data[n // 4] * 100)
+            hi.append(data[(3 * n) // 4] * 100)
+        ax.plot(x, med)
+        ax.fill_between(x, lo, hi, alpha=0.2)
+        ax.set_title(key)
+        ax.set_ylabel("%")
+        ax.tick_params(axis="x", rotation=60)
         if key == "NPL ratio":
             ax.axvline(2020, color="#555555", linestyle="--", linewidth=0.8)
             ax.text(2020, .9, "NPL definition change", transform=ax.get_xaxis_transform(),
@@ -222,7 +230,8 @@ def _f6(cur, out, labels, crisis, stable):
         grouped = defaultdict(lambda: defaultdict(int))
         final = {}
         for _sha, period, level, name, payload in rows:
-            if bank.casefold() not in name.casefold(): continue
+            if bank.casefold() not in name.casefold():
+                continue
             for family, data in (payload or {}).get("family_scores", {}).items():
                 grouped[period][family] = data.get("score", 0)
             final[period] = score_map[level]
@@ -244,7 +253,7 @@ def _f6(cur, out, labels, crisis, stable):
 
 def _f7(cur, out):
     plt = _matplotlib()
-    from scripts.ml.event_evaluation import evaluate_baselines, evaluate_events
+    from scripts.ml.event_evaluation import evaluate_baselines
     baselines = evaluate_baselines(cur.connection, "eu_eba", "config/events.yaml")
     points = [(name, data) for name, data in baselines["baselines"].items()]
     points = [(name, data) for name, data in points
@@ -381,18 +390,30 @@ def generate(target: str, out_dir: str, lang: str = "en", only: list[str] | None
         with conn, conn.cursor() as cur:
             out = Path(out_dir)
             labels = LABELS[lang]
-            if "F1" in selected: _f1(cur, out, labels)
-            if "F2" in selected: _f2(cur, out, labels)
-            if "F3" in selected: _f3(cur, out, labels, config.get("banks", []))
-            if "F4" in selected: _f4(cur, out)
-            if "F5" in selected: _f5(cur, out, labels)
-            if "F6" in selected: _f6(cur, out, labels, config.get("crisis_bank", "Piraeus"), config.get("stable_bank", "BNP Paribas"))
-            if "F7" in selected: _f7(cur, out)
-            if "F8" in selected: _f8(cur, out)
-            if "F9" in selected: _f9(cur, out)
-            if "F10" in selected: _f10(cur, out)
-            if "F11" in selected: _f11(cur, out)
-            if "F12" in selected: _f12(cur, out)
+            if "F1" in selected:
+                _f1(cur, out, labels)
+            if "F2" in selected:
+                _f2(cur, out, labels)
+            if "F3" in selected:
+                _f3(cur, out, labels, config.get("banks", []))
+            if "F4" in selected:
+                _f4(cur, out)
+            if "F5" in selected:
+                _f5(cur, out, labels)
+            if "F6" in selected:
+                _f6(cur, out, labels, config.get("crisis_bank", "Piraeus"), config.get("stable_bank", "BNP Paribas"))
+            if "F7" in selected:
+                _f7(cur, out)
+            if "F8" in selected:
+                _f8(cur, out)
+            if "F9" in selected:
+                _f9(cur, out)
+            if "F10" in selected:
+                _f10(cur, out)
+            if "F11" in selected:
+                _f11(cur, out)
+            if "F12" in selected:
+                _f12(cur, out)
     finally:
         conn.close()
     out = Path(out_dir)

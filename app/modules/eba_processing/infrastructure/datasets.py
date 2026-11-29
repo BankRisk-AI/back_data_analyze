@@ -6,8 +6,15 @@ from dataclasses import dataclass
 from psycopg2 import sql
 
 from app.core.exceptions import InvalidParameter
-from app.modules.eba_processing.domain.exceptions import DatasetNotFound, ImportNotFound
-from app.shared.staging import STAGING_SCHEMA, staging_identifier, staging_table_name
+from app.modules.eba_processing.domain.exceptions import (
+    DatasetNotFound,
+    ImportNotFound,
+)
+from app.shared.staging import (
+    STAGING_SCHEMA,
+    staging_identifier,
+    staging_table_name,
+)
 
 
 @dataclass(frozen=True)

@@ -1,14 +1,12 @@
 """One place that renders every error as application/problem+json (RFC 9457); modules only raise AppError subclasses."""
 from __future__ import annotations
 
+from app.core.exceptions import AppError
 from app.core.logging import get_logger
-
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
-
-from app.core.exceptions import AppError
 
 logger = get_logger(__name__)
 

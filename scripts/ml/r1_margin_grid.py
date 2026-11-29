@@ -12,13 +12,12 @@ import json
 from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import fbeta_score, precision_score, recall_score
-
 from app.core.config import get_schema
 from app.core.database import connect
 from app.modules.eba_ml.application.config import load_ml_config
 from app.modules.eba_ml.application.dataset import build_dataset
 from app.modules.eba_rules.public import r1_alert, r1_margin_grid_pp
+from sklearn.metrics import fbeta_score, precision_score, recall_score
 
 
 def grid_rows(rows: list[dict], y: np.ndarray, r0_levels: dict, margins_pp: list[float]) -> list[dict]:

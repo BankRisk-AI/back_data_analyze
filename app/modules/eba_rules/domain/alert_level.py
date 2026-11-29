@@ -8,7 +8,11 @@ from __future__ import annotations
 from typing import Any
 
 from app.modules.eba_rules.domain.rule_evaluation import (
-    PanelIndex, evaluate_rule, rule_family, rule_severity)
+    PanelIndex,
+    evaluate_rule,
+    rule_family,
+    rule_severity,
+)
 
 FAMILIES = ("capital", "asset_quality", "profitability", "dynamics")
 REQUIRED_INPUTS = ("cet1_ratio", "tier1_ratio", "total_capital_ratio")   # a row without them is never rated

@@ -2,12 +2,10 @@
 import itertools
 
 import pytest
-
-from openpyxl import Workbook
-
 from app.modules.eba_ingest import ingest
 from app.modules.eba_ingest.application.load_service import LoadError, run_load
 from app.modules.eba_ingest.application.upload_service import Reload
+from openpyxl import Workbook
 
 OTH = "LEI_Code,NSA,Period,Item,Label,Assets_FV,Amount,Fin_end_year,N_quarters,Footnote\n"
 X, Y, Z, W = ("A" * 20, "B" * 20, "C" * 20, "D" * 20)   # not X...X: that is the aggregate bucket

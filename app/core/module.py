@@ -5,9 +5,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from fastapi import APIRouter
-
 from app.core.worker import JobHandlerRegistry
+from fastapi import APIRouter
 
 
 @dataclass(frozen=True)

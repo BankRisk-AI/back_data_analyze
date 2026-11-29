@@ -1,6 +1,5 @@
 """Alert profile resolution and labels: default = active profile of module.yaml; labels come from the sha."""
 import pytest
-
 from app.core.exceptions import BadRequestError, NotFoundError
 from app.modules.eba_rules.application import alert_queries as analysis
 from app.modules.eba_rules.application.profiles import profile_labels

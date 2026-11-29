@@ -1,7 +1,6 @@
 
-from psycopg2.extras import Json
-
 from app.modules.eba_rules.public import evaluate_panel
+from psycopg2.extras import Json
 
 
 def test_persisted_alerts_are_idempotent(db, tmp_path):

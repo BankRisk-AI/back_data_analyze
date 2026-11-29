@@ -308,9 +308,10 @@ def import_t3_primary_experiment(
             cur.execute("UPDATE ml_dataset SET protected=true WHERE dataset_id=%s", (dataset_id,))
 
         # Build dataset and labels for refit
+        import yaml
+
         from app.modules.eba_ml.application.dataset import build_dataset
         from app.modules.eba_ml.domain.labels import build_labels
-        import yaml
         cfg = yaml.safe_load(Path("config/ml.yaml").read_text())
         dataset_obj = build_dataset(conn, grid, robustness=True)
         r0_levels = regulatory_levels()
@@ -336,8 +337,9 @@ def import_t3_primary_experiment(
         except Exception:
             git_commit = "unknown"
 
-        from app.modules.eba_ml.application.models import SEED, model_factory
         import joblib
+
+        from app.modules.eba_ml.application.models import model_factory
 
         selected_params = result["selected_parameters"]
         pos_weight = (len(train_idx) - int(y[train_idx].sum())) / max(1, int(y[train_idx].sum()))
