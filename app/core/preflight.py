@@ -3,12 +3,10 @@ from __future__ import annotations
 
 from collections import Counter
 
-from psycopg2 import sql
-
 from app.core.data_decisions import load_data_decisions
-from app.shared.staging import staging_identifier
 from app.shared.sql.predicates import NUMBER_REGEX, aggregate_rows_predicate
-
+from app.shared.staging import staging_identifier
+from psycopg2 import sql
 
 TARGETS = {
     "tr_oth": ("fact_oth", ("assets_fv", "assets_stages", "exposure", "financial_instruments", "fin_end_year", "n_quarters")),

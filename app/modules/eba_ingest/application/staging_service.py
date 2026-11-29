@@ -2,8 +2,8 @@
 `process_import` is what the worker runs; `ingest` is the synchronous all-or-nothing path used by the command line."""
 from __future__ import annotations
 
-import time
 import re
+import time
 from dataclasses import dataclass
 
 from app.core.config import get_schema
@@ -13,8 +13,8 @@ from app.modules.eba_ingest.application.upload_service import (
     DEFAULT_MAX_BYTES,
     Reload,
     check_before_registering,
-    register_reload,
     register_files,
+    register_reload,
     remove_files,
     store_files,
 )

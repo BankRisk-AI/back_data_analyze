@@ -12,7 +12,6 @@ from typing import Any
 import yaml
 
 from app.core.exceptions import AppError
-
 from app.modules.eba_rules.domain.profile_schema import validate_profile
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "config"

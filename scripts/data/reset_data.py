@@ -29,10 +29,10 @@ def _check_confirmation(confirm: str) -> None:
 
 def _truncate_with_audit() -> dict[str, int]:
     """Audit the row counts, then truncate all application tables; return the counts before."""
-    from psycopg2 import sql
-    from psycopg2.extras import Json
     from app.core.config import get_schema, get_user_id
     from app.core.database import connect
+    from psycopg2 import sql
+    from psycopg2.extras import Json
     conn = connect(get_schema())
     try:
         with conn, conn.cursor() as cur:

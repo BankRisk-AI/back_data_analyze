@@ -10,8 +10,7 @@ import argparse
 import time
 from pathlib import Path
 
-from scripts.common import (EDITIONS, edition_files, make_import_worker, run_job, select_target,
-                            stage_job_id, target_summary)
+from scripts.common import EDITIONS, edition_files, make_import_worker, run_job, select_target, stage_job_id, target_summary
 from scripts.data.reset_data import recreate_staging_schema
 from scripts.data.smoke_sample import DEFAULT_LEIS, build_sample
 
@@ -20,9 +19,9 @@ REPORT = Path("docs/design/stage2_smoke.md")
 
 def _truncate_test_tables() -> None:
     """Truncate every table of the test schema (schema_migrations kept)."""
-    from psycopg2 import sql
     from app.core.config import get_schema
     from app.core.database import connect
+    from psycopg2 import sql
     with connect(get_schema()) as conn, conn.cursor() as cur:
         cur.execute("""SELECT tablename FROM pg_tables
                        WHERE schemaname=current_schema() AND tablename <> 'schema_migrations'""")

@@ -5,7 +5,6 @@ from datetime import datetime, timedelta, timezone
 
 import jwt
 import pytest
-
 from app.modules.auth.application import passwords, tokens
 from app.modules.auth.application.config import jwt_secret, override_settings, reset_settings
 from app.modules.auth.domain.exceptions import AuthConfigError, TokenExpired, TokenInvalid, WeakPassword
@@ -136,5 +135,7 @@ def test_csrf_token_is_bound_to_the_session():
     ("GET", "/docs", False), ("GET", "/redoc", False), ("GET", "/openapi.json", False),
     ("GET", "/", True), ("GET", "/assets/app.js", True), ("GET", "/imports/3", True),
 ])
-def test_public_paths(method, path, public):
+def test_public_paths(method, path, public, monkeypatch):
+    monkeypatch.delenv("EBA_ENABLE_DOCS", raising=False)      # the docs pages are public only in development, whatever .env says
+    monkeypatch.delenv("EBA_ENV", raising=False)
     assert is_public(method, path) is public

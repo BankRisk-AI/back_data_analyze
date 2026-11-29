@@ -7,14 +7,14 @@ import time
 import uuid
 from collections.abc import Callable
 
-from fastapi import FastAPI, Request
+from app.core.config import get_enable_docs
+from app.core.logging import configure_logging, get_logger, request_id_var
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .errors import install_error_handlers
-from app.core.config import get_enable_docs
-from app.core.logging import configure_logging, get_logger, request_id_var
 
 
 class SpaStaticFiles(StaticFiles):

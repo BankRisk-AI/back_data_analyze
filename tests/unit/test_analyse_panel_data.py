@@ -2,7 +2,6 @@
 from datetime import date
 
 import pytest
-
 from scripts.analyses import panel_data
 
 

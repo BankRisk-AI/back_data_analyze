@@ -8,10 +8,10 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-from sklearn.metrics import average_precision_score
-
 from app.modules.eba_ml.application.dataset import folds
 from app.modules.eba_ml.application.models import _search_configs, model_factory
+from sklearn.metrics import average_precision_score
+
 from scripts.hypotheses.context import RunContext
 from scripts.hypotheses.stats import bootstrap_metric_difference, wilcoxon_one_sided
 

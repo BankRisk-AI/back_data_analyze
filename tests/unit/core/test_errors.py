@@ -1,8 +1,7 @@
-from fastapi import APIRouter
-from fastapi.testclient import TestClient
-
 from app.core.api import create_base_app
 from app.core.exceptions import AppError, InvalidParameter, NotFoundError
+from fastapi import APIRouter
+from fastapi.testclient import TestClient
 
 
 class Teapot(AppError):

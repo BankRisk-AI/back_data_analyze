@@ -5,7 +5,9 @@ Seeds and removes its own rows (10 synthetic banks); never reads production data
 from __future__ import annotations
 
 import pytest
+
 from ml_synthetic import clear_panel, seed_panel
+
 
 @pytest.fixture()
 def seeded(db):

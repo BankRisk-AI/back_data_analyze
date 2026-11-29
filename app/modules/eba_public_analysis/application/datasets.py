@@ -60,7 +60,7 @@ def profile(version_id: int, dataset: str, schema: str) -> dict:
             ensure_active(cur, version_id)
             cur.execute(f"SELECT count(*), min(amount), max(amount), avg(amount) FROM {view} WHERE version_id=%s", (version_id,))
             rows, minimum, maximum, mean = cur.fetchone()
-            cur.execute(f"""SELECT column_name FROM information_schema.columns
+            cur.execute("""SELECT column_name FROM information_schema.columns
                             WHERE table_schema=current_schema() AND table_name=%s ORDER BY ordinal_position""",
                         (view,))
             columns = []

@@ -6,9 +6,9 @@ import argparse
 
 from app.core.config import get_schema
 from app.core.hooks import register_module_hooks
+from app.core.logging import configure_logging, get_logger
 from app.core.worker import JobHandlerRegistry, Worker
 from app.modules import MODULES
-from app.core.logging import configure_logging, get_logger
 
 logger = get_logger(__name__)
 

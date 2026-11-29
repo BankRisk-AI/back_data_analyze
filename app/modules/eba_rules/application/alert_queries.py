@@ -2,11 +2,10 @@
 from __future__ import annotations
 
 from app.core.exceptions import BadRequestError, InvalidParameter, NotFoundError
-from app.modules.eba_rules.application.profiles import (
-    active_profile_name, load_profile, profile_labels)
-from app.modules.eba_rules.domain.constants import MAX_PAGE_SIZE
 from app.core.read_session import read_session
 from app.core.specialists import specialist_leis
+from app.modules.eba_rules.application.profiles import active_profile_name, load_profile, profile_labels
+from app.modules.eba_rules.domain.constants import MAX_PAGE_SIZE
 
 
 def validate_page(page: int, page_size: int) -> None:
@@ -137,7 +136,8 @@ def alerts(period: str, profile: str | None, level: str | None, exclude_speciali
         clauses = ["a.profile_name=%s", "a.profile_sha256=%s", "to_char(v.period_end,'YYYYMM')=%s"]
         params: list = [name, sha, period]
         if level:
-            clauses.append("a.level=%s"); params.append(level)
+            clauses.append("a.level=%s")
+            params.append(level)
         cur.execute(f"""SELECT a.alert_id,a.bank_id,trim(b.lei),b.name,to_char(v.period_end,'YYYYMM'),
                                a.level,a.score,a.rule_results
                         FROM alert a JOIN dataset_version v USING(version_id) JOIN bank b USING(

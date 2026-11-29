@@ -1,4 +1,4 @@
-from __future__ import annotations
+from __future__ import annotations  # noqa: I001
 
 from typing import Annotated, Any
 
@@ -6,9 +6,9 @@ from fastapi import APIRouter, Body, Depends, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.api import problem_responses
-from app.core.exceptions import InvalidParameter
 from app.modules.auth.public import AuthUser, audited, require_admin, require_user
 from app.modules.eba_ml.application import service
+from app.core.exceptions import InvalidParameter
 
 TAG = "ml"
 PageParam = Annotated[int, Query(ge=1)]
@@ -174,7 +174,8 @@ def build_router(schema: str | None = None):
 
     @router.post("/models/compare", operation_id="compare_ml_models", summary="Compare ML models")
     def compare(model_ids: list[int] = Body(..., embed=True)):
-        if not 2 <= len(model_ids) <= 4: from app.core.exceptions import InvalidParameter; raise InvalidParameter("compare requires 2 to 4 models")
+        if not 2 <= len(model_ids) <= 4:
+            raise InvalidParameter("compare requires 2 to 4 models")  # noqa: I001
         return {"models": [service.get_row("ml_model", "model_id", value) for value in model_ids]}
 
     @router.get("/models/{model_id}", operation_id="get_ml_model", summary="Get ML model",

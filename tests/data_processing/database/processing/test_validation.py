@@ -1,12 +1,12 @@
 import pytest
-
 from app.core.worker import Worker
 from app.modules.eba_ingest import drop_staging
 from app.modules.eba_ingest.application.queries import StagingInUse
 from app.modules.eba_processing.application import validation as V
-from app.modules.eba_processing.domain.exceptions import NothingToValidate
 from app.modules.eba_processing.application.validation import report_to_dict
+from app.modules.eba_processing.domain.exceptions import NothingToValidate
 from app.worker import build_registry
+
 from processing_helpers import banks, stage
 
 BAD = [
@@ -61,7 +61,8 @@ def test_exact_duplicate_is_informational(db):
 
 def test_status_follows_the_result_and_the_report_is_stored(db):
     imp, fid = stage(db, banks(40))
-    status = lambda: (db.cur.execute("SELECT status FROM import_batch WHERE import_id = %s", (imp,)), db.cur.fetchone()[0])[1]
+    def status():
+        return (db.cur.execute("SELECT status FROM import_batch WHERE import_id = %s", (imp,)), db.cur.fetchone()[0])[1]
     assert status() == "uploaded"
     clean = V.run_validation(imp, db.schema)
     assert clean.can_proceed and (clean.errors, clean.warnings, clean.infos) == (0, 0, 0) and status() == "validated"
@@ -70,8 +71,9 @@ def test_status_follows_the_result_and_the_report_is_stored(db):
     assert not again.can_proceed and status() == "uploaded"                                                      # validated -> uploaded
     db.cur.execute("UPDATE import_batch SET status = 'loaded' WHERE import_id = %s", (imp,))
     V.run_validation(imp, db.schema)
-    assert status() == "loaded"                                                                                  # never touches later states
-    db.cur.execute("SELECT count(*) FROM decision_log WHERE import_id = %s AND step = 'validation_report'", (imp,)); assert db.cur.fetchone()[0] == 3
+    assert status() == "loaded"  # never touches later states
+    db.cur.execute("SELECT count(*) FROM decision_log WHERE import_id = %s AND step = 'validation_report'", (imp,))
+    assert db.cur.fetchone()[0] == 3
     state = V.get_validation(imp, db.schema)
     assert state["report"]["summary"] == {"errors": 1, "warnings": 0, "infos": 1, "can_proceed": False} and state["import_status"] == "loaded"
 
@@ -86,8 +88,10 @@ def test_an_empty_dimension_column_is_reported(db):
 def test_nothing_to_validate_without_staging_tables(db):
     imp, _ = stage(db, banks(5))
     drop_staging(imp, db.schema)
-    with pytest.raises(NothingToValidate): V.run_validation(imp, db.schema)
-    with pytest.raises(NothingToValidate): V.enqueue_validation(imp, db.schema)
+    with pytest.raises(NothingToValidate):
+        V.run_validation(imp, db.schema)
+    with pytest.raises(NothingToValidate):
+        V.enqueue_validation(imp, db.schema)
 
 
 def test_the_worker_runs_the_validation_job_with_progress(db):

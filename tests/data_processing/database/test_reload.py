@@ -1,13 +1,12 @@
 """Reload of an edition (`--replace-loaded`): scoped, audited, one active version per period, same banks and facts."""
 import pytest
 import yaml
-from openpyxl import Workbook
-
 from app.core.panel import compute_panel
 from app.modules.eba_ingest import ingest
 from app.modules.eba_ingest.application.load_service import LoadError, run_load
 from app.modules.eba_ingest.application.upload_service import Reload
 from app.modules.eba_ingest.domain import DuplicateFile, IngestError
+from openpyxl import Workbook
 from scripts.data import import_data
 
 OTH = "LEI_Code,NSA,Period,Item,Label,Assets_FV,Amount,Fin_end_year,N_quarters,Footnote\n"
@@ -17,7 +16,6 @@ LEI_A, LEI_B = "AAAAAAAAAAAAAAAAAAAA", "BBBBBBBBBBBBBBBBBBBB"
 
 def _files(db, tag="a", oth_amount=10):
     """The files of one edition (an SDD, one tr_oth and one tr_cre) written once and reused."""
-    paths = []
     oth = db.dir / f"tr_oth_{tag}.csv"
     oth.write_text(OTH + "".join(f"{lei},DE,{p},O1,Oth item,0,{oth_amount + i},2020,4,\n"
                                  for i, (lei, p) in enumerate([(LEI_A, "201912"), (LEI_B, "201912"), (LEI_A, "202003")])),
@@ -26,9 +24,13 @@ def _files(db, tag="a", oth_amount=10):
     cre.write_text(CRE + f"{LEI_A},DE,201912,C1,Cre item,1,0,0,0,0,0,0,{oth_amount - 5},\n"
                    f"{LEI_B},DE,202003,C1,Cre item,1,0,0,0,0,0,0,{oth_amount - 4},\n", encoding="utf-8")
     sdd = db.dir / f"SDD_{tag}.xlsx"
-    wb = Workbook(); ws = wb.active
-    ws.append(["Item", "Label", "Category", "Dataset"]); ws.append(["O1", "Oth item", "CAPITAL", "tr_oth"])
-    ws.append(["C1", "Cre item", "CAPITAL", "tr_cre"]); ws.append([f"Z{tag}", f"unused {tag}", "CAPITAL", "tr_oth"]); wb.save(sdd)
+    wb = Workbook()
+    ws = wb.active
+    ws.append(["Item", "Label", "Category", "Dataset"])
+    ws.append(["O1", "Oth item", "CAPITAL", "tr_oth"])
+    ws.append(["C1", "Cre item", "CAPITAL", "tr_cre"])
+    ws.append([f"Z{tag}", f"unused {tag}", "CAPITAL", "tr_oth"])
+    wb.save(sdd)
     return [str(oth), str(cre), str(sdd)]
 
 
@@ -69,7 +71,8 @@ def test_reload_leaves_exactly_one_active_version_per_period_and_a_panel_without
     assert _one(db, "SELECT count(*) FROM dataset_version WHERE import_id=%s AND is_active", (first,)) == [(0,)]
     assert _one(db, "SELECT count(*) FROM dataset_version WHERE version_id = ANY(%s) AND is_active", (old,)) == [(0,)]
     dims, cfg = tmp_path / "dimensions", tmp_path / "config"
-    dims.mkdir(); cfg.mkdir()
+    dims.mkdir()
+    cfg.mkdir()
     (cfg / "panel.yaml").write_text('loan_series_break: "2020-06-30"\nnpl_series_break: "2020-06-30"\n')
     (dims / "T1.yaml").write_text(yaml.safe_dump({"status": "decoded", "dimensions": {"Perf_status": {
         "0": {"label": "No breakdown by Perf_status"}, "2": {"label": "Non Performing"}}}}))

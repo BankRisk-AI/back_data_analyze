@@ -52,6 +52,7 @@ class ArtifactStore:
         payload = self.load(sha256)
         if format_name == "xgboost_json":
             import tempfile
+
             from xgboost import XGBClassifier
             with tempfile.NamedTemporaryFile(suffix=".json") as handle:
                 handle.write(payload)
@@ -61,6 +62,7 @@ class ArtifactStore:
                 return model
         if format_name == "joblib":
             import io
+
             import joblib
             return joblib.load(io.BytesIO(payload))
         raise ValueError(f"unsupported model artifact format: {format_name}")

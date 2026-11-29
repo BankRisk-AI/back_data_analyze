@@ -6,12 +6,11 @@ from dataclasses import dataclass
 
 from app.core.config import get_max_upload_bytes
 from app.core.database import connect
+from app.modules.eba_ingest.config import DEFAULT_MAX_BYTES  # noqa: F401 (re-exported for callers)
 from app.modules.eba_ingest.domain import DuplicateFile, IngestError
 from app.modules.eba_ingest.domain.services.file_detector import classify_name
 from app.modules.eba_ingest.infrastructure.database import repositories as repo
 from app.modules.eba_ingest.infrastructure.storage.storage import store
-
-from app.modules.eba_ingest.config import DEFAULT_MAX_BYTES  # noqa: F401 (re-exported for callers)
 
 
 @dataclass(frozen=True)

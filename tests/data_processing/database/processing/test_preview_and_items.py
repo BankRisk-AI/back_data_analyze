@@ -1,10 +1,10 @@
 import pytest
-
 from app.core.exceptions import InvalidParameter
+from app.modules.eba_ingest import drop_staging
 from app.modules.eba_processing.application import datasets as D
 from app.modules.eba_processing.domain import Filters
 from app.modules.eba_processing.domain.exceptions import DatasetNotFound, ImportNotFound
-from app.modules.eba_ingest import drop_staging
+
 from processing_helpers import banks, lei, stage
 
 AGG = ["XXXXXXXXXXXXXXXXXXXX,OT,202003,I1,Item one,0,5,"]
@@ -14,7 +14,16 @@ def test_datasets_describe_columns_roles_and_periods(db):
     imp, fid = stage(db, banks(40) + AGG)
     [d] = D.datasets_of_import(imp, db.schema)
     assert (d["file_id"], d["file_type"], d["rows"]) == (fid, "tr_cre", 40 * 2 * 2 + 1)
-    assert [(c["name"], c["role"]) for c in d["columns"]] == [("lei_code", "key"), ("nsa", "key"), ("period", "key"), ("item", "key"), ("label", "label"), ("portfolio", "dimension"), ("amount", "measure"), ("footnote", "annotation")]
+    assert [(c["name"], c["role"]) for c in d["columns"]] == [
+        ("lei_code", "key"),
+        ("nsa", "key"),
+        ("period", "key"),
+        ("item", "key"),
+        ("label", "label"),
+        ("portfolio", "dimension"),
+        ("amount", "measure"),
+        ("footnote", "annotation"),
+    ]
     assert [(p["period"], p["year"], p["quarter"], p["banks"], p["rows"]) for p in d["periods"]] == [("202003", 2020, 1, 40, 80), ("202006", 2020, 2, 40, 80)]   # aggregate bucket excluded
     assert D.dataset_info(fid, db.schema)["rows"] == d["rows"]
 
@@ -23,9 +32,12 @@ def test_dropped_staging_and_unknown_ids(db):
     imp, fid = stage(db, banks(3))
     drop_staging(imp, db.schema)
     assert D.datasets_of_import(imp, db.schema) == []
-    with pytest.raises(DatasetNotFound, match="dropped"): D.dataset_info(fid, db.schema)
-    with pytest.raises(ImportNotFound): D.datasets_of_import(9999, db.schema)
-    with pytest.raises(DatasetNotFound, match="no file"): D.dataset_info(9999, db.schema)
+    with pytest.raises(DatasetNotFound, match="dropped"):
+        D.dataset_info(fid, db.schema)
+    with pytest.raises(ImportNotFound):
+        D.datasets_of_import(9999, db.schema)
+    with pytest.raises(DatasetNotFound, match="no file"):
+        D.dataset_info(9999, db.schema)
 
 
 def test_preview_paging_and_totals(db):
@@ -50,7 +62,8 @@ def test_preview_sorts_amounts_numerically(db):
 
 def test_preview_filters_combine(db):
     _, fid = stage(db, banks(40) + AGG)
-    f = lambda **k: D.preview(fid, db.schema, Filters(**k), page_size=1000)
+    def f(**k):
+        return D.preview(fid, db.schema, Filters(**k), page_size=1000)
     assert f(period="202003")["total"] == 81
     assert f(period="202003", item="I2")["total"] == 40
     assert f(lei=lei(3))["total"] == 4
@@ -62,14 +75,20 @@ def test_preview_filters_combine(db):
 def test_preview_refuses_anything_that_is_not_a_column_or_a_value(db):
     _, fid = stage(db, banks(3))
     for bad in ["amount; DROP TABLE source_file", "nope", "lei_code) --", "1"]:
-        with pytest.raises(InvalidParameter, match="unknown column"): D.preview(fid, db.schema, Filters(), sort=bad)
-        with pytest.raises(InvalidParameter, match="unknown column"): D.preview(fid, db.schema, Filters(dims={bad: "x"}))
+        with pytest.raises(InvalidParameter, match="unknown column"):
+            D.preview(fid, db.schema, Filters(), sort=bad)
+        with pytest.raises(InvalidParameter, match="unknown column"):
+            D.preview(fid, db.schema, Filters(dims={bad: "x"}))
     assert D.preview(fid, db.schema, Filters(item="I1' OR '1'='1"))["total"] == 0           # values are bound parameters, never SQL
     assert D.preview(fid, db.schema, Filters(lei="x'; DROP TABLE import_batch; --"))["total"] == 0
-    db.cur.execute("SELECT count(*) FROM import_batch"); assert db.cur.fetchone()[0] == 1   # the tables are still there
-    with pytest.raises(InvalidParameter, match="page_size"): D.preview(fid, db.schema, Filters(), page_size=5000)
-    with pytest.raises(InvalidParameter, match="page starts"): D.preview(fid, db.schema, Filters(), page=0)
-    with pytest.raises(InvalidParameter, match="order"): D.preview(fid, db.schema, Filters(), order="sideways")
+    db.cur.execute("SELECT count(*) FROM import_batch")
+    assert db.cur.fetchone()[0] == 1  # the tables are still there
+    with pytest.raises(InvalidParameter, match="page_size"):
+        D.preview(fid, db.schema, Filters(), page_size=5000)
+    with pytest.raises(InvalidParameter, match="page starts"):
+        D.preview(fid, db.schema, Filters(), page=0)
+    with pytest.raises(InvalidParameter, match="order"):
+        D.preview(fid, db.schema, Filters(), order="sideways")
 
 
 def test_item_catalogue(db):

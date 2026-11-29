@@ -1,7 +1,6 @@
 from datetime import date
 
 import pytest
-
 from app.modules.eba_rules.domain.profile_schema import validate_profile
 from app.modules.eba_rules.public import evaluate_rows, load_profile
 

@@ -1,8 +1,7 @@
 """Dimension decoding of one edition from a synthetic TR_Metadata workbook."""
 import yaml
-from openpyxl import Workbook
-
 from app.core.dimensions import build_dimensions
+from openpyxl import Workbook
 
 
 def _metadata(path):

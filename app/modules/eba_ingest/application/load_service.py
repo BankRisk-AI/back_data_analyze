@@ -8,11 +8,11 @@ from psycopg2.extras import Json
 
 from app.core.config import get_schema
 from app.core.database import connect
+from app.modules.eba_ingest.application.load_executor import _load, _metadata  # noqa: F401 (_metadata re-exported for callers)
 from app.modules.eba_ingest.config import LOAD_KIND
 from app.modules.eba_ingest.domain.bank_identity import AmbiguousBankIdentity
 from app.modules.eba_ingest.domain.exceptions import LoadError
 from app.modules.eba_ingest.infrastructure.database import repositories as repo
-from app.modules.eba_ingest.application.load_executor import _load, _metadata  # noqa: F401 (_metadata re-exported for callers)
 
 
 def _check_load_status(cur, import_id: int) -> None:

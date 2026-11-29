@@ -1,7 +1,7 @@
 from app.core.module import ModuleSpec
-from app.modules.eba_ml.presentation.api import TAG, build_router
-from app.modules.eba_ml.application.worker_handlers import register_handlers
 from app.modules.eba_ml.application.hooks import queue_score_jobs
+from app.modules.eba_ml.application.worker_handlers import register_handlers
+from app.modules.eba_ml.presentation.api import TAG, build_router
 
 SPEC = ModuleSpec(
     name="eba_ml",

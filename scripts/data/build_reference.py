@@ -8,7 +8,6 @@
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 
 from scripts.common import init_all_modules, select_target, target_summary
 
@@ -33,8 +32,8 @@ def build_panel_cmd(a: argparse.Namespace) -> int:
     from app.core.config import get_schema
     from app.core.database import connect
     from app.core.dimensions import build_dimensions
-    from app.core.panel import build_panel
     from app.core.hooks import register_module_hooks
+    from app.core.panel import build_panel
     from app.modules import MODULES
     target, _ = select_target(a.target)
     init_all_modules()

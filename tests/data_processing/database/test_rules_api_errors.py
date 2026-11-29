@@ -1,10 +1,9 @@
 """A modified frozen profile is a problem+json error, not a 500."""
 import shutil
 
-from fastapi.testclient import TestClient
-
 from app.main import create_app
 from app.modules.eba_rules.application import profiles
+from fastapi.testclient import TestClient
 
 
 def test_a_modified_frozen_profile_gives_a_409_problem_with_a_clear_message(db, tmp_path, monkeypatch):

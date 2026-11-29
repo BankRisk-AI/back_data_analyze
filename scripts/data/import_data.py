@@ -8,8 +8,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from scripts.common import (EDITIONS, edition_files, make_import_worker, run_job, select_target,
-                            stage_job_id, target_summary)
+from scripts.common import EDITIONS, edition_files, make_import_worker, run_job, select_target, stage_job_id, target_summary
 
 
 def import_edition(worker, directory: Path, label: str, reload_reason: str | None = None) -> None:

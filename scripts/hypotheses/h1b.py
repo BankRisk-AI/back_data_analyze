@@ -8,8 +8,8 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-
 from app.modules.eba_rules.public import r1_alert
+
 from scripts.hypotheses.context import RunContext
 from scripts.hypotheses.stats import bootstrap_recall_difference
 

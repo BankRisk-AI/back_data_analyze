@@ -15,7 +15,6 @@ from app.modules.eba_processing.infrastructure import jobs
 from app.modules.eba_processing.infrastructure.datasets import import_exists, list_datasets
 from app.modules.eba_processing.infrastructure.validation_sql import RULE_FUNCTIONS
 
-
 logger = get_logger(__name__)
 
 

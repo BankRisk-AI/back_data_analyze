@@ -2,10 +2,9 @@
 The expected numbers were measured on these files with an independent SQL check."""
 import os
 import time
-
-import pytest
 from pathlib import Path
 
+import pytest
 from app.modules.eba_ingest import ingest
 from app.modules.eba_processing.application import analytics as A
 from app.modules.eba_processing.application import datasets as D

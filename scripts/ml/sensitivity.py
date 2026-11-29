@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 
 from app.modules.eba_ml.application.config import load_ml_config
+
 from scripts.ml.train_thesis import run_training
 
 

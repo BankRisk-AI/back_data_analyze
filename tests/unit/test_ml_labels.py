@@ -1,10 +1,9 @@
 """Unit tests for domain/labels.py — including T-0 count reproduction."""
 from __future__ import annotations
+
 from datetime import date
 
 import numpy as np
-import pytest
-
 from app.modules.eba_ml.domain.labels import (
     LABEL_OPTIONS,
     _add_months,

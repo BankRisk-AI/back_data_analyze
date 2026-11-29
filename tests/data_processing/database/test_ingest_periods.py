@@ -1,13 +1,20 @@
 """Regression: periods that are not YYYYMM must never make the period report fail (a cast placed after a regex in an AND is not protected)."""
 
+from app.core.worker import Worker
 from app.modules.eba_ingest import enqueue_import, get_import, ingest, process_import
 from app.modules.eba_ingest.infrastructure.storage import storage as storage_module
-from app.core.worker import Worker
 from app.worker import build_registry
+
 from csv_support import write_csv
 
 GOOD = ["AAAAAAAAAAAAAAAAAAAA,DE,202003,I1,x,1,", "BBBBBBBBBBBBBBBBBBBB,FR,202003,I1,x,2,", "AAAAAAAAAAAAAAAAAAAA,DE,202006,I1,x,3,"]
-ODD = ["AAAAAAAAAAAAAAAAAAAA,DE,2020,I1,x,4,", "AAAAAAAAAAAAAAAAAAAA,DE,202013,I1,x,5,", "AAAAAAAAAAAAAAAAAAAA,DE,,I1,x,6,", "AAAAAAAAAAAAAAAAAAAA,DE,abcdef,I1,x,7,", "AAAAAAAAAAAAAAAAAAAA,DE,202004,I1,x,8,"]
+ODD = [
+    "AAAAAAAAAAAAAAAAAAAA,DE,2020,I1,x,4,",
+    "AAAAAAAAAAAAAAAAAAAA,DE,202013,I1,x,5,",
+    "AAAAAAAAAAAAAAAAAAAA,DE,,I1,x,6,",
+    "AAAAAAAAAAAAAAAAAAAA,DE,abcdef,I1,x,7,",
+    "AAAAAAAAAAAAAAAAAAAA,DE,202004,I1,x,8,",
+]
 
 
 def test_odd_periods_give_warnings_not_errors(db):
@@ -26,7 +33,8 @@ def test_worker_path_gives_the_same_report_as_the_synchronous_path(db):
     iid = enqueue_import([p], db.storage, schema=db.schema)
     Worker(build_registry(), schema=db.schema, poll_interval=0).process_one()
     got = get_import(iid, db.schema)
-    strip = lambda f: {k: v for k, v in f.items() if k not in ("file_id", "staging_table", "seconds")}
+    def strip(f):
+        return {k: v for k, v in f.items() if k not in ("file_id", "staging_table", "seconds")}
     assert [strip(f) for f in got["files"]] == [strip(f) for f in sync.to_dict()["files"]]
     assert (got["status"], got["job_status"], got["progress"], got["has_staging"]) == ("uploaded", "completed", 100, True)
 

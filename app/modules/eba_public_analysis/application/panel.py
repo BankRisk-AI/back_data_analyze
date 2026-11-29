@@ -3,10 +3,10 @@ from __future__ import annotations
 from psycopg2 import sql
 
 from app.core.exceptions import InvalidParameter, NotFoundError
-from app.modules.eba_public_analysis.domain.constants import FEATURES, FLAG_DESCRIPTIONS
 from app.core.panel_reader import load_panel
 from app.core.read_session import read_session
 from app.core.specialists import specialist_leis
+from app.modules.eba_public_analysis.domain.constants import FEATURES, FLAG_DESCRIPTIONS
 from app.modules.eba_public_analysis.infrastructure.db import validate_page
 
 
@@ -48,9 +48,11 @@ def banks(schema: str, page: int, page_size: int, country: str | None = None, se
     specialist = specialist_leis()
     clauses, params = [], []
     if country:
-        clauses.append("b.country_code=%s"); params.append(country.upper())
+        clauses.append("b.country_code=%s")
+        params.append(country.upper())
     if search:
-        clauses.append("(b.name ILIKE %s OR b.lei ILIKE %s)"); params.extend([f"%{search}%", f"%{search}%"])
+        clauses.append("(b.name ILIKE %s OR b.lei ILIKE %s)")
+        params.extend([f"%{search}%", f"%{search}%"])
     where = " AND ".join(clauses) or "TRUE"
     with read_session(schema) as (_, cur):
         cur.execute(f"""SELECT count(*) FROM bank b WHERE {where}""", params)
@@ -128,10 +130,15 @@ def indicator_series(indicator_id: int, bank_id: int, schema: str) -> dict:
         if not cur.fetchone():
             raise NotFoundError(f"bank {bank_id} does not exist")
         rows = []
-        for table, dimensions in (("fact_oth", "jsonb_build_object('assets_fv',f.assets_fv,'assets_stages',f.assets_stages,'exposure',f.exposure,'financial_instruments',f.financial_instruments)"),
-                                  ("fact_cre", "jsonb_build_object('portfolio',f.portfolio,'country',f.country,'country_rank',f.country_rank,'exposure',f.exposure,'status',f.status,'perf_status',f.perf_status,'nace_codes',f.nace_codes)"),
-                                  ("fact_mrk", "jsonb_build_object('portfolio',f.portfolio,'mkt_modprod',f.mkt_modprod,'mkt_risk',f.mkt_risk)"),
-                                  ("fact_sov", "jsonb_build_object('country',f.country,'accounting_portfolio',f.accounting_portfolio,'maturity',f.maturity)")):
+        for table, dimensions in (
+            ("fact_oth", "jsonb_build_object('assets_fv',f.assets_fv,'assets_stages',f.assets_stages,'exposure',f.exposure,'financial_instruments',f.financial_instruments)"),
+            (
+                "fact_cre",
+                "jsonb_build_object('portfolio',f.portfolio,'country',f.country,'country_rank',f.country_rank,'exposure',f.exposure,'status',f.status,'perf_status',f.perf_status,'nace_codes',f.nace_codes)",
+            ),
+            ("fact_mrk", "jsonb_build_object('portfolio',f.portfolio,'mkt_modprod',f.mkt_modprod,'mkt_risk',f.mkt_risk)"),
+            ("fact_sov", "jsonb_build_object('country',f.country,'accounting_portfolio',f.accounting_portfolio,'maturity',f.maturity)"),
+        ):
             cur.execute(sql.SQL("""SELECT to_char(v.period_end,'YYYYMM'),f.amount,%s,coalesce(m.source_item,''),
                                          {} FROM {} f JOIN dataset_version v USING(version_id)
                                          LEFT JOIN indicator_code_map m ON m.indicator_id=f.indicator_id

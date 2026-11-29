@@ -4,9 +4,8 @@ from pathlib import Path
 
 import pytest
 import yaml
-from openapi_spec_validator import validate
-
 from app.main import create_app
+from openapi_spec_validator import validate
 
 FILE = Path(__file__).resolve().parents[2] / "docs" / "openapi.yaml"
 

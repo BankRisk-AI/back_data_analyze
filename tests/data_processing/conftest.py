@@ -14,10 +14,9 @@ from urllib.parse import urlparse
 
 import psycopg2
 import pytest
+from app.core.database import init_database
 from dotenv import dotenv_values
 from psycopg2 import sql
-
-from app.core.database import init_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL") or dotenv_values(PROJECT_ROOT / ".env").get("TEST_DATABASE_URL")

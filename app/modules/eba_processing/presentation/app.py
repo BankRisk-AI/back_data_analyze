@@ -4,8 +4,8 @@ from __future__ import annotations
 from fastapi import FastAPI
 
 from app.core.api import create_base_app, mount_ui
-from app.modules.auth.public import install_auth
 from app.core.config import get_cors_origins, get_schema, get_ui_dir
+from app.modules.auth.public import install_auth
 from app.modules.eba_processing.presentation.router import build_router
 
 

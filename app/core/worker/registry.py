@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any
-
 
 ProgressReporter = Callable[[str, int], None]
 JobHandler = Callable[["Job", ProgressReporter], None]

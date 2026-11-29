@@ -5,7 +5,6 @@ import re
 
 from app.modules.eba_ingest.domain.constants import DATA_TYPES
 
-
 REQUIRED_COLUMNS = (
     "lei_code",
     "nsa",

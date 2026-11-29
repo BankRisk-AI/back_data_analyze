@@ -1,8 +1,8 @@
 """The only interface of the auth module for other modules and the composition roots."""
 from __future__ import annotations
 
-from app.modules.auth.application.config import AuthSettings, get_settings, jwt_secret
 from app.modules.auth.application.authorship import mark_job_author
+from app.modules.auth.application.config import AuthSettings, get_settings, jwt_secret
 from app.modules.auth.application.users import create_user as _create_user
 from app.modules.auth.domain.exceptions import AuthConfigError, Forbidden, ProtectedResource, TrainingInProgress, Unauthorized
 from app.modules.auth.domain.models import ROLE_ADMIN, ROLE_USER, AuthUser

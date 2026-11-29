@@ -6,9 +6,7 @@ No DB required; must pass in CI before any real run.
 """
 from __future__ import annotations
 
-import json
 from datetime import date
-from pathlib import Path
 
 import numpy as np
 import pytest
@@ -43,6 +41,7 @@ def test_training_fails_clearly_when_no_row_can_be_labelled(tmp_path):
 def test_leakage_guard_rejects_a_feature_that_is_the_label():
     """A single feature with PR-AUC > 0.95 against the label aborts training."""
     import logging
+
     from app.modules.eba_ml.application.training.train import _check_leakage
     y = np.array([0, 1] * 30)
     dataset = {"X": np.column_stack([y + 0.0, np.random.default_rng(0).random(60)]),
@@ -116,10 +115,9 @@ def test_hypotheses_synthetic_quick(tmp_path, monkeypatch):
     monkeypatch.setattr(hyp_mod, "connect", lambda schema: _FakeConn())
     monkeypatch.setattr(hyp_mod, "get_schema", lambda: "public")
 
-    # Build a minimal results JSON using train()
+    # Build a minimal results JSON using train() (its side effect: results_*.json in tmp_path)
     from app.modules.eba_ml.application.training.train import train
-    result = train(conn=None, label="E2_or_E3", out_dir=str(tmp_path),
-                   wall_clock_hours=1.0, space="table35", dataset=ds)
+    train(conn=None, label="E2_or_E3", out_dir=str(tmp_path), wall_clock_hours=1.0, space="table35", dataset=ds)
 
     from scripts.hypotheses.main import run_hypotheses
     report = run_hypotheses(tmp_path, quick=True)

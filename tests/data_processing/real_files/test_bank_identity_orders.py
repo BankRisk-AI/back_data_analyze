@@ -8,7 +8,6 @@ import random
 from pathlib import Path
 
 import pytest
-
 from app.modules.eba_ingest import ingest
 from app.modules.eba_ingest.application.load_service import _metadata, run_load
 

@@ -1,17 +1,15 @@
 """STAGE-6 on eba_test: login, JWT validation by the middleware, refresh rotation, CSRF, roles, user management, audit."""
 import json
 import logging
-import sys
 from datetime import datetime, timedelta, timezone
 
 import jwt
 import psycopg2
 import pytest
-from fastapi.testclient import TestClient
-
 from app.main import create_app
 from app.modules.auth.application import passwords, sessions, tokens
-from app.modules.auth.application.config import get_settings, jwt_secret
+from app.modules.auth.application.config import jwt_secret
+from fastapi.testclient import TestClient
 
 TEST_PASSWORD = "correct-horse-battery-1"            # the password of the users db.login_as / db.bearer create
 
@@ -114,7 +112,8 @@ def test_invalid_tokens_are_401_token_invalid(client, db, name, make):
 def test_alg_none_is_rejected(client, db):
     import base64
     uid = make_user(db, "carol")
-    enc = lambda d: base64.urlsafe_b64encode(json.dumps(d, default=lambda o: int(o.timestamp())).encode()).rstrip(b"=").decode()
+    def enc(d):
+        return base64.urlsafe_b64encode(json.dumps(d, default=lambda o: int(o.timestamp())).encode()).rstrip(b"=").decode()
     token = f"{enc({'alg': 'none', 'typ': 'JWT'})}.{enc(claims_for(uid))}."
     assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"}).status_code == 401
 
@@ -422,7 +421,7 @@ def test_audit_log_is_append_only(db):
 
 # ---- request id and log context --------------------------------------------------------------------------------------
 def test_request_id_header_and_user_id_in_the_log_line(client, db):
-    from app.core.logging import ContextFilter, LOG_FORMAT
+    from app.core.logging import LOG_FORMAT, ContextFilter
     h = db.bearer("user")
     lines = []
 
@@ -444,9 +443,9 @@ def test_request_id_header_and_user_id_in_the_log_line(client, db):
     assert r.headers["x-request-id"] == "abc-123" and anonymous.headers["x-request-id"] != "abc-123"
     db.cur.execute("SELECT user_id FROM app_user WHERE username = 'analyst'")
     uid = db.cur.fetchone()[0]
-    assert any(f"user_id={uid} request started GET /api/auth/me request_id=abc-123" in l or "request started GET /api/auth/me request_id=abc-123" in l for l in lines)
-    assert any(f"user_id={uid} request completed GET /api/auth/me status=200" in l and "request_id=abc-123" in l for l in lines)
-    assert any("request completed GET /api/public/banks status=401" in l and "user_id=-" in l for l in lines)
+    assert any(f"user_id={uid} request started GET /api/auth/me request_id=abc-123" in l or "request started GET /api/auth/me request_id=abc-123" in l for l in lines)  # noqa: E741
+    assert any(f"user_id={uid} request completed GET /api/auth/me status=200" in l and "request_id=abc-123" in l for l in lines)  # noqa: E741
+    assert any("request completed GET /api/public/banks status=401" in l and "user_id=-" in l for l in lines)  # noqa: E741
 
 
 # ---- bootstrap -------------------------------------------------------------------------------------------------------

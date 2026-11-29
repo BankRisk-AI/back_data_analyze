@@ -17,8 +17,8 @@ from app.core.data_decisions import DataDecision, load_data_decisions
 from app.core.preflight import collision_check
 from app.modules.eba_ingest.domain.bank_identity import BankMetadata, merge_metadata, resolve_leis
 from app.modules.eba_ingest.domain.exceptions import LoadError
-from app.shared.staging import staging_identifier
 from app.shared.sql.predicates import NUMBER_REGEX, aggregate_rows_predicate, blank_text, numeric_amount
+from app.shared.staging import staging_identifier
 
 
 def _norm(value) -> str:

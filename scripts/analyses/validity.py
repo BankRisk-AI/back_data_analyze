@@ -21,8 +21,8 @@ from datetime import date
 
 import matplotlib.pyplot as plt
 import numpy as np
-
 from app.core.panel_reader import approved_crosswalks
+
 from scripts.analyses.dataset import TEST_END, TEST_START, TRAIN_END
 from scripts.analyses.draw_graph import (
     DEFAULT_INDICATORS,

@@ -97,7 +97,8 @@ def main(argv=None) -> None:
     for fam in dict.fromkeys((selected, "LR")):
         fb = pickle.loads((scratch / f"search_primary_{fam}.pkl").read_bytes())
         fa = search_cached(A, fam, scratch, "h3_ch3_A", 3)
-        yr = lambda f: {int(k): v for k, v in f["best"]["pr_auc_by_year"].items()}
+        def yr(f):
+            return {int(k): v for k, v in f["best"]["pr_auc_by_year"].items()}
         m = np.isfinite(fb["oof"]) & np.isfinite(fa["oof"])
         d_pr = bootstrap_metric_difference(y_tr[m], fb["oof"][m], fa["oof"][m], units_tr[m], "pr", st.seed, st.replicates)
         d_roc = bootstrap_metric_difference(y_tr[m], fb["oof"][m], fa["oof"][m], units_tr[m], "roc", st.seed + 1, st.replicates)

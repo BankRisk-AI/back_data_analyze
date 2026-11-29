@@ -13,6 +13,7 @@ from typing import Any
 from app.core.config import get_schema
 from app.core.database import connect
 from app.modules.eba_ml.application.io import get_logger
+
 from scripts.hypotheses.context import load_run, load_settings
 from scripts.hypotheses.h1a import compute_h1a
 from scripts.hypotheses.h1b import compute_h1b

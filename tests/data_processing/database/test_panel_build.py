@@ -3,7 +3,6 @@ from datetime import date
 
 import pytest
 import yaml
-
 from app.core.panel import build_panel
 
 ITEMS = {  # std_code -> (file_group, aggregation_rule)
@@ -57,7 +56,8 @@ def test_build_panel_end_to_end(db, tmp_path):
     seeded = _seed(db.cur)
     _facts(db.cur, seeded)
     dimensions, config = tmp_path / "dimensions", tmp_path / "config"
-    dimensions.mkdir(); config.mkdir()
+    dimensions.mkdir()
+    config.mkdir()
     (config / "panel.yaml").write_text("loan_series_break: \"2020-06-30\"\nnpl_series_break: \"2020-06-30\"\n")
     (dimensions / "T1.yaml").write_text(yaml.safe_dump({"status": "decoded", "dimensions": {"Perf_status": {
         "0": {"label": "No breakdown by Perf_status"}, "2": {"label": "Non Performing"}}}}))
@@ -88,7 +88,8 @@ def _setup_hook_environment(db, tmp_path, monkeypatch):
     seeded = _seed(db.cur)
     _facts(db.cur, seeded)
     dimensions, config = tmp_path / "dimensions", tmp_path / "config"
-    dimensions.mkdir(); config.mkdir()
+    dimensions.mkdir()
+    config.mkdir()
     (config / "panel.yaml").write_text("loan_series_break: \"2020-06-30\"\nnpl_series_break: \"2020-06-30\"\n")
     (dimensions / "T1.yaml").write_text(yaml.safe_dump({"status": "decoded", "dimensions": {"Perf_status": {
         "0": {"label": "No breakdown by Perf_status"}, "2": {"label": "Non Performing"}}}}))

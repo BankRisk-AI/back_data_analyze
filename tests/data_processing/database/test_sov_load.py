@@ -1,8 +1,7 @@
 import pytest
-from openpyxl import Workbook
-
 from app.modules.eba_ingest import ingest
 from app.modules.eba_ingest.application.load_service import LoadError, run_load
+from openpyxl import Workbook
 
 
 def _sdd(path):

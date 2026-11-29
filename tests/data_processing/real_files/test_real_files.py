@@ -1,9 +1,12 @@
 """Integration test on the prepared 2020A EBA files."""
-import os, time, pytest
+import os
+import time
+from pathlib import Path
+
+import pytest
 from app.modules.eba_ingest import ingest
 from app.modules.eba_ingest.application.load_service import run_load
 from app.modules.eba_processing.application.validation import run_validation
-from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
@@ -40,7 +43,8 @@ def test_original_2020_files(db):
     assert by["tr_oth"].rows - by["tr_oth"].aggregate_rows == 53104 and by["tr_mrk"].rows - by["tr_mrk"].aggregate_rows == 13566 and by["tr_cre"].rows - by["tr_cre"].aggregate_rows == 392278
     assert [(p.year, p.quarter, p.banks) for p in by["tr_oth"].pairs] == [(2020, 1, 131), (2020, 2, 135)]
     assert [(p.rows) for p in by["tr_cre"].pairs] == [182195, 210083]
-    db.cur.execute("SELECT count(*) FROM source_file WHERE length(sha256) = 64 AND stored_path IS NOT NULL"); assert db.cur.fetchone()[0] == 5
+    db.cur.execute("SELECT count(*) FROM source_file WHERE length(sha256) = 64 AND stored_path IS NOT NULL")
+    assert db.cur.fetchone()[0] == 5
     assert stage_seconds <= 60
 
     started = time.perf_counter()

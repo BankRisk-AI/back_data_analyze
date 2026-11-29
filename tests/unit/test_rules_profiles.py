@@ -2,12 +2,9 @@
 import shutil
 
 import pytest
-
 from app.modules.eba_rules.application import profiles
 from app.modules.eba_rules.domain.profile_schema import validate_profile
-from app.modules.eba_rules.public import (
-    ProfileIntegrityError, choose_r1_margin, compliant, load_profile, r0_alert, r1_alert,
-    r1_margin_grid_pp, regulatory_levels)
+from app.modules.eba_rules.public import ProfileIntegrityError, choose_r1_margin, compliant, load_profile, r0_alert, r1_alert, r1_margin_grid_pp, regulatory_levels
 
 EU_SHA = "28a28fa0f89da8435abdb0d6042a69cb2bff421c456926374dd202e0089f7e40"
 

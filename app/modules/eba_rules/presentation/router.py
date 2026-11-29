@@ -9,8 +9,7 @@ from app.core.api import problem_responses
 from app.core.config import get_schema
 from app.modules.eba_rules.application import alert_queries as alert_svc
 from app.modules.eba_rules.domain.constants import MAX_PAGE_SIZE
-from app.modules.eba_rules.presentation.schemas import (
-    AlertDetail, AlertListResponse, AlertProfile, AlertSummaryResponse, BankAlerts)
+from app.modules.eba_rules.presentation.schemas import AlertDetail, AlertListResponse, AlertProfile, AlertSummaryResponse, BankAlerts
 
 TAG = "public-analysis"   # tag of the published API contract (docs/openapi.yaml); the module adds no tag of its own
 

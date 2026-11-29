@@ -14,6 +14,7 @@ from typing import Any
 from app.core.config import get_schema
 from app.core.database import connect
 from app.modules.eba_ml.application.training.train import train
+
 from scripts.ml.smote_comparison import smote_fold_comparison
 
 

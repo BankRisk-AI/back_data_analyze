@@ -1,8 +1,8 @@
 from .file_detector import (
     REQUIRED_COLUMNS,
     classify_name,
-    normalise_header,
     missing_required,
+    normalise_header,
 )
 
 __all__ = [

@@ -8,10 +8,10 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-
 from app.modules.eba_ml.application.config import load_ml_config
 from app.modules.eba_ml.application.dataset import folds
 from app.modules.eba_ml.application.models import model_factory
+
 from scripts.hypotheses.context import RunContext
 
 
@@ -43,7 +43,8 @@ def _group_by_family(shap_matrix: np.ndarray, columns: list[str], families: dict
 def _linear_shap(model, X_train, X_test, columns: list[str]) -> np.ndarray:
     """SHAP of a fitted LR pipeline, aligned to the dataset columns (indicators dropped)."""
     import shap
-    prep = lambda X: model.named_steps["scale"].transform(model.named_steps["imputer"].transform(X))
+    def prep(X):
+        return model.named_steps["scale"].transform(model.named_steps["imputer"].transform(X))
     background = shap.sample(X_train, min(100, len(X_train)))
     explainer = shap.LinearExplainer(model.named_steps["model"], prep(background))
     values = np.asarray(explainer.shap_values(prep(X_test)))

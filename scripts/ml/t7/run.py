@@ -21,15 +21,13 @@ import joblib
 import numpy as np
 
 from scripts.analyses.dataset import TEST_END, TEST_START, TRAIN_END
+from scripts.analyses.draw_graph import _month_end
 from scripts.analyses.events import RECOMMENDED, unit_sort_key
 from scripts.analyses.validity import KNOWN_CASES, _months_between, bank_info, published, recurrence_flags, unit_meta
-from scripts.analyses.draw_graph import _month_end
 from scripts.ml.t7 import hypotheses as hyp
 from scripts.ml.t7 import models as mdl
-from scripts.ml.t7.dataset import (
-    CHECKPOINT, DESIGN, FEATURES, RAW_LEVELS, Data, bank_overlap, build_data, checkpoint_numbers, cv_groups,
-    key, load_panel_rows, matrix, target)
-from scripts.ml.t7.evaluate import SEED, full_report, metrics, top_decile_alerts
+from scripts.ml.t7.dataset import CHECKPOINT, DESIGN, FEATURES, RAW_LEVELS, Data, bank_overlap, build_data, checkpoint_numbers, cv_groups, key, load_panel_rows, matrix, target
+from scripts.ml.t7.evaluate import SEED, full_report, top_decile_alerts
 
 ROOT = Path(__file__).resolve().parents[3]
 LABEL_TAG = "revised design (post-hoc)"
@@ -210,7 +208,8 @@ def main(argv=None) -> int:
         fitted[a], test_scores[a] = fit_and_score(primary, a, found[a])
     print("selected", selected, {a: found[a]["best"]["mean_pr_auc"] for a in found})
 
-    report = lambda s: full_report(y_test, s, test_units, test_countries)
+    def report(s):
+        return full_report(y_test, s, test_units, test_countries)
     results = {"design": DESIGN, "note": f"{DESIGN}: labels and features differ from T3, comparison is descriptive",
                "provenance": prov, "dataset": numbers, "bank_overlap_train_test": bank_overlap(train, test),
                "selected_model": selected, "selection_rule": "best mean validation PR-AUC over CV years 2016-2020",
@@ -266,7 +265,6 @@ def main(argv=None) -> int:
                 drop.add(id(i))
             prev = i
     train_c = [i for i in train if id(i) not in drop]
-    test_c = [i for i in test if id(i) not in drop]
     vc = Variant(data, train_c, test, groups, FEATURES)
     f = search_cached(vc, selected, scratch, "sens_c", args.jobs)
     _, s_c = fit_and_score(vc, selected, f)

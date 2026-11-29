@@ -1,10 +1,10 @@
 """The processing API through the composed application (ingest + processing + system), and the whole pipeline from upload to validation."""
 import pytest
-from fastapi.testclient import TestClient
-
 from app.core.worker import Worker
 from app.main import create_app
 from app.worker import build_registry
+from fastapi.testclient import TestClient
+
 from processing_helpers import banks, stage
 
 AGG = ["XXXXXXXXXXXXXXXXXXXX,OT,202003,I1,Item one,0,5,"]
@@ -117,7 +117,13 @@ def test_request_id_is_returned_and_echoed(client):
 def test_health_reports_database_queue_and_a_missing_worker(client, db):
     assert client.get("/api/health").json() == {"status": "ok"}                      # public: status only
     h = client.get("/api/health/details").json()
-    assert h["status"] == "ok" and h["database"] is True and h["modules"] == ["auth", "eba_ingest", "eba_processing", "eba_public_analysis", "eba_rules", "eba_ml"] and h["queue"]["pending"] == 0 and h["worker_hint"] is None
+    assert (
+        h["status"] == "ok"
+        and h["database"] is True
+        and h["modules"] == ["auth", "eba_ingest", "eba_processing", "eba_public_analysis", "eba_rules", "eba_ml"]
+        and h["queue"]["pending"] == 0
+        and h["worker_hint"] is None
+    )
     imp, _ = stage(db, banks(3))
     db.cur.execute("INSERT INTO job(import_id, kind, status) VALUES (%s, 'validate_data', 'pending')", (imp,))
     assert client.get("/api/health/details").json()["worker_hint"] is None                     # waiting for a few seconds is normal

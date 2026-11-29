@@ -2,7 +2,6 @@
 from pathlib import Path
 
 import yaml
-
 from app.core.panel_reader import approved_crosswalks
 
 ROOT = Path(__file__).resolve().parents[2]

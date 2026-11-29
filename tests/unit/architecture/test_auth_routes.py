@@ -1,12 +1,10 @@
 """Deny by default: every route that is not public declares require_user or require_admin; the admin routes of the role matrix
 declare require_admin. Walks the real application routes (no database: the application is only built)."""
-import os
 
 import pytest
-from fastapi.routing import APIRoute
-
 from app.modules.auth.presentation.dependencies import require_admin, require_user
 from app.modules.auth.presentation.middleware import is_public
+from fastapi.routing import APIRoute
 
 ADMIN_ONLY = {
     ("POST", "/api/ml/datasets"), ("POST", "/api/ml/experiments"), ("POST", "/api/ml/experiments/{experiment_id}/cancel"),

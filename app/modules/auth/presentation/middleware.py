@@ -13,7 +13,7 @@ from app.core.exceptions import AppError
 from app.core.logging import user_id_var
 from app.modules.auth.application import sessions, tokens
 from app.modules.auth.application.config import get_settings
-from app.modules.auth.domain.exceptions import CsrfFailed, TokenInvalid, Unauthorized
+from app.modules.auth.domain.exceptions import CsrfFailed, Unauthorized
 from app.modules.auth.domain.models import AuthUser
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})

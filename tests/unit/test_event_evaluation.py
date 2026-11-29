@@ -1,8 +1,7 @@
 from datetime import date
 
-import yaml
 import pytest
-
+import yaml
 from scripts.ml.event_evaluation import evaluate_events, relative_usefulness, usefulness_metrics
 
 

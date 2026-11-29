@@ -5,7 +5,6 @@ import csv
 import shutil
 from pathlib import Path
 
-
 DEFAULT_LEIS = {
     "0W2PZJM8XOY22M4GG883",
     "0SK1ILSPWNVBNQWU0W18",

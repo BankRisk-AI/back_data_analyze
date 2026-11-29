@@ -10,8 +10,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from scripts.common import (EDITIONS, edition_files, make_import_worker, select_target,
-                            target_summary)
+from scripts.common import EDITIONS, edition_files, make_import_worker, select_target, target_summary
 
 REPORT = Path("docs/design/stage2_preflight.md")
 DIAGNOSIS = ("The two remaining groups are in `2020S/tr_cre.csv` and are class (iii): "

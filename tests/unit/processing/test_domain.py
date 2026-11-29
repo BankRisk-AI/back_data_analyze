@@ -1,11 +1,9 @@
 import math
 
 import pytest
-
 from app.core.exceptions import InvalidParameter
-from app.modules.eba_processing.domain import RULES, column_role
+from app.modules.eba_processing.domain import RULES, column_role, parse_dims
 from app.modules.eba_processing.domain.binning import clip_bounds, make_edges, transform_bounds
-from app.modules.eba_processing.domain import parse_dims
 
 
 def test_linear_edges_are_equally_spaced():
@@ -21,9 +19,12 @@ def test_log_edges_have_equal_ratios():
 
 def test_degenerate_and_invalid_ranges():
     assert make_edges(5, 5, 10) == [5, 5]
-    with pytest.raises(InvalidParameter): make_edges(0, 10, 0)
-    with pytest.raises(InvalidParameter): make_edges(10, 0, 5)
-    with pytest.raises(InvalidParameter, match="positive"): make_edges(-1, 10, 5, "log")
+    with pytest.raises(InvalidParameter):
+        make_edges(0, 10, 0)
+    with pytest.raises(InvalidParameter):
+        make_edges(10, 0, 5)
+    with pytest.raises(InvalidParameter, match="positive"):
+        make_edges(-1, 10, 5, "log")
     assert transform_bounds(10, 1000, "log") == (1.0, 3.0) and transform_bounds(10, 1000, "linear") == (10, 1000)
 
 
@@ -44,8 +45,10 @@ def test_column_roles():
 def test_parse_dims():
     assert parse_dims(["portfolio:1", "status:a:b"]) == {"portfolio": "1", "status": "a:b"}
     assert parse_dims(None) == {}
-    with pytest.raises(InvalidParameter): parse_dims(["oops"])
-    with pytest.raises(InvalidParameter): parse_dims([":x"])
+    with pytest.raises(InvalidParameter):
+        parse_dims(["oops"])
+    with pytest.raises(InvalidParameter):
+        parse_dims([":x"])
 
 
 def test_rule_catalogue_is_consistent():

@@ -3,17 +3,24 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import JSONResponse
-from starlette.concurrency import run_in_threadpool
 
 from app.core.api import problem_responses
 from app.modules.auth.application import sessions, tokens, users
 from app.modules.auth.application.config import cookie_secure, get_settings
-from app.modules.auth.domain.exceptions import CsrfFailed, InvalidCredentials, TokenInvalid
+from app.modules.auth.domain.exceptions import CsrfFailed, TokenInvalid
 from app.modules.auth.domain.models import AuthUser
 from app.modules.auth.presentation.dependencies import request_id_of, require_admin, require_user
 from app.modules.auth.presentation.middleware import origin_allowed
 from app.modules.auth.presentation.schemas import (
-    AuditRow, LoginRequest, ManagedUser, Me, NewUser, PasswordReset, SessionOut, AccessToken, UserChange,
+    AccessToken,
+    AuditRow,
+    LoginRequest,
+    ManagedUser,
+    Me,
+    NewUser,
+    PasswordReset,
+    SessionOut,
+    UserChange,
 )
 
 TAG = "auth"

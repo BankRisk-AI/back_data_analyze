@@ -12,10 +12,9 @@ import warnings
 from dataclasses import dataclass
 
 import numpy as np
+from app.modules.eba_ml.application.models import _search_configs, model_factory
 from joblib import Parallel, delayed
 from sklearn.metrics import average_precision_score
-
-from app.modules.eba_ml.application.models import SEED, _search_configs, model_factory
 
 SPACE = "table35"
 CV_YEARS = (2016, 2017, 2018, 2019, 2020)

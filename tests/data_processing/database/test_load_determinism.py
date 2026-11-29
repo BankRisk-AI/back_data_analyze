@@ -2,11 +2,10 @@
 import random
 
 import pytest
-from openpyxl import Workbook
-
 from app.core.data_decisions import DataDecision
 from app.modules.eba_ingest import ingest
 from app.modules.eba_ingest.application.load_service import LoadError, run_load
+from openpyxl import Workbook
 
 LEI = "AAAAAAAAAAAAAAAAAAAA"
 CRE_HEADER = "LEI_Code,NSA,Period,Item,Label,Portfolio,Country,Country_rank,Exposure,Status,Perf_Status,NACE_codes,Amount,Footnote\n"

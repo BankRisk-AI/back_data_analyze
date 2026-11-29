@@ -25,8 +25,7 @@ from app.modules.eba_ml.application.training.search import run_fold_search
 from app.modules.eba_ml.application.training.trainers import oob_curve
 from app.modules.eba_ml.domain.labels import LABEL_OPTIONS, build_labels
 from app.modules.eba_ml.domain.operating_point import freeze_operating_point
-from app.modules.eba_rules.public import (
-    choose_r1_margin, r1_margin_grid_pp, regulatory_levels)
+from app.modules.eba_rules.public import choose_r1_margin, r1_margin_grid_pp, regulatory_levels
 
 
 def train(

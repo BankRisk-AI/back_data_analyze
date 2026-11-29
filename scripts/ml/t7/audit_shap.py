@@ -21,7 +21,7 @@ import shap
 from scripts.analyses.draw_graph import _month_end
 from scripts.ml.t7 import models as mdl
 from scripts.ml.t7.chapter3 import h5_table
-from scripts.ml.t7.dataset import FEATURES, build_data, cv_groups, load_panel_rows, matrix
+from scripts.ml.t7.dataset import FEATURES, build_data, cv_groups, load_panel_rows
 from scripts.ml.t7.evaluate import SEED
 from scripts.ml.t7.run import Variant
 
@@ -100,7 +100,11 @@ def main(argv=None) -> None:
     stab["pooled_oof"] = {"rows": int(m.sum()), "ranking": t["ranking"],
                           "mean_abs_shap": {f: t["families"][f]["mean_abs_shap"] for f in t["ranking"]},
                           "top_two_capital_earnings": t["top_two_capital_earnings"]}
-    results["shap_stability"] = {"design": "T-7 revised design (post-hoc)", "basis": "out-of-fold SHAP of each fold model on its own validation rows (XGB, selected hyperparameters), Table 3.6 families", **stab}
+    results["shap_stability"] = {
+        "design": "T-7 revised design (post-hoc)",
+        "basis": "out-of-fold SHAP of each fold model on its own validation rows (XGB, selected hyperparameters), Table 3.6 families",
+        **stab,
+    }
 
     # ---- beeswarm on test rows (final model)
     model = joblib.load(out / "model.joblib")

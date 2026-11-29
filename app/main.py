@@ -8,9 +8,9 @@ from app.core.api import create_base_app, mount_ui
 from app.core.api.system import build_system_router, call_with_options
 from app.core.config import get_cors_origins, get_max_upload_bytes, get_schema, get_storage_dir, get_ui_dir, get_user_id
 from app.core.hooks import register_module_hooks
+from app.core.logging import get_logger
 from app.core.module import ModuleSpec
 from app.core.worker import JobHandlerRegistry
-from app.core.logging import get_logger
 from app.modules.auth.public import install_auth, require_user
 
 logger = get_logger(__name__)
