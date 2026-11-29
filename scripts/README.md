@@ -35,10 +35,10 @@ Run every script from the repository root as a module (`python -m scripts....`).
 
 | Command | Purpose / when | Example |
 |---|---|---|
-| `scripts.ml.train_thesis` | Primary thesis run (§3.5): search, OOF, final test, SMOTE comparison. Hours; run with nohup. | `python -m scripts.ml.train_thesis --out data/ml/T3_primary` |
-| `scripts.ml.sensitivity` | Sensitivity runs: label E3, or tail quantile 0.975. | `python -m scripts.ml.sensitivity --which q975 --out data/ml/T3_q975` |
-| `scripts.ml.compare_runs` | Golden check: two run directories identical (results + hypotheses), exit 1 otherwise. | `python -m scripts.ml.compare_runs data/ml/T3_primary data/ml/R1_golden` |
-| `scripts.ml.r1_margin_grid` | R1 margin diagnostic grid on the final test of a run. | `python -m scripts.ml.r1_margin_grid --run data/ml/T3_primary` |
+| `scripts.ml.train_thesis` | Primary thesis run (§3.5): search, OOF, final test, SMOTE comparison. Hours; run with nohup. | `python -m scripts.ml.train_thesis --out data/ml/T7_final` (the T3 primary run is `data/ml/reference`) |
+| `scripts.ml.sensitivity` | Sensitivity runs: label E3, or tail quantile 0.975. | `python -m scripts.ml.sensitivity --which q975 --out data/ml/<run>` (the T3 sensitivity runs are in the ML archive, see `data/ml/README.md`) |
+| `scripts.ml.compare_runs` | Golden check: two run directories identical (results + hypotheses), exit 1 otherwise. | `python -m scripts.ml.compare_runs data/ml/reference <other run>` (the R1 golden run is in the ML archive) |
+| `scripts.ml.r1_margin_grid` | R1 margin diagnostic grid on the final test of a run. | `python -m scripts.ml.r1_margin_grid --run data/ml/reference` |
 | `scripts.ml.update_model_cards` | One-off, WRITES to the DB: register T3_primary and add SHAP model cards. | `python -m scripts.ml.update_model_cards --target test --register` |
 | `scripts.ml.evaluate_rules` | Evaluate a rule profile against the event catalogue. | `python -m scripts.ml.evaluate_rules --profile eu_eba --events config/events.yaml --target prod` |
 
@@ -49,7 +49,7 @@ Run every script from the repository root as a module (`python -m scripts....`).
 `hypotheses:` section of `config/ml.yaml`. Read-only on the database.
 
 ```
-python -m scripts.hypotheses.main --run data/ml/T3_primary [--out DIR] [--quick]
+python -m scripts.hypotheses.main --run data/ml/reference [--out DIR] [--quick]
 ```
 
 Writes `hypotheses.json` and `hypotheses.md` (`hypotheses_quick.*` with `--quick`) into `--out`

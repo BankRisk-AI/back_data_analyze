@@ -1,16 +1,16 @@
-"""Thesis regression (needs the thesis panel in the test database): stored T3_primary hypotheses are reproduced. Run: pytest -m thesis."""
+"""Thesis regression (needs the thesis panel in the test database): stored reference-run (T3_primary) hypotheses are reproduced. Run: pytest -m thesis."""
 import json
 from pathlib import Path
 
 import pytest
 
 pytestmark = pytest.mark.thesis
-RUN = Path("data/ml/T3_primary")
+RUN = Path("data/ml/reference")
 
 
 def test_t3_primary_hypotheses_are_reproduced(tmp_path, db):
     if not RUN.is_dir():
-        pytest.skip("data/ml/T3_primary is absent")
+        pytest.skip("data/ml/reference is absent")
     from app.core.config import get_schema
     from app.core.database import connect
     from app.modules.eba_ml.application.dataset import build_dataset

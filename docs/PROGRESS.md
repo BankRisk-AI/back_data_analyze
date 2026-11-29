@@ -1,5 +1,9 @@
 # Progress
 
+> ML-CLEAN (2026-11-29): the `data/ml/<run>` folders named in this log (5bR, 5bR_t35, T2_*, T3_E3, T3_q975,
+> T3_primary_check, R1_golden, results_T5_*) are in the ML archive `/home/enigma/backups/ml_archive_20261129_143841.tar.gz`
+> (`data_ml/...`, hashes in `MANIFEST.sha256`); the T3 primary run is `data/ml/reference/`. See `docs/ml/MODEL_INVENTORY.md`.
+
 ## Done
 
 - Stage 4e (2026-11-21): approved three continuity crosswalk groups

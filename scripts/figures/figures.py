@@ -266,7 +266,10 @@ def _f7(cur, out):
 def _ml_result():
     path = Path("data/ml/results_T5_semiannual_robust.json")
     if not path.is_file():
-        raise ValueError("train T5 on the semiannual grid before generating F8-F10")
+        from app.modules.eba_ml.domain.constants import ML_ARCHIVE
+        raise ValueError(f"F8-F12 need the stage-5 T5 results, archived by ML-CLEAN: extract "
+                         f"data_ml/results_T5_semiannual_robust.json from {ML_ARCHIVE} (MANIFEST.sha256 inside) "
+                         f"to {path}, or train T5 on the semiannual grid")
     return json.loads(path.read_text())
 
 

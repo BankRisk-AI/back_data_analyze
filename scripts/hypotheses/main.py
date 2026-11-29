@@ -1,6 +1,6 @@
 """Thesis hypotheses H1a-H5 on one training run (thesis §3.6).
 
-    python -m scripts.hypotheses.main --run data/ml/T3_primary [--out DIR] [--quick]
+    python -m scripts.hypotheses.main --run data/ml/reference [--out DIR] [--quick]
 
 Recipe: load run -> H1a -> H1b -> H2 -> H3 -> H5 -> report. Read-only on the database.
 """

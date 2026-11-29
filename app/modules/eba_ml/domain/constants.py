@@ -1,3 +1,8 @@
+# ML-CLEAN (2026-11-29): every ML output except the reference model is archived outside the repository; the tarball
+# holds MANIFEST.sha256 (also next to it as ml_archive_20261129_143841.manifest.sha256). Inventory: docs/ml/MODEL_INVENTORY.md.
+ML_ARCHIVE = "/home/enigma/backups/ml_archive_20261129_143841.tar.gz"
+REFERENCE_RUN = "data/ml/reference"
+
 GRIDS = ("semiannual", "quarterly")
 ALGORITHMS = ("LR", "RF", "XGB")
 FEATURE_SETS = ("robustness_v1", "full_v1")

@@ -1,0 +1,10 @@
+{
+  "algorithm": "LR",
+  "kind": "shap_background",
+  "n_rows": 1351,
+  "shape": [
+    1351,
+    61
+  ],
+  "source_model_sha": "e991032be5b3c169edcb269431b6685e99d9591cf36f710f2d351b0b07cc4549"
+}

@@ -1,7 +1,7 @@
 """Thesis sensitivity runs (§3.5, T-3): alternative label E3, or tail quantile 0.975.
 
-    python -m scripts.ml.sensitivity --which E3 --out data/ml/T3_E3
-    python -m scripts.ml.sensitivity --which q975 --out data/ml/T3_q975
+    python -m scripts.ml.sensitivity --which E3 --out data/ml/<run>      # the T3_E3 run is in the ML archive (data/ml/README.md)
+    python -m scripts.ml.sensitivity --which q975 --out data/ml/<run>   # the T3_q975 run is in the ML archive
 
 The primary run is `scripts.ml.train_thesis`; these two change one parameter of it.
 Quantile values come from `sensitivity_quantiles` in config/ml.yaml.

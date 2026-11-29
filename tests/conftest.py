@@ -19,7 +19,7 @@ os.environ["DATABASE_URL"] = UNREACHABLE_DATABASE_URL
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "slow: performance-sensitive tests")
-    config.addinivalue_line("markers", "thesis: regression on the stored thesis run data/ml/T3_primary")
+    config.addinivalue_line("markers", "thesis: regression on the stored thesis run data/ml/reference")
     config.addinivalue_line("markers", "data_processing: local-only tests (real EBA files, test database)")
 
 

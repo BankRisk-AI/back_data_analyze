@@ -1,6 +1,7 @@
 """Golden check: are two runs identical, ignoring timestamps and paths? (thesis reproducibility)
 
-    python -m scripts.ml.compare_runs data/ml/T3_primary data/ml/R1_golden
+    python -m scripts.ml.compare_runs data/ml/reference <other run directory>
+    # the R1 golden run is in the ML archive (data_ml/R1_golden, see data/ml/README.md)
 
 Compares results_*.json and hypotheses.json of two run directories key by key. Exit code 1 on
 any difference. Replaces the former check_primary_reproducibility script.

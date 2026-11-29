@@ -14,4 +14,7 @@ eba_prepared
 prod
 data/panel_row_*.csv
 logs/
-data/ml/
+data/ml/*
+!data/ml/README.md
+!data/ml/reference/
+!data/ml/T7_final/
