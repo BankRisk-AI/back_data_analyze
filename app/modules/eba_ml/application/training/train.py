@@ -7,12 +7,12 @@ from __future__ import annotations
 
 import random
 import time
-from datetime import date
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
+from app.core.panel_reader import npl_series_break
 from app.modules.eba_ml.application.config import load_ml_config
 from app.modules.eba_ml.application.dataset import build_dataset, save_dataset
 from app.modules.eba_ml.application.io import get_logger, write_json
@@ -78,7 +78,7 @@ def train(
     if tail_quantile is None:
         tail_quantile = cfg.get("tail_quantile", 0.95)
     horizon_months = cfg.get("horizon_months", 12)
-    npl_break = date.fromisoformat(cfg.get("npl_series_break", "2020-06-30"))
+    npl_break = npl_series_break()
     margins_pp = r1_margin_grid_pp()
 
     y_full, included, label_meta = build_labels(

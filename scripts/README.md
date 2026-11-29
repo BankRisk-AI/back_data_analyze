@@ -19,7 +19,8 @@ Run every script from the repository root as a module (`python -m scripts....`).
 |---|---|---|
 | `scripts.data.init_db` | Create or upgrade tables (migrations). After a new migration or on a new database. | `python -m scripts.data.init_db --target test` |
 | `scripts.data.export_openapi` | Regenerate `docs/openapi.yaml` after an API change (a test fails when stale). | `python -m scripts.data.export_openapi --out docs/openapi.yaml` |
-| `scripts.data.import_data` | Stage -> validate -> load prepared editions through the normal pipeline. | `python -m scripts.data.import_data all eba_prepared --target prod` |
+| `scripts.data.import_data` | Stage -> validate -> load prepared editions through the normal pipeline. | `python -m scripts.data.import_data all eba_prepared --target prod`; reload of an unchanged loaded edition after an importer fix: `edition DIR --edition E --replace-loaded --reason TEXT` (see `docs/design/ingest_reload.md`) |
+| `scripts.data.rebuild_all` | Rebuild the whole database from the raw files: migrations, dictionary, 12 editions, seeds, panel, rules. Empty database only; `eba` needs `--confirm-prod`. See `docs/design/rebuild_from_raw.md`. | `python -m scripts.data.rebuild_all --target test` |
 | `scripts.data.reset_data` | DESTRUCTIVE: empty application tables, keep schema. Before a full reload. | `python -m scripts.data.reset_data --target test --confirm eba_test` |
 | `scripts.data.build_reference` | Build dictionary / dimensions / panel, or evaluate a rule profile. After a load. | `python -m scripts.data.build_reference panel --target prod` |
 | `scripts.data.smoke` | Stage 2 rehearsal on a sample, TEST only (wipes it). | `python -m scripts.data.smoke --target test` |

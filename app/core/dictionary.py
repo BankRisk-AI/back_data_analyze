@@ -65,38 +65,68 @@ def _sdd_files(root: Path) -> dict[str, Path]:
     return result
 
 
+def _scan_file(args: tuple[str, str]) -> tuple[str, str, dict[str, tuple[str, int]]]:
+    """One pass over one data file: {item: (first non-empty label, non-aggregate row count)}. Header names are
+    matched exactly as the dictionary always did (`Item`/`item`, `Label`/`label`, `LEI_Code`/`lei_code`, `NSA`/`nsa`)."""
+    edition, name = args
+    path = Path(name)
+    dataset = path.stem.split("_", 1)[1].split("_", 1)[0]
+    items: dict[str, tuple[str, int]] = {}
+    with path.open(newline="", encoding="cp1252", errors="replace") as stream:
+        reader = csv.reader(stream)
+        header = next(reader, [])
+        column = {}
+        for key, names in (("item", ("Item", "item")), ("label", ("Label", "label")),
+                           ("lei", ("LEI_Code", "lei_code")), ("nsa", ("NSA", "nsa"))):
+            column[key] = next((header.index(n) for n in names if n in header), None)
+        width = len(header)
+        for row in reader:
+            if len(row) < width:
+                row = row + [""] * (width - len(row))
+            item = row[column["item"]].strip() if column["item"] is not None else ""
+            if not item:
+                continue
+            label = row[column["label"]].strip() if column["label"] is not None else ""
+            lei = row[column["lei"]].strip() if column["lei"] is not None else ""
+            nsa = row[column["nsa"]].strip() if column["nsa"] is not None else ""
+            previous_label, count = items.get(item, (label, 0))
+            items[item] = (previous_label or label, count + int(lei != "XXXXXXXXXXXXXXXXXXXX" and nsa != "OT"))
+    return edition, dataset, items
+
+
+_SCAN_CACHE: dict[str, list] = {}
+
+
+def _scan(root: Path) -> list[tuple[str, str, dict[str, tuple[str, int]]]]:
+    """Every data file of every edition read once (in parallel); the item dictionary, the dataset map and the report
+    all use this one pass."""
+    key = str(root.resolve())
+    if key not in _SCAN_CACHE:
+        from concurrent.futures import ProcessPoolExecutor
+        jobs = [(edition, str(path)) for edition in EDITIONS for path in sorted((root / edition).glob("tr_*.csv"))]
+        with ProcessPoolExecutor(max_workers=min(4, len(jobs) or 1)) as pool:
+            _SCAN_CACHE[key] = list(pool.map(_scan_file, jobs))
+    return _SCAN_CACHE[key]
+
+
 def _csv_item_datasets(root: Path) -> dict[tuple[str, str], set[str]]:
     result: dict[tuple[str, str], set[str]] = defaultdict(set)
-    for edition in EDITIONS:
-        for path in sorted((root / edition).glob("tr_*.csv")):
-            dataset = path.stem.split("_", 1)[1].split("_", 1)[0]
-            with path.open(newline="", encoding="cp1252", errors="replace") as stream:
-                for row in csv.DictReader(stream):
-                    item = (row.get("Item") or row.get("item") or "").strip()
-                    if item and dataset in DATASETS:
-                        result[(edition, item)].add(dataset)
+    for edition, dataset, items in _scan(root):
+        if dataset in DATASETS:
+            for item in items:
+                result[(edition, item)].add(dataset)
     return result
 
 
 def _data_items(root: Path) -> tuple[dict[tuple[str, str, str], tuple[str, int]], dict[str, set[str]]]:
     items: dict[tuple[str, str, str], tuple[str, int]] = {}
     labels: dict[str, set[str]] = defaultdict(set)
-    for edition in EDITIONS:
-        for path in sorted((root / edition).glob("tr_*.csv")):
-            dataset = path.stem.split("_", 1)[1]
-            dataset = dataset.split("_", 1)[0]
-            with path.open(newline="", encoding="cp1252", errors="replace") as stream:
-                for row in csv.DictReader(stream):
-                    item = (row.get("Item") or row.get("item") or "").strip()
-                    if not item:
-                        continue
-                    label = (row.get("Label") or row.get("label") or "").strip()
-                    key = (edition, dataset, item)
-                    previous_label, count = items.get(key, (label, 0))
-                    lei = (row.get("LEI_Code") or row.get("lei_code") or "").strip()
-                    nsa = (row.get("NSA") or row.get("nsa") or "").strip()
-                    items[key] = (previous_label or label, count + int(lei != "XXXXXXXXXXXXXXXXXXXX" and nsa != "OT"))
-                    labels[dataset].add(item)
+    for edition, dataset, found in _scan(root):
+        for item, (label, count) in found.items():
+            key = (edition, dataset, item)
+            previous_label, previous_count = items.get(key, (label, 0))
+            items[key] = (previous_label or label, previous_count + count)
+            labels[dataset].add(item)
     return items, labels
 
 
@@ -289,10 +319,7 @@ def _report_lines(root: Path, files: dict, rows_by_edition: dict, counts: dict, 
     per_dataset = stats["per_dataset"]
     for edition in EDITIONS:
         sdd_items = {r["item"] for r in rows_by_edition.get(edition, []) if r.get("item")}
-        data_items = set()
-        for path in (root / edition).glob("tr_*.csv"):
-            with path.open(newline="", encoding="cp1252", errors="replace") as stream:
-                data_items.update((row.get("Item") or row.get("item") or "").strip() for row in csv.DictReader(stream))
+        data_items = {item for e, _, found in _scan(root) if e == edition for item in found}
         lines.append(f"| {edition} | {len(sdd_items)} | {sum(per_dataset.get((edition, d), 0) for d in DATASETS)} | "
                      + " | ".join(str(per_dataset.get((edition, d), 0)) for d in ("oth", "cre", "mrk", "sov"))
                      + f" | {len(data_items - {''})} |")

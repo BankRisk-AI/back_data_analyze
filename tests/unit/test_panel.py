@@ -50,12 +50,14 @@ def test_permanent_series_break_only_nulls_cross_definition_growth():
 
 # --- AUD-4b: configurable loan series break, ROE flags ---------------------------------
 
-from app.core.panel import FactIndex, PanelContext, _flags, _roe, _yearly_growth, loan_series_break  # noqa: E402
+from app.core.panel import (FactIndex, PanelContext, _flags, _npl_ratio, _quarterly_changes, _roe,  # noqa: E402
+                            _yearly_growth, loan_series_break, npl_series_break)
 
 
-def _ctx(loan_break):
-    return PanelContext(version_ids=[1, 2], period={1: date(2019, 12, 31), 2: date(2020, 12, 31)},
-                        year={1: 2019, 2: 2020}, edition={1: "x", 2: "x"}, bank_leis={}, loan_break=loan_break)
+def _ctx(loan_break, npl_break=date(2020, 6, 30), periods=(date(2019, 12, 31), date(2020, 12, 31))):
+    return PanelContext(version_ids=[1, 2], period={1: periods[0], 2: periods[1]},
+                        year={1: periods[0].year, 2: periods[1].year}, edition={1: "x", 2: "x"}, bank_leis={},
+                        loan_break=loan_break, npl_break=npl_break)
 
 
 def _growth(loan_break):
@@ -74,19 +76,78 @@ def test_loan_guard_reads_configured_break_date():
     assert moved["loan_growth_yoy"] == pytest.approx(0.1)
 
 
-def test_loan_series_break_is_read_from_ml_yaml_and_required(tmp_path):
-    (tmp_path / "ml.yaml").write_text('loan_series_break: "2021-03-31"\n')
+def test_series_breaks_are_read_from_panel_yaml_and_required(tmp_path):
+    (tmp_path / "panel.yaml").write_text('loan_series_break: "2021-03-31"\nnpl_series_break: "2020-09-30"\n')
     assert loan_series_break(tmp_path) == date(2021, 3, 31)
-    (tmp_path / "ml.yaml").write_text('npl_series_break: "2020-06-30"\n')
+    assert npl_series_break(tmp_path) == date(2020, 9, 30)
+    (tmp_path / "panel.yaml").write_text('npl_series_break: "2020-06-30"\n')
     with pytest.raises(KeyError):
         loan_series_break(tmp_path)
+    (tmp_path / "panel.yaml").write_text('loan_series_break: "2020-06-30"\n')
+    with pytest.raises(KeyError):
+        npl_series_break(tmp_path)
 
 
-def test_repo_config_loan_break_equals_npl_break():
-    from pathlib import Path
+def test_breaks_not_in_ml_yaml_and_ml_uses_core_interface():
     import yaml
-    cfg = yaml.safe_load(Path("config/ml.yaml").read_text())
+    from pathlib import Path
+    assert "npl_series_break" not in yaml.safe_load(Path("config/ml.yaml").read_text())
+    assert "loan_series_break" not in yaml.safe_load(Path("config/ml.yaml").read_text())
+    cfg = yaml.safe_load(Path("config/panel.yaml").read_text())
     assert cfg["loan_series_break"] == cfg["npl_series_break"] == "2020-06-30"
+    for f in ("app/modules/eba_ml/application/training/train.py", "app/modules/eba_ml/application/registry.py"):
+        text = Path(f).read_text()
+        assert "from app.core.panel_reader import npl_series_break" in text
+        assert "panel.yaml" not in text and "npl_series_break\"" not in text
+
+
+def test_ml_label_break_comes_from_core_interface(monkeypatch):
+    """train() takes the NPL break from the core interface, not from ml.yaml."""
+    import app.modules.eba_ml.application.training.train as train
+    assert train.npl_series_break is npl_series_break
+
+
+def test_moving_loan_break_moves_yearly_and_quarterly_null_window():
+    quarterly = (date(2020, 3, 31), date(2020, 6, 30))
+    for loan_break, expect_null in ((date(2020, 6, 30), True), (date(2020, 9, 30), False)):
+        ctx = _ctx(loan_break, periods=quarterly)
+        row = {"version_id": 2, "_loan": 110.0, "_flags": _flags(), "frequency": "quarterly",
+               "npl_ratio": None, "cet1_ratio": None}
+        _quarterly_changes(row, {"version_id": 1, "_loan": 100.0, "npl_ratio": None, "cet1_ratio": None},
+                           quarterly[1], ctx)
+        assert (row["loan_growth_qoq"] is None) == expect_null
+        assert (_growth(loan_break)["loan_growth_yoy"] is None) == (loan_break <= date(2020, 12, 31))
+
+
+def _npl_delta(npl_break, periods=(date(2020, 3, 31), date(2020, 6, 30))):
+    ctx = _ctx(date(2020, 6, 30), npl_break, periods)
+    row = {"version_id": 2, "_loan": 110.0, "_flags": _flags(), "frequency": "quarterly",
+           "npl_ratio": 0.05, "cet1_ratio": 0.1}
+    _quarterly_changes(row, {"version_id": 1, "_loan": 100.0, "npl_ratio": 0.03, "cet1_ratio": 0.1},
+                       periods[1], ctx)
+    return row
+
+
+def test_moving_npl_break_moves_npl_delta_null_window_without_touching_loan_growth():
+    crossing = _npl_delta(date(2020, 6, 30))
+    assert crossing["npl_delta_qoq"] is None
+    assert "series_break" in crossing["_flags"]["npl_delta_qoq"]
+    moved = _npl_delta(date(2020, 9, 30))
+    assert moved["npl_delta_qoq"] == pytest.approx(0.02)
+    assert "series_break" not in moved["_flags"].get("npl_delta_qoq", [])
+    assert crossing["loan_growth_qoq"] is None and moved["loan_growth_qoq"] is None  # loan break unchanged
+    assert _npl_delta(date(2020, 6, 30))["cet1_delta_qoq"] == 0
+
+
+def test_npl_flag_follows_configured_break():
+    def flags(npl_break):
+        row = {"_flags": _flags()}
+        loans = [(0, 0, 0, 100.0, "0", "0", "0", "0", "0", "T"), (0, 0, 0, 5.0, "0", "0", "0", "0", "0", "N")]
+        _npl_ratio(row, loans, date(2020, 6, 30), 2020, lambda e, s, t, exact=False: {"T"} if "No" in t else {"N"},
+                   "x", npl_break)
+        return row["_flags"]["npl_ratio"]
+    assert "series_break" in flags(date(2020, 9, 30))
+    assert "series_break" not in flags(date(2020, 6, 30))
 
 
 def _roe_row(profit, cet1):

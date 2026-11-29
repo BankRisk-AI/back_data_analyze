@@ -251,7 +251,7 @@ def save_figures(figures: dict, directory: str, end: str) -> list[str]:
 
 def print_summary(rows: list[dict], show: int) -> None:
     """Counts, then the first rows without the flags column."""
-    banks = len({r["bank_id"] for r in rows})
+    banks = len({r.get("unit", r["bank_id"]) for r in rows})            # economic banks (approved groups count once)
     periods = len({r["period"] for r in rows})
     print(f"rows={len(rows)} banks={banks} periods={periods}")
     for row in rows[:show]:

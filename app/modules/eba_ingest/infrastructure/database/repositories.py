@@ -27,14 +27,31 @@ def user_exists(cur, user_id: int) -> bool:
     return cur.fetchone() is not None
 
 
-def find_loaded_duplicate(cur, shas: list[str]) -> tuple[str, int] | None:
-    """(file_name, import_id) of a file with one of these hashes in an import that is already 'loaded'."""
+def find_loaded_duplicate(cur, shas: list[str], except_import: int | None = None) -> tuple[str, int] | None:
+    """(file_name, import_id) of a file with one of these hashes in an import that is already 'loaded'
+    (`except_import`: that import is not counted; used by the explicit reload of its own edition)."""
     cur.execute(
         """SELECT f.file_name, f.import_id FROM source_file f JOIN import_batch i USING (import_id)
-           WHERE i.status = 'loaded' AND f.sha256 = ANY(%s) LIMIT 1""",
-        (shas,),
+           WHERE i.status = 'loaded' AND f.sha256 = ANY(%s) AND f.import_id IS DISTINCT FROM %s LIMIT 1""",
+        (shas, except_import),
     )
     return cur.fetchone()
+
+
+def current_loaded_import(cur, edition: str) -> tuple[int, dict[str, str]] | None:
+    """(import_id, {file_name: sha256}) of the newest loaded import of an edition (the one whose versions are active)."""
+    cur.execute("SELECT import_id FROM import_batch WHERE status = 'loaded' AND edition_label = %s "
+                "ORDER BY import_id DESC LIMIT 1", (edition,))
+    row = cur.fetchone()
+    if not row:
+        return None
+    cur.execute("SELECT file_name, sha256 FROM source_file WHERE import_id = %s", (row[0],))
+    return row[0], dict(cur.fetchall())
+
+
+def log_reload_request(cur, import_id: int, detail: dict) -> None:
+    cur.execute("INSERT INTO decision_log(import_id, step, detail) VALUES (%s, 'reload_request', %s)",
+                (import_id, Json(detail)))
 
 
 def create_import(cur, user_id: int | None, edition_label: str | None) -> int:

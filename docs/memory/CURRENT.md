@@ -4,11 +4,23 @@
 Stage R-1 complete (2026-11-25): structural refactor. `app/` = API, worker, services, domain; all terminal commands in `scripts/` (see `scripts/README.md`); thesis hypotheses in `scripts/hypotheses/` (`python -m scripts.hypotheses.main --run <dir> [--quick]`). `python -m app` only has `serve` and `worker`. Behaviour unchanged: golden (a) hypotheses on T3_primary identical; golden (b) retrain in `data/ml/R1_golden` is verified with `python -m scripts.ml.compare_runs data/ml/T3_primary data/ml/R1_golden` (log: R1 background run).
 Previous: T-4c (test suite cannot touch prod; DATABASE_URL locked to eba_test). 110 unit tests pass.
 
+## REBUILD-1 (2026-11-29)
+Production `eba` rebuilt from the raw files in 33 min with `scripts.data.rebuild_all` (AUD-5 identity, 24 approved crosswalk groups, panel + v1.1 alerts). Old database kept read-only as `eba_archive_t3` (T3 registry, historical alerts, old audit trail); dumps in `/home/enigma/backups/` (`eba_prod_20261129_130336`, `_130833`). ML registry in the new `eba` is empty (not re-registered). App server and worker were stopped for the run: restart them. Final label numbers (economic bank): 179 banks, E4 26, episodes 49, banks with an episode 38. See `docs/audit/REBUILD-1.md`.
+
+## AUD-5 (2026-11-29)
+Bank identity audited (106,196 fact rows of `eba` in the bank of another LEI; `eba` itself unchanged), importer fixed (D009), `scripts.data.rebuild_all.py` rebuilds from raw in 35.5 min (resumable). Next: REBUILD-1 (rebuild into a new database, compare, swap); export first what `docs/design/rebuild_from_raw.md` flags. See `docs/audit/AUD-5_bank_identity.md`.
+
+## PROD-1 (2026-11-28)
+Prod `eba` restored from `/home/enigma/backups/eba_prod_20261128_115140.dump` after the 2020S reload corrupted bank metadata/versions; verified identical to the pre-reload snapshot. Failed copy kept as DB `eba_failed_reload_20261128`. Next: fix importer (no bank-metadata merge, no active-version flip on reload) before any 2020S re-import. See `docs/audit/PROD-1_rebuild.md`.
+
 ## AUD-4
-Missing-value audit (read-only): leverage 2015-12/2016-06 absent from the 2016 edition files; yoy 2020-06…2021-03 NULL by the series-break guard in `core/panel.py:403` (median −9 % across the break); 2016-12 and 2025-03 gaps are source gaps. See `docs/audit/AUD-4_missing_gaps.md`. AUD-4b done: `loan_series_break` key in `config/ml.yaml` (read by `core/panel.py:loan_series_break`, required; panel build roots need `ml.yaml`); ROE sets `numerator_missing` / `denominator_missing`. Values identical (eba_test check). Prod panel not rebuilt (flags change on next rebuild).
+Missing-value audit (read-only): leverage 2015-12/2016-06 absent from the 2016 edition files; yoy 2020-06…2021-03 NULL by the series-break guard in `core/panel.py:403` (median −9 % across the break); 2016-12 and 2025-03 gaps are source gaps. See `docs/audit/AUD-4_missing_gaps.md`. AUD-4b done: `loan_series_break` (required). AUD-4c done (2026-11-28): both breaks now in `config/panel.yaml` (read via `core/panel_reader.py:npl_series_break/loan_series_break`; eba_ml uses the same; panel build roots need `panel.yaml`); quarterly loan growth uses the loan break; `npl_delta_qoq` NULL + series_break across the NPL break (119 rows, 12 more flag-only).; ROE sets `numerator_missing` / `denominator_missing`. Values identical (eba_test check). Prod panel not rebuilt (flags change on next rebuild).
+
+## AUD-3 (2026-11-28)
+Importer: owner exclusions are applied per file at the insert (they were never applied before: SQL template dropped them); conflicting amounts refuse the load for all tables, equal-amount copies collapse deterministically. Only 2020S differs from prod (2 BNG `fact_cre` rows, items 2520501/2520502); panel, rules and T3 unchanged; 2020S prod re-import optional. Rules read the NPL break from `config/panel.yaml` (`rule_evaluation.npl_break()`). `db` fixture empties eba_test after each test. See `docs/audit/AUD-3_import_determinism.md`.
 
 ## AUD-2
-Hooks (`core/hooks.py`) run after `build_panel`: eba_rules re-evaluates, eba_ml queues score jobs. One panel reader `core/panel_reader.py:load_panel` (ML, rules, public analysis). Alerts upserted (ids kept). Open defect (preserved): `load_executor._load` applies the exclusions of the last data file to all files, so owner decisions of earlier files (BNG, 2020S tr_cre) are logged but not applied. See `docs/audit/data_flow.md`, `AUD-1b_call_flow.md`.
+Hooks (`core/hooks.py`) run after `build_panel`: eba_rules re-evaluates, eba_ml queues score jobs. One panel reader `core/panel_reader.py:load_panel` (ML, rules, public analysis). Alerts upserted (ids kept). (Exclusion defect fixed in AUD-3.) See `docs/audit/data_flow.md`, `AUD-1b_call_flow.md`.
 
 ## AUD-1-fix
 Alert API default = active profile (module.yaml), labels by sha; F5/F6 in eba_rules; v1.1 alerts rewritten in prod 2026-11-25. Open: no job/hook triggers `evaluate_rules` after a panel rebuild (run `build_reference rules`). Details: `docs/audit/AUD-1-fix.md`, `AUD-1b_call_flow.md`.

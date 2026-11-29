@@ -13,6 +13,7 @@ class _Panel:
 @pytest.fixture(autouse=True)
 def stub(monkeypatch):
     monkeypatch.setattr(panel_data, "load_panel", lambda cur: _Panel)
+    monkeypatch.setattr(panel_data, "continuity_keys", lambda cur: {1: "some_group", 2: "2"})
 
 
 def keys(rows):
@@ -29,3 +30,8 @@ def test_filters_by_bank_period_and_range():
     assert keys(panel_data.get_panel(period="202006", cur=cur)) == [(1, "2020-06-30"), (2, "2020-06-30")]
     assert keys(panel_data.get_panel(bank_id=1, date_from="2020-01-01", cur=cur)) == [(1, "2020-06-30")]
     assert keys(panel_data.get_panel(date_to=date(2019, 12, 31), bank_id=2, cur=cur)) == [(2, "2019-12-31")]
+
+
+def test_every_row_carries_its_economic_bank():
+    rows = panel_data.get_panel(cur=object())
+    assert {(r["bank_id"], r["unit"]) for r in rows} == {(1, "some_group"), (2, "2")}
