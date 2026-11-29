@@ -1,7 +1,7 @@
 """Tests for score_panel SHAP reproducibility and global SHAP matching H5 output.
 
 T-4 / T-7: per-bank SHAP uses a stored background sample (reproducible);
-global SHAP in model card equals H5 numbers from T3_primary/hypotheses.json.
+global SHAP in model card equals H5 numbers from reference/hypotheses.json (the T3_primary run).
 """
 from __future__ import annotations
 

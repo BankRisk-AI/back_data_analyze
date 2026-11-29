@@ -1,8 +1,10 @@
 # Stage 5b: ML results
 
 The primary run uses T5 on the semi-annual grid, seed `20261121`, and panel
-provenance hash recorded in `data/ml/results_T5_semiannual.json`. The artefacts
-are git-ignored; no production tables or API endpoints were changed.
+provenance hash recorded in `results_T5_semiannual.json`. The artefacts were removed
+from the working tree by ML-CLEAN and are in the ML archive `/home/enigma/backups/ml_archive_20261129_143841.tar.gz` (`data_ml/`, hashes in
+its `MANIFEST.sha256`); `data/ml/` is git-ignored except `README.md`, `reference/` and `T7_final/`. No production tables or
+API endpoints were changed.
 
 ## Data and folds
 

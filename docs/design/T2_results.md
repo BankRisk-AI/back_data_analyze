@@ -2,10 +2,10 @@
 
 # T-2 Evaluation Results: EBA ML Stage §3.6
 
-Run: `data/ml/T2_primary/` · Selected model: **LR** · Seed: 20261121 · Date: 2026-11-25
+Run: `data_ml/T2_primary/` in the ML archive (`/home/enigma/backups/ml_archive_20261129_143841.tar.gz`, see `data/ml/README.md`) · Selected model: **LR** · Seed: 20261121 · Date: 2026-11-25
 
 All numbers sourced from `results_E2_or_E3_semiannual_robust.json` and `hypotheses.json`;
-no hand-written values. Reproduce with `ml hypotheses data/ml/T2_primary/` (byte-identical).
+no hand-written values. Reproduce with `ml hypotheses data_ml/T2_primary/` after extracting the archive (byte-identical).
 
 ---
 

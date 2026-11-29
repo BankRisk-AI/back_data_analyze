@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from app.core.panel_reader import npl_series_break
+from app.modules.eba_ml.domain.constants import ML_ARCHIVE
 from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
 from app.modules.eba_rules.public import regulatory_levels
 
@@ -121,7 +122,7 @@ def _global_oof_shap(dataset: dict, y: np.ndarray, algorithm: str, params: dict,
 
 def update_t3_shap_model_cards(
     conn,
-    result_path: str | Path = "data/ml/T3_primary/results_E2_or_E3_semiannual_robust.json",
+    result_path: str | Path = "data/ml/reference/results_E2_or_E3_semiannual_robust.json",
 ) -> None:
     """Add global SHAP, LR background artefact, and note to T3-primary model cards.
 
@@ -199,7 +200,13 @@ def update_t3_shap_model_cards(
 
 
 def import_thesis_experiment(conn, result_path: str | Path = "data/ml/results_T5_semiannual_robust.json") -> int:
-    """Import the protected 5c run idempotently; return the experiment id."""
+    """Import the protected 5c run idempotently; return the experiment id.
+
+    The stage-5 T5 results are archived (ML-CLEAN): extract `data_ml/results_T5_semiannual_robust.json` from the archive
+    and pass its path."""
+    if not Path(result_path).is_file():
+        raise FileNotFoundError(f"{result_path} is archived (ML-CLEAN): extract data_ml/{Path(result_path).name} from "
+                                f"{ML_ARCHIVE} (MANIFEST.sha256 inside) and pass its path")
     result = json.loads(Path(result_path).read_text(encoding="utf-8"))
     config = {"target": result["target"], "grid": result["grid"], "robustness": True,
               "seed": result["seed"], "budget": result["search_configurations"]}
@@ -260,7 +267,7 @@ def import_thesis_experiment(conn, result_path: str | Path = "data/ml/results_T5
 
 def import_t3_primary_experiment(
     conn,
-    result_path: str | Path = "data/ml/T3_primary/results_E2_or_E3_semiannual_robust.json",
+    result_path: str | Path = "data/ml/reference/results_E2_or_E3_semiannual_robust.json",
 ) -> int:
     """Refit T3_primary models, verify predictions, store artefacts, register in DB.
 

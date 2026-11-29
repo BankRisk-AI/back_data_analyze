@@ -4,6 +4,9 @@
 Stage R-1 complete (2026-11-25): structural refactor. `app/` = API, worker, services, domain; all terminal commands in `scripts/` (see `scripts/README.md`); thesis hypotheses in `scripts/hypotheses/` (`python -m scripts.hypotheses.main --run <dir> [--quick]`). `python -m app` only has `serve` and `worker`. Behaviour unchanged: golden (a) hypotheses on T3_primary identical; golden (b) retrain in `data/ml/R1_golden` is verified with `python -m scripts.ml.compare_runs data/ml/T3_primary data/ml/R1_golden` (log: R1 background run).
 Previous: T-4c (test suite cannot touch prod; DATABASE_URL locked to eba_test). 110 unit tests pass.
 
+## ML-CLEAN (2026-11-29)
+`data/ml/` holds only `reference/` (thesis-T3-primary-lr, T3_primary proof files) and `README.md`; the rest is archived in `/home/enigma/backups/ml_archive_20261129_143841.tar.gz` (sha256 in `docs/ml/MODEL_INVENTORY.md`). T-7 will add `data/ml/T7_final/`.
+
 ## REBUILD-1 (2026-11-29)
 Production `eba` rebuilt from the raw files in 33 min with `scripts.data.rebuild_all` (AUD-5 identity, 24 approved crosswalk groups, panel + v1.1 alerts). Old database kept read-only as `eba_archive_t3` (T3 registry, historical alerts, old audit trail); dumps in `/home/enigma/backups/` (`eba_prod_20261129_130336`, `_130833`). ML registry in the new `eba` is empty (not re-registered). App server and worker were stopped for the run: restart them. Final label numbers (economic bank): 179 banks, E4 26, episodes 49, banks with an episode 38. See `docs/audit/REBUILD-1.md`.
 

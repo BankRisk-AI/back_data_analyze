@@ -1,7 +1,7 @@
 """Thesis training run (§3.5): hyperparameter search, OOF refit, final test, results JSON.
 
-    python -m scripts.ml.train_thesis --out data/ml/T3_primary
-    python -m scripts.ml.train_thesis --out data/ml/T3_E3 --label E3 --sensitivity E3
+    python -m scripts.ml.train_thesis --out data/ml/<run>        # T3 primary: data/ml/reference
+    python -m scripts.ml.train_thesis --out data/ml/<run> --label E3 --sensitivity E3   # T3_E3: in the ML archive
 
 Calls app training with the SMOTE comparison hook; all other parameters come from config/ml.yaml.
 Reads the database; writes only under --out and logs/.
@@ -34,7 +34,7 @@ def run_training(out_dir: str, label: str | None = None, models: list[str] | Non
 
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="Thesis training run (§3.5)")
-    p.add_argument("--out", required=True, help="output directory, e.g. data/ml/T3_primary")
+    p.add_argument("--out", required=True, help="output directory, e.g. data/ml/T7_final")
     p.add_argument("--label", help="E1, E2, E3 or E2_or_E3 (default: config/ml.yaml)")
     p.add_argument("--models", nargs="*", help="subset of LR RF XGB")
     p.add_argument("--tail-quantile", type=float, help="override config tail_quantile")

@@ -1,8 +1,11 @@
 # T-3 Sensitivity Analysis Results: EBA ML Stage §3.6
 
 Run date: 2026-11-25 · Seed: 20261121 · Primary label: E2\_or\_E3 · q = 0.95
-All numbers sourced from `data/ml/T3_*/results_*.json` and `data/ml/T3_*/hypotheses.json`.
-Reproduce primary run identically via `data/ml/T3_primary_check/` (see §Reproducibility below).
+All numbers sourced from the T3 runs' `results_*.json` and `hypotheses.json`. The primary run is kept as `data/ml/reference/`;
+the other runs (`T3_E3`, `T3_q975`, `T3_primary_check`) are in the ML archive `/home/enigma/backups/ml_archive_20261129_143841.tar.gz`
+(sha256 `6689dcf897ca28887341d7f082af736ffc55d59999da6dc2832dcc0479aaf62b`; paths `data_ml/T3_E3/`, `data_ml/T3_q975/`,
+`data_ml/T3_primary_check/`; hashes in its `MANIFEST.sha256`). The numbers in this document are unchanged.
+Reproduce the primary run identically against `data/ml/reference/` and `data_ml/T3_primary_check/` (see §Reproducibility below).
 
 ---
 

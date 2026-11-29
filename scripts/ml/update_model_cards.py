@@ -18,7 +18,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--target", choices=("test", "prod"), required=True)
     p.add_argument("--register", action="store_true",
                    help="also (re-)import the T3_primary experiment before updating the cards")
-    p.add_argument("--result", default="data/ml/T3_primary/results_E2_or_E3_semiannual_robust.json")
+    p.add_argument("--result", default="data/ml/reference/results_E2_or_E3_semiannual_robust.json")
     a = p.parse_args(argv)
     select_target(a.target)
     from app.core.config import get_schema

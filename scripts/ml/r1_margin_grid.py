@@ -1,6 +1,6 @@
 """R1 margin diagnostic grid (thesis §3.5): F2 / precision / recall / alert share per margin.
 
-    python -m scripts.ml.r1_margin_grid --run data/ml/T3_primary
+    python -m scripts.ml.r1_margin_grid --run data/ml/reference
 
 Evaluates rule R1 on the final-test rows of a run for every margin in `r1_margin_grid_pp`
 (eba_rules regulatory_levels.yaml). Diagnostic only: the margin used by the run is chosen on training rows.

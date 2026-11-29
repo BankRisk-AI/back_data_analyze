@@ -1,0 +1,23 @@
+{
+  "algorithm": "LR",
+  "dataset_hash": "560c9063a632f1738c3282c3ee392628cfa43e865214a039410add2457ea914f",
+  "format": "joblib",
+  "git_commit": "af32417",
+  "grid": "semiannual",
+  "hyperparameters": {
+    "C": 0.01,
+    "penalty": "l1",
+    "solver": "liblinear"
+  },
+  "label": "E2_or_E3",
+  "operating_point": 0.49158414221050073,
+  "operating_point_f2": 0.3670745272525028,
+  "python": "3.12.3",
+  "r0_levels": {
+    "cet1": 0.07,
+    "tier1": 0.085,
+    "total_capital": 0.105
+  },
+  "space": "table35",
+  "tail_quantile": 0.95
+}

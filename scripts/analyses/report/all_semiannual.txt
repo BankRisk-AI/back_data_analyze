@@ -1,138 +1,138 @@
-# generated 2026-11-27 20:41
+# generated 2026-11-29 14:12
 # command: python -m scripts.analyses.main --all --semiannual --report
-rows=4085 banks=190 periods=36
+rows=4085 banks=167 periods=36
 
 cet1_ratio
-  lowest  bank=68   period=2017-06-30 value=0.0150 specialist=False
-  lowest  bank=19   period=2019-09-30 value=0.0650 specialist=False
-  lowest  bank=185  period=2016-12-31 value=0.0652 specialist=False
-  lowest  bank=19   period=2019-03-31 value=0.0654 specialist=False
-  lowest  bank=19   period=2018-12-31 value=0.0663 specialist=False
-  highest bank=217  period=2018-12-31 value=0.6705 specialist=False
-  highest bank=217  period=2018-09-30 value=0.6430 specialist=False
-  highest bank=217  period=2016-12-31 value=0.5490 specialist=False
-  highest bank=193  period=2016-12-31 value=0.4991 specialist=False
-  highest bank=696  period=2020-09-30 value=0.4710 specialist=False
+  lowest  bank=81   period=2017-06-30 value=0.0150 specialist=False
+  lowest  bank=73   period=2019-09-30 value=0.0650 specialist=False
+  lowest  bank=164  period=2016-12-31 value=0.0652 specialist=False
+  lowest  bank=73   period=2019-03-31 value=0.0654 specialist=False
+  lowest  bank=73   period=2018-12-31 value=0.0663 specialist=False
+  highest bank=207  period=2018-12-31 value=0.6705 specialist=False
+  highest bank=207  period=2018-09-30 value=0.6430 specialist=False
+  highest bank=207  period=2016-12-31 value=0.5490 specialist=False
+  highest bank=167  period=2016-12-31 value=0.4991 specialist=False
+  highest bank=720  period=2020-09-30 value=0.4710 specialist=False
 
 tier1_ratio
-  lowest  bank=68   period=2017-06-30 value=0.0150 specialist=False
-  lowest  bank=76   period=2015-12-31 value=0.0665 specialist=False
-  lowest  bank=76   period=2015-06-30 value=0.0681 specialist=False
-  lowest  bank=94   period=2016-12-31 value=0.0701 specialist=False
-  lowest  bank=19   period=2019-09-30 value=0.0721 specialist=False
-  highest bank=217  period=2018-12-31 value=0.6705 specialist=False
-  highest bank=217  period=2018-09-30 value=0.6430 specialist=False
-  highest bank=217  period=2016-12-31 value=0.5490 specialist=False
-  highest bank=193  period=2016-12-31 value=0.4991 specialist=False
-  highest bank=696  period=2020-09-30 value=0.4710 specialist=False
+  lowest  bank=81   period=2017-06-30 value=0.0150 specialist=False
+  lowest  bank=103  period=2015-12-31 value=0.0665 specialist=False
+  lowest  bank=103  period=2015-06-30 value=0.0681 specialist=False
+  lowest  bank=101  period=2016-12-31 value=0.0701 specialist=False
+  lowest  bank=73   period=2019-09-30 value=0.0721 specialist=False
+  highest bank=207  period=2018-12-31 value=0.6705 specialist=False
+  highest bank=207  period=2018-09-30 value=0.6430 specialist=False
+  highest bank=207  period=2016-12-31 value=0.5490 specialist=False
+  highest bank=167  period=2016-12-31 value=0.4991 specialist=False
+  highest bank=720  period=2020-09-30 value=0.4710 specialist=False
 
 total_capital_ratio
-  lowest  bank=68   period=2017-06-30 value=0.0276 specialist=False
-  lowest  bank=76   period=2015-06-30 value=0.0763 specialist=False
-  lowest  bank=94   period=2016-12-31 value=0.0807 specialist=False
-  lowest  bank=76   period=2015-12-31 value=0.0813 specialist=False
-  lowest  bank=71   period=2015-12-31 value=0.0906 specialist=False
-  highest bank=217  period=2018-12-31 value=0.6705 specialist=False
-  highest bank=217  period=2018-09-30 value=0.6430 specialist=False
-  highest bank=217  period=2016-12-31 value=0.5490 specialist=False
-  highest bank=106  period=2016-12-31 value=0.5163 specialist=False
-  highest bank=193  period=2016-12-31 value=0.4991 specialist=False
+  lowest  bank=81   period=2017-06-30 value=0.0276 specialist=False
+  lowest  bank=103  period=2015-06-30 value=0.0763 specialist=False
+  lowest  bank=101  period=2016-12-31 value=0.0807 specialist=False
+  lowest  bank=103  period=2015-12-31 value=0.0813 specialist=False
+  lowest  bank=43   period=2015-12-31 value=0.0906 specialist=False
+  highest bank=207  period=2018-12-31 value=0.6705 specialist=False
+  highest bank=207  period=2018-09-30 value=0.6430 specialist=False
+  highest bank=207  period=2016-12-31 value=0.5490 specialist=False
+  highest bank=131  period=2016-12-31 value=0.5163 specialist=False
+  highest bank=167  period=2016-12-31 value=0.4991 specialist=False
 
 leverage_ratio
-  lowest  bank=68   period=2017-06-30 value=0.0058 specialist=False
-  lowest  bank=19   period=2019-03-31 value=0.0201 specialist=False
-  lowest  bank=19   period=2018-12-31 value=0.0202 specialist=False
-  lowest  bank=19   period=2019-09-30 value=0.0206 specialist=False
-  lowest  bank=19   period=2019-06-30 value=0.0209 specialist=False
-  highest bank=58   period=2015-06-30 value=0.2418 specialist=False
-  highest bank=58   period=2018-09-30 value=0.2394 specialist=False
-  highest bank=58   period=2014-12-31 value=0.2378 specialist=False
-  highest bank=58   period=2019-06-30 value=0.2359 specialist=False
-  highest bank=58   period=2019-03-31 value=0.2355 specialist=False
+  lowest  bank=81   period=2017-06-30 value=0.0058 specialist=False
+  lowest  bank=73   period=2019-03-31 value=0.0201 specialist=False
+  lowest  bank=73   period=2018-12-31 value=0.0202 specialist=False
+  lowest  bank=73   period=2019-09-30 value=0.0206 specialist=False
+  lowest  bank=73   period=2019-06-30 value=0.0209 specialist=False
+  highest bank=64   period=2015-06-30 value=0.2418 specialist=False
+  highest bank=64   period=2018-09-30 value=0.2394 specialist=False
+  highest bank=64   period=2014-12-31 value=0.2378 specialist=False
+  highest bank=64   period=2019-06-30 value=0.2359 specialist=False
+  highest bank=64   period=2019-03-31 value=0.2355 specialist=False
 
 npl_ratio
-  lowest  bank=29   period=2016-12-31 value=0.0000 specialist=False
-  lowest  bank=193  period=2016-12-31 value=0.0000 specialist=False
-  lowest  bank=29   period=2017-06-30 value=0.0000 specialist=False
-  lowest  bank=29   period=2017-12-31 value=0.0000 specialist=False
-  lowest  bank=29   period=2018-06-30 value=0.0000 specialist=False
-  highest bank=11   period=2014-12-31 value=0.5473 specialist=False
-  highest bank=11   period=2015-06-30 value=0.5452 specialist=False
-  highest bank=12   period=2014-12-31 value=0.5391 specialist=False
-  highest bank=11   period=2015-12-31 value=0.5376 specialist=False
+  lowest  bank=24   period=2016-12-31 value=0.0000 specialist=False
+  lowest  bank=167  period=2016-12-31 value=0.0000 specialist=False
+  lowest  bank=24   period=2017-06-30 value=0.0000 specialist=False
+  lowest  bank=24   period=2017-12-31 value=0.0000 specialist=False
+  lowest  bank=24   period=2018-06-30 value=0.0000 specialist=False
+  highest bank=94   period=2014-12-31 value=0.5473 specialist=False
+  highest bank=94   period=2015-06-30 value=0.5452 specialist=False
+  highest bank=28   period=2014-12-31 value=0.5391 specialist=False
+  highest bank=94   period=2015-12-31 value=0.5376 specialist=False
   highest bank=134  period=2017-06-30 value=0.5338 specialist=False
 
 stage2_share
-  lowest  bank=125  period=2018-09-30 value=0.0000 specialist=False
-  lowest  bank=125  period=2018-12-31 value=0.0000 specialist=False
-  lowest  bank=125  period=2019-03-31 value=0.0000 specialist=False
-  lowest  bank=125  period=2019-06-30 value=0.0000 specialist=False
-  lowest  bank=125  period=2019-09-30 value=0.0000 specialist=False
-  highest bank=950  period=2025-06-30 value=0.7625 specialist=False
-  highest bank=950  period=2025-03-31 value=0.7417 specialist=False
-  highest bank=950  period=2023-12-31 value=0.6935 specialist=False
-  highest bank=950  period=2024-09-30 value=0.6892 specialist=False
-  highest bank=950  period=2022-06-30 value=0.6887 specialist=False
+  lowest  bank=119  period=2018-09-30 value=0.0000 specialist=False
+  lowest  bank=119  period=2018-12-31 value=0.0000 specialist=False
+  lowest  bank=119  period=2019-03-31 value=0.0000 specialist=False
+  lowest  bank=119  period=2019-06-30 value=0.0000 specialist=False
+  lowest  bank=119  period=2019-09-30 value=0.0000 specialist=False
+  highest bank=958  period=2025-06-30 value=0.7625 specialist=False
+  highest bank=958  period=2025-03-31 value=0.7417 specialist=False
+  highest bank=958  period=2023-12-31 value=0.6935 specialist=False
+  highest bank=958  period=2024-09-30 value=0.6892 specialist=False
+  highest bank=958  period=2022-06-30 value=0.6887 specialist=False
 
 roe_annualised
-  lowest  bank=68   period=2017-06-30 value=-7.0620 specialist=False
-  lowest  bank=87   period=2015-06-30 value=-1.4965 specialist=False
+  lowest  bank=81   period=2017-06-30 value=-7.0620 specialist=False
+  lowest  bank=47   period=2015-06-30 value=-1.4965 specialist=False
   lowest  bank=134  period=2021-09-30 value=-1.2568 specialist=False
   lowest  bank=134  period=2021-06-30 value=-1.2059 specialist=False
-  lowest  bank=76   period=2015-06-30 value=-1.1806 specialist=False
-  highest bank=60   period=2020-03-31 value=1.4569 specialist=False
-  highest bank=242  period=2016-12-31 value=1.1608 specialist=False
-  highest bank=50   period=2014-12-31 value=0.8802 specialist=False
-  highest bank=242  period=2020-03-31 value=0.8681 specialist=False
-  highest bank=1040 period=2022-03-31 value=0.8013 specialist=False
+  lowest  bank=103  period=2015-06-30 value=-1.1806 specialist=False
+  highest bank=63   period=2020-03-31 value=1.4569 specialist=False
+  highest bank=146  period=2016-12-31 value=1.1608 specialist=False
+  highest bank=58   period=2014-12-31 value=0.8802 specialist=False
+  highest bank=146  period=2020-03-31 value=0.8681 specialist=False
+  highest bank=922  period=2022-03-31 value=0.8013 specialist=False
 
 nace_hhi
-  lowest  bank=51   period=2021-06-30 value=0.0799 specialist=False
-  lowest  bank=51   period=2020-12-31 value=0.0803 specialist=False
-  lowest  bank=51   period=2021-03-31 value=0.0803 specialist=False
-  lowest  bank=51   period=2024-03-31 value=0.0809 specialist=False
-  lowest  bank=51   period=2020-09-30 value=0.0827 specialist=False
-  highest bank=106  period=2021-09-30 value=1.0000 specialist=False
-  highest bank=106  period=2021-06-30 value=1.0000 specialist=False
-  highest bank=106  period=2021-03-31 value=1.0000 specialist=False
-  highest bank=106  period=2020-12-31 value=1.0000 specialist=False
-  highest bank=106  period=2020-09-30 value=1.0000 specialist=False
+  lowest  bank=29   period=2021-06-30 value=0.0799 specialist=False
+  lowest  bank=29   period=2020-12-31 value=0.0803 specialist=False
+  lowest  bank=29   period=2021-03-31 value=0.0803 specialist=False
+  lowest  bank=29   period=2024-03-31 value=0.0809 specialist=False
+  lowest  bank=29   period=2020-09-30 value=0.0827 specialist=False
+  highest bank=131  period=2021-09-30 value=1.0000 specialist=False
+  highest bank=131  period=2021-06-30 value=1.0000 specialist=False
+  highest bank=131  period=2021-03-31 value=1.0000 specialist=False
+  highest bank=131  period=2020-12-31 value=1.0000 specialist=False
+  highest bank=131  period=2020-09-30 value=1.0000 specialist=False
 
 sovereign_hhi
-  lowest  bank=3    period=2015-12-31 value=0.0650 specialist=False
-  lowest  bank=82   period=2020-06-30 value=0.0700 specialist=False
-  lowest  bank=3    period=2016-06-30 value=0.0718 specialist=False
-  lowest  bank=140  period=2021-06-30 value=0.0732 specialist=False
-  lowest  bank=82   period=2020-12-31 value=0.0745 specialist=False
-  highest bank=879  period=2025-06-30 value=1.0000 specialist=False
-  highest bank=1280 period=2024-06-30 value=1.0000 specialist=False
-  highest bank=879  period=2024-06-30 value=1.0000 specialist=False
-  highest bank=879  period=2023-06-30 value=1.0000 specialist=False
-  highest bank=879  period=2022-12-31 value=1.0000 specialist=False
+  lowest  bank=17   period=2015-12-31 value=0.0650 specialist=False
+  lowest  bank=31   period=2020-06-30 value=0.0700 specialist=False
+  lowest  bank=17   period=2016-06-30 value=0.0718 specialist=False
+  lowest  bank=220  period=2021-06-30 value=0.0732 specialist=False
+  lowest  bank=31   period=2020-12-31 value=0.0745 specialist=False
+  highest bank=860  period=2025-06-30 value=1.0000 specialist=False
+  highest bank=1167 period=2024-06-30 value=1.0000 specialist=False
+  highest bank=860  period=2024-06-30 value=1.0000 specialist=False
+  highest bank=860  period=2023-06-30 value=1.0000 specialist=False
+  highest bank=860  period=2022-12-31 value=1.0000 specialist=False
 
 loan_growth_qoq
-  lowest  bank=1269 period=2024-12-31 value=-0.7620 specialist=False
-  lowest  bank=1269 period=2024-06-30 value=-0.4743 specialist=False
-  lowest  bank=25   period=2022-09-30 value=-0.3877 specialist=False
-  lowest  bank=724  period=2022-09-30 value=-0.2853 specialist=False
-  lowest  bank=899  period=2022-06-30 value=-0.2697 specialist=False
-  highest bank=1269 period=2025-03-31 value=3.0093 specialist=False
-  highest bank=210  period=2019-03-31 value=1.9298 specialist=False
-  highest bank=1135 period=2023-12-31 value=1.5068 specialist=False
-  highest bank=1269 period=2024-09-30 value=1.2115 specialist=False
-  highest bank=51   period=2021-09-30 value=0.9213 specialist=False
+  lowest  bank=1229 period=2024-12-31 value=-0.7620 specialist=False
+  lowest  bank=1229 period=2024-06-30 value=-0.4743 specialist=False
+  lowest  bank=6    period=2022-09-30 value=-0.3877 specialist=False
+  lowest  bank=759  period=2022-09-30 value=-0.2853 specialist=False
+  lowest  bank=855  period=2022-06-30 value=-0.2697 specialist=False
+  highest bank=1229 period=2025-03-31 value=3.0093 specialist=False
+  highest bank=255  period=2019-03-31 value=1.9298 specialist=False
+  highest bank=1055 period=2023-12-31 value=1.5068 specialist=False
+  highest bank=1229 period=2024-09-30 value=1.2115 specialist=False
+  highest bank=29   period=2021-09-30 value=0.9213 specialist=False
 
 loan_growth_yoy
-  lowest  bank=82   period=2017-12-31 value=-0.7239 specialist=False
-  lowest  bank=82   period=2018-06-30 value=-0.7108 specialist=False
-  lowest  bank=25   period=2023-06-30 value=-0.3858 specialist=False
-  lowest  bank=25   period=2022-12-31 value=-0.3857 specialist=False
-  lowest  bank=25   period=2022-09-30 value=-0.3845 specialist=False
-  highest bank=1135 period=2024-06-30 value=5.0670 specialist=False
-  highest bank=1135 period=2023-12-31 value=4.9962 specialist=False
-  highest bank=1135 period=2024-09-30 value=4.3606 specialist=False
-  highest bank=1135 period=2024-03-31 value=3.8075 specialist=False
-  highest bank=125  period=2017-12-31 value=2.7166 specialist=False
+  lowest  bank=31   period=2017-12-31 value=-0.7239 specialist=False
+  lowest  bank=31   period=2018-06-30 value=-0.7108 specialist=False
+  lowest  bank=6    period=2023-06-30 value=-0.3858 specialist=False
+  lowest  bank=6    period=2022-12-31 value=-0.3857 specialist=False
+  lowest  bank=6    period=2022-09-30 value=-0.3845 specialist=False
+  highest bank=1055 period=2024-06-30 value=5.0670 specialist=False
+  highest bank=1055 period=2023-12-31 value=4.9962 specialist=False
+  highest bank=1055 period=2024-09-30 value=4.3606 specialist=False
+  highest bank=1055 period=2024-03-31 value=3.8075 specialist=False
+  highest bank=119  period=2017-12-31 value=2.7166 specialist=False
 
 indicator              missing  before 2018-09  from 2018-09  first period with values
 cet1_ratio                  0%              0%            0%  2014-12-31
@@ -145,7 +145,7 @@ roe_annualised              7%              4%            7%  2014-12-31
 nace_hhi                   39%            100%           22%  2019-09-30
 sovereign_hhi              51%             42%           54%  2015-12-31
 loan_growth_qoq            35%            100%           16%  2018-12-31
-loan_growth_yoy            32%             35%           31%  2015-12-31
+loan_growth_yoy            31%             34%           30%  2015-12-31
 
 Spearman correlation, levels (banks compared with each other)
             cet1   tier1     tcr     lev     npl  stage2     roenace_hhisovereigloan_gro   loans
@@ -167,25 +167,25 @@ Spearman correlation, within bank (movement over time, bank mean removed)
 cet1        1.00    0.97    0.86    0.46   -0.21    0.04    0.12    0.05   -0.13   -0.06   -0.11
 tier1       0.97    1.00    0.91    0.43   -0.26    0.05    0.16    0.04   -0.12   -0.07   -0.10
 tcr         0.86    0.91    1.00    0.32   -0.31    0.01    0.17    0.05   -0.10   -0.08   -0.09
-lev         0.46    0.43    0.32    1.00    0.17    0.11   -0.02   -0.00   -0.05   -0.12   -0.18
+lev         0.46    0.43    0.32    1.00    0.17    0.11   -0.02   -0.00   -0.05   -0.12   -0.17
 npl        -0.21   -0.26   -0.31    0.17    1.00    0.14   -0.27    0.00    0.22   -0.06   -0.12
 stage2      0.04    0.05    0.01    0.11    0.14    1.00   -0.04   -0.01    0.02   -0.09   -0.09
-roe         0.12    0.16    0.17   -0.02   -0.27   -0.04    1.00    0.05   -0.19    0.07    0.07
-nace_hhi    0.05    0.04    0.05   -0.00    0.00   -0.01    0.05    1.00   -0.03    0.02   -0.01
+roe         0.12    0.16    0.17   -0.02   -0.27   -0.04    1.00    0.04   -0.19    0.07    0.08
+nace_hhi    0.05    0.04    0.05   -0.00    0.00   -0.01    0.04    1.00   -0.03    0.03   -0.00
 sovereig   -0.13   -0.12   -0.10   -0.05    0.22    0.02   -0.19   -0.03    1.00    0.01    0.01
-loan_gro   -0.06   -0.07   -0.08   -0.12   -0.06   -0.09    0.07    0.02    0.01    1.00    0.38
-loans      -0.11   -0.10   -0.09   -0.18   -0.12   -0.09    0.07   -0.01    0.01    0.38    1.00
+loan_gro   -0.06   -0.07   -0.08   -0.12   -0.06   -0.09    0.07    0.03    0.01    1.00    0.39
+loans      -0.11   -0.10   -0.09   -0.17   -0.12   -0.09    0.08   -0.00    0.01    0.39    1.00
 strong pairs (|rho| >= 0.7): cet1-tier1 +0.97, cet1-tcr +0.86, tier1-tcr +0.91
 
 raw values
 indicator              between banks  common in time  bank-specific change
 cet1_ratio                       75%              2%                   23%
-tier1_ratio                      75%              3%                   23%
-total_capital_ratio              72%              3%                   25%
+tier1_ratio                      75%              2%                   23%
+total_capital_ratio              73%              3%                   24%
 leverage_ratio                   88%              1%                   11%
 npl_ratio                        67%              5%                   28%
 stage2_share                     81%              1%                   18%
-roe_annualised                   20%              4%                   75%
+roe_annualised                   22%              4%                   74%
 nace_hhi                         98%              0%                    2%
 sovereign_hhi                    85%              1%                   14%
 loan_growth_qoq                  16%              2%                   83%
@@ -193,42 +193,42 @@ loan_growth_yoy                  59%              1%                   41%
 
 clipped to p1-p99
 indicator              between banks  common in time  bank-specific change
-cet1_ratio                       77%              2%                   20%
+cet1_ratio                       78%              2%                   20%
 tier1_ratio                      77%              3%                   20%
-total_capital_ratio              75%              3%                   22%
+total_capital_ratio              76%              3%                   21%
 leverage_ratio                   87%              1%                   12%
 npl_ratio                        67%              5%                   27%
 stage2_share                     70%              2%                   28%
-roe_annualised                   40%             12%                   49%
+roe_annualised                   40%             12%                   48%
 nace_hhi                         98%              0%                    2%
 sovereign_hhi                    85%              1%                   14%
 loan_growth_qoq                  15%              4%                   81%
 loan_growth_yoy                  33%              2%                   65%
 
 indicator              pairs   rho     p
-cet1_ratio              2689 -0.07  0.000
-tier1_ratio             2689 -0.10  0.000
-total_capital_ratio     2689 -0.12  0.000
-leverage_ratio          2339 -0.03  0.121
-npl_ratio               2524 +0.39  0.000
-stage2_share            1747 -0.09  0.000
-roe_annualised          2519 -0.30  0.000
-nace_hhi                1444 -0.05  0.067
-sovereign_hhi           1166 -0.03  0.352
-loan_growth_qoq         1496 -0.42  0.000
-loan_growth_yoy         1171 -0.41  0.000
+cet1_ratio              2701 -0.07  0.000
+tier1_ratio             2701 -0.10  0.000
+total_capital_ratio     2701 -0.12  0.000
+leverage_ratio          2355 -0.03  0.109
+npl_ratio               2536 +0.39  0.000
+stage2_share            1763 -0.09  0.000
+roe_annualised          2531 -0.30  0.000
+nace_hhi                1460 -0.05  0.071
+sovereign_hhi           1174 -0.02  0.413
+loan_growth_qoq         1511 -0.42  0.000
+loan_growth_yoy         1187 -0.40  0.000
 
 min periods  banks kept  rows kept   banks dropped  of which left early
-          1         190       4085               0                0
-          4         180       4065              10               10
-          8         151       3921              39               35
-         12         136       3790              54               46
-         16         120       3579              70               52
-         20         102       3275              88               66
-         25          91       3033              99               72
+          1         192       4085               0                0
+          4         180       4061              12               12
+          8         150       3913              42               38
+         12         135       3782              57               49
+         16         119       3571              73               55
+         20         103       3299              89               68
+         25          91       3033             101               74
 
 train rows=1501  test rows=686  share train=69%  (June/December only)
-banks: {'train_banks': 167, 'test_banks': 128, 'both': 106, 'only_train': 61, 'only_test': 22}
+banks: {'train_banks': 149, 'test_banks': 124, 'both': 106, 'only_train': 43, 'only_test': 18}
 
 indicator              n_tr  n_te  miss_tr miss_te   med_tr  med_te    p10-p90 train      p10-p90 test     KS
 cet1_ratio              1498   686      0%      0%    0.146   0.167  [ 0.117,  0.218]  [ 0.132,  0.223]  0.27
@@ -241,242 +241,537 @@ roe_annualised          1425   631      5%      8%    0.072   0.123  [-0.025,  0
 nace_hhi                 324   631     78%      8%    0.147   0.154  [ 0.110,  0.388]  [ 0.109,  0.427]  0.08
 sovereign_hhi            988   677     34%      1%    0.437   0.378  [ 0.152,  0.832]  [ 0.145,  0.841]  0.11
 loan_growth_qoq          427   614     72%     10%    0.002   0.009  [-0.059,  0.048]  [-0.035,  0.056]  0.12
-loan_growth_yoy          908   595     40%     13%    0.023   0.028  [-0.072,  0.136]  [-0.045,  0.120]  0.10
+loan_growth_yoy          929   601     38%     12%    0.023   0.028  [-0.075,  0.137]  [-0.045,  0.120]  0.10
 
-cut-offs from training periods: CET1 12-month change <= -0.0250, NPL 12-month change >= +0.0059
+label used: abs_12m
 
-year  labelled  E1 now  E2 rows  E3 rows  event rows   rate  episodes  banks
-2014        94       2        1       10          10  10.6%        10     10
-2015       197       6        3       14          16   8.1%         7     13
-2016       210       3        7        9          16   7.6%        13     15
-2017       219       1       17        5          22  10.0%        18     20
-2018       222       1       15        6          20   9.0%        12     18
-2019       218       1        8        0           8   3.7%         6      8
-2020       203       0       18       10          26  12.8%        19     20
-2021       200       0       16        4          20  10.0%        12     18
-2022       218       0        1       16          16   7.3%        10     13
-2023       217       0        6       17          23  10.6%         7     16
-2024       109       0        7        5          12  11.0%         6     12
-2025         0       0        0        0           0   nan%         0      0
-total: 2107 labelled rows, 189 event rows, 120 episodes, 88 banks with at least one episode
-E1 breaches: 14 rows at 8 banks: [19, 43, 68, 71, 76, 94, 113, 185]
-banks with most episodes: 193 (5), 20 (4), 19 (3), 68 (3), 130 (3), 134 (3), 217 (3), 5 (2), 13 (2), 22 (2)
+label: abs_12m
+cut-offs from training periods: CET1 change <= -0.0256, NPL change >= +0.0059
+windows set to unknown because of a merger / sale: 0; exit events (E4): 0
 
-120 event episodes vs 1918 non-event rows; values = indicator minus the median of all banks in that period
+year  labelled  E1 now  E2 rows  E3 rows  E4 rows  event rows   rate  episodes  banks
+2014        99       2        1       11        0          11  11.1%        11     11
+2015       207       6        6       15        0          19   9.2%        10     16
+2016       219       3        8        9        0          17   7.8%        13     16
+2017       228       1       16        5        0          21   9.2%        17     19
+2018       228       1       16        6        0          21   9.2%        12     19
+2019       219       1        7        0        0           7   3.2%         5      7
+2020       206       0       17       10        0          25  12.1%        19     19
+2021       205       0       16        4        0          20   9.8%        12     18
+2022       222       0        2       16        0          17   7.7%        10     14
+2023       221       0        6       17        0          23  10.4%         7     16
+2024       111       0        6        5        0          11   9.9%         5     11
+2025         0       0        0        0        0           0   nan%         0      0
+total: 2165 labelled rows, 192 event rows, 121 episodes, 81 banks with at least one episode
+E1 breaches: 14 rows at 8 banks: [39, 43, 73, 81, 101, 103, 107, 164]
+banks with most episodes: aareal_to_atlantic_lux (5), 167 (5), hypo_real_estate_to_pfandbriefbank (3), nova_kbm_to_biser_topco (3), sns_volksholding_volksbank (3), 73 (3), 81 (3), hsh_hamburg_commercial_bank (3), 134 (3), citibank_holdings_to_europe (3)
+
+121 event episodes vs 1973 non-event rows; values = indicator minus the median of all banks in that period
 AUC: 0.5 = no difference, > 0.5 = higher before events, < 0.5 = lower before events
 indicator              offset  median event  median control   AUC  n events
-cet1_ratio              -12m       +0.0198        -0.0004  0.65        86
-cet1_ratio               -6m       +0.0185        -0.0006  0.65        96
-cet1_ratio               +0m       +0.0192        -0.0006  0.65       120
-tier1_ratio             -12m       +0.0224        -0.0011  0.64        86
-tier1_ratio              -6m       +0.0206        -0.0007  0.63        96
-tier1_ratio              +0m       +0.0224        -0.0005  0.63       120
-total_capital_ratio     -12m       +0.0182        -0.0012  0.64        86
-total_capital_ratio      -6m       +0.0199        -0.0007  0.61        96
-total_capital_ratio      +0m       +0.0146        -0.0007  0.62       120
-leverage_ratio          -12m       +0.0027        -0.0006  0.57        79
-leverage_ratio           -6m       +0.0067        -0.0008  0.59        87
-leverage_ratio           +0m       +0.0064        -0.0006  0.60       107
-npl_ratio               -12m       -0.0031        -0.0000  0.47        78
-npl_ratio                -6m       -0.0021        -0.0000  0.50        88
-npl_ratio                +0m       +0.0007        -0.0001  0.52       110
-stage2_share            -12m       +0.0042        -0.0011  0.56        42
-stage2_share             -6m       +0.0026        -0.0002  0.53        48
-stage2_share             +0m       +0.0019        +0.0000  0.52        56
-roe_annualised          -12m       -0.0027        +0.0024  0.47        78
-roe_annualised           -6m       -0.0112        +0.0015  0.45        90
-roe_annualised           +0m       -0.0177        +0.0024  0.41       112
-nace_hhi                -12m       +0.0341        -0.0015  0.63        35
-nace_hhi                 -6m       +0.0335        -0.0014  0.59        48
-nace_hhi                 +0m       +0.0291        -0.0011  0.58        52
-sovereign_hhi           -12m       -0.0564        -0.0033  0.48        67
-sovereign_hhi            -6m       -0.0357        -0.0058  0.47        76
-sovereign_hhi            +0m       -0.0071        -0.0057  0.50        89
-loan_growth_qoq         -12m       -0.0006        +0.0003  0.45        39
-loan_growth_qoq          -6m       -0.0013        +0.0001  0.48        45
-loan_growth_qoq          +0m       -0.0022        +0.0006  0.46        49
-loan_growth_yoy         -12m       -0.0202        +0.0025  0.40        52
-loan_growth_yoy          -6m       -0.0178        +0.0011  0.45        62
-loan_growth_yoy          +0m       -0.0086        +0.0007  0.45        65
+cet1_ratio              -12m       +0.0201        -0.0006  0.65        90
+cet1_ratio               -6m       +0.0188        -0.0008  0.65        99
+cet1_ratio               +0m       +0.0195        -0.0008  0.65       121
+tier1_ratio             -12m       +0.0232        -0.0012  0.65        90
+tier1_ratio              -6m       +0.0206        -0.0010  0.64        99
+tier1_ratio              +0m       +0.0228        -0.0007  0.64       121
+total_capital_ratio     -12m       +0.0182        -0.0015  0.65        90
+total_capital_ratio      -6m       +0.0191        -0.0011  0.62        99
+total_capital_ratio      +0m       +0.0149        -0.0010  0.62       121
+leverage_ratio          -12m       +0.0012        -0.0005  0.55        82
+leverage_ratio           -6m       +0.0048        -0.0005  0.57        90
+leverage_ratio           +0m       +0.0052        -0.0004  0.58       106
+npl_ratio               -12m       -0.0047        +0.0000  0.47        82
+npl_ratio                -6m       -0.0025        +0.0000  0.50        91
+npl_ratio                +0m       +0.0009        -0.0001  0.53       111
+stage2_share            -12m       +0.0006        -0.0013  0.53        42
+stage2_share             -6m       +0.0027        -0.0003  0.52        48
+stage2_share             +0m       -0.0013        -0.0001  0.51        54
+roe_annualised          -12m       -0.0017        +0.0018  0.49        82
+roe_annualised           -6m       -0.0145        +0.0009  0.44        93
+roe_annualised           +0m       -0.0209        +0.0018  0.40       113
+nace_hhi                -12m       +0.0707        -0.0016  0.65        36
+nace_hhi                 -6m       +0.0351        -0.0016  0.61        48
+nace_hhi                 +0m       +0.0337        -0.0014  0.60        50
+sovereign_hhi           -12m       -0.0673        +0.0000  0.45        69
+sovereign_hhi            -6m       -0.0908        -0.0011  0.45        77
+sovereign_hhi            +0m       -0.0186        -0.0011  0.48        88
+loan_growth_qoq         -12m       -0.0006        +0.0006  0.45        39
+loan_growth_qoq          -6m       -0.0013        +0.0002  0.48        45
+loan_growth_qoq          +0m       -0.0013        +0.0007  0.46        48
+loan_growth_yoy         -12m       -0.0214        +0.0014  0.40        55
+loan_growth_yoy          -6m       -0.0125        +0.0002  0.44        64
+loan_growth_yoy          +0m       -0.0155        +0.0002  0.43        68
 
 KS: train vs test (lower = more stable; rank is uniform by construction)
 AUC: direction fixed on train; 0.5 = no separation
 indicator              variant      KS  AUC train  AUC test  events train/test
-cet1_ratio             raw        0.25       0.61      0.58    118/51
-cet1_ratio             rank       0.01       0.61      0.57    118/51
-cet1_ratio             rz         0.07       0.61      0.57    118/51
-cet1_ratio             chg        0.13       0.51      0.50     77/46
-cet1_ratio             chg_rank   0.04       0.55      0.49     77/46
-cet1_ratio             chg_pct    0.14       0.51      0.50     77/46
-cet1_ratio             vol        0.05       0.60      0.60     77/46
+cet1_ratio             raw        0.25       0.61      0.58    121/51
+cet1_ratio             rank       0.02       0.61      0.58    121/51
+cet1_ratio             rz         0.08       0.62      0.58    121/51
+cet1_ratio             chg        0.13       0.51      0.52     79/46
+cet1_ratio             chg_rank   0.04       0.55      0.51     79/46
+cet1_ratio             chg_pct    0.14       0.51      0.52     79/46
+cet1_ratio             vol        0.06       0.59      0.61     79/46
 
-tier1_ratio            raw        0.28       0.60      0.55    118/51
-tier1_ratio            rank       0.01       0.60      0.54    118/51
-tier1_ratio            rz         0.05       0.60      0.54    118/51
-tier1_ratio            chg        0.13       0.52      0.53     77/46
-tier1_ratio            chg_rank   0.05       0.55      0.45     77/46
-tier1_ratio            chg_pct    0.14       0.53      0.53     77/46
-tier1_ratio            vol        0.04       0.60      0.60     77/46
+tier1_ratio            raw        0.28       0.61      0.55    121/51
+tier1_ratio            rank       0.02       0.61      0.54    121/51
+tier1_ratio            rz         0.05       0.61      0.55    121/51
+tier1_ratio            chg        0.13       0.50      0.51     79/46
+tier1_ratio            chg_rank   0.05       0.55      0.46     79/46
+tier1_ratio            chg_pct    0.14       0.51      0.51     79/46
+tier1_ratio            vol        0.05       0.60      0.61     79/46
 
-total_capital_ratio    raw        0.30       0.60      0.54    118/51
-total_capital_ratio    rank       0.01       0.60      0.54    118/51
-total_capital_ratio    rz         0.04       0.60      0.54    118/51
-total_capital_ratio    chg        0.11       0.54      0.54     77/46
-total_capital_ratio    chg_rank   0.06       0.52      0.45     77/46
-total_capital_ratio    chg_pct    0.12       0.54      0.54     77/46
-total_capital_ratio    vol        0.06       0.60      0.64     77/46
+total_capital_ratio    raw        0.29       0.61      0.54    121/51
+total_capital_ratio    rank       0.01       0.61      0.54    121/51
+total_capital_ratio    rz         0.04       0.60      0.54    121/51
+total_capital_ratio    chg        0.11       0.52      0.52     79/46
+total_capital_ratio    chg_rank   0.06       0.53      0.46     79/46
+total_capital_ratio    chg_pct    0.12       0.52      0.53     79/46
+total_capital_ratio    vol        0.06       0.58      0.64     79/46
 
-leverage_ratio         raw        0.08       0.55      0.68    100/51
-leverage_ratio         rank       0.02       0.56      0.67    100/51
-leverage_ratio         rz         0.12       0.56      0.67    100/51
-leverage_ratio         chg        0.14       0.57      0.44     58/46
-leverage_ratio         chg_rank   0.13       0.54      0.46     58/46
-leverage_ratio         chg_pct    0.13       0.58      0.44     58/46
-leverage_ratio         vol        0.13       0.54      0.61     58/46
+leverage_ratio         raw        0.07       0.53      0.67    100/51
+leverage_ratio         rank       0.02       0.55      0.67    100/51
+leverage_ratio         rz         0.11       0.55      0.67    100/51
+leverage_ratio         chg        0.13       0.56      0.43     57/46
+leverage_ratio         chg_rank   0.12       0.53      0.43     57/46
+leverage_ratio         chg_pct    0.13       0.57      0.43     57/46
+leverage_ratio         vol        0.13       0.54      0.60     57/46
 
-npl_ratio              raw        0.33       0.55      0.45    104/47
-npl_ratio              rank       0.02       0.55      0.45    104/47
-npl_ratio              rz         0.16       0.55      0.45    104/47
-npl_ratio              chg        0.26       0.62      0.69     48/42
-npl_ratio              chg_rank   0.10       0.54      0.32     48/42
-npl_ratio              vol        0.24       0.51      0.40     48/42
+npl_ratio              raw        0.33       0.56      0.47    108/47
+npl_ratio              rank       0.02       0.56      0.47    108/47
+npl_ratio              rz         0.16       0.55      0.47    108/47
+npl_ratio              chg        0.26       0.61      0.68     52/42
+npl_ratio              chg_rank   0.10       0.54      0.33     52/42
+npl_ratio              vol        0.24       0.51      0.62     52/42
 
-stage2_share           raw        0.13       0.51      0.33     32/43
-stage2_share           rank       0.01       0.55      0.33     32/43
-stage2_share           rz         0.03       0.56      0.33     32/43
-stage2_share           chg        0.15       0.56      0.54     19/38
-stage2_share           chg_rank   0.11       0.58      0.43     19/38
-stage2_share           vol        0.16       0.51      0.39     19/38
+stage2_share           raw        0.13       0.50      0.67     31/43
+stage2_share           rank       0.02       0.54      0.33     31/43
+stage2_share           rz         0.03       0.55      0.33     31/43
+stage2_share           chg        0.15       0.59      0.54     18/38
+stage2_share           chg_rank   0.11       0.56      0.43     18/38
+stage2_share           vol        0.15       0.50      0.37     18/38
 
-roe_annualised         raw        0.32       0.60      0.63    106/47
-roe_annualised         rank       0.02       0.58      0.65    106/47
-roe_annualised         rz         0.07       0.58      0.65    106/47
-roe_annualised         chg        0.22       0.54      0.53     67/42
-roe_annualised         chg_rank   0.07       0.53      0.52     67/42
-roe_annualised         vol        0.04       0.55      0.47     67/42
+roe_annualised         raw        0.32       0.60      0.63    110/47
+roe_annualised         rank       0.01       0.58      0.64    110/47
+roe_annualised         rz         0.07       0.58      0.64    110/47
+roe_annualised         chg        0.22       0.54      0.53     70/42
+roe_annualised         chg_rank   0.07       0.53      0.52     70/42
+roe_annualised         vol        0.04       0.54      0.46     70/42
 
-nace_hhi               raw        0.08       0.51      0.27     24/47
-nace_hhi               rank       0.03       0.51      0.27     24/47
-nace_hhi               rz         0.07       0.50      0.27     24/47
-nace_hhi               chg        0.13       0.51      0.57     10/42
-nace_hhi               chg_rank   0.08       0.59      0.49     10/42
-nace_hhi               chg_pct    0.15       0.52      0.53     10/42
-nace_hhi               vol        0.10       0.56      0.62     10/42
+nace_hhi               raw        0.08       0.50      0.73     23/47
+nace_hhi               rank       0.03       0.50      0.27     23/47
+nace_hhi               rz         0.07       0.50      0.73     23/47
+nace_hhi               chg        0.13       0.51      0.58     10/42
+nace_hhi               chg_rank   0.07       0.59      0.50     10/42
+nace_hhi               chg_pct    0.15       0.52      0.54     10/42
+nace_hhi               vol        0.11       0.55      0.60     10/42
 
-sovereign_hhi          raw        0.10       0.52      0.48     75/50
-sovereign_hhi          rank       0.02       0.52      0.49     75/50
-sovereign_hhi          rz         0.16       0.52      0.49     75/50
-sovereign_hhi          chg        0.08       0.57      0.52     41/45
-sovereign_hhi          chg_rank   0.11       0.51      0.47     41/45
-sovereign_hhi          chg_pct    0.07       0.54      0.52     41/45
-sovereign_hhi          vol        0.07       0.51      0.59     37/45
+sovereign_hhi          raw        0.10       0.50      0.49     76/50
+sovereign_hhi          rank       0.02       0.50      0.49     76/50
+sovereign_hhi          rz         0.16       0.50      0.49     76/50
+sovereign_hhi          chg        0.10       0.57      0.53     41/45
+sovereign_hhi          chg_rank   0.10       0.52      0.46     41/45
+sovereign_hhi          chg_pct    0.08       0.55      0.54     41/45
+sovereign_hhi          vol        0.07       0.51      0.60     37/45
 
-loan_growth_qoq        raw        0.12       0.52      0.64     22/47
-loan_growth_qoq        rank       0.02       0.52      0.62     22/47
-loan_growth_qoq        rz         0.05       0.52      0.62     22/47
-loan_growth_qoq        chg        0.11       0.59      0.43     11/42
+loan_growth_qoq        raw        0.12       0.52      0.62     22/47
+loan_growth_qoq        rank       0.02       0.52      0.61     22/47
+loan_growth_qoq        rz         0.05       0.52      0.61     22/47
+loan_growth_qoq        chg        0.11       0.59      0.44     11/42
 loan_growth_qoq        chg_rank   0.05       0.63      0.46     11/42
-loan_growth_qoq        vol        0.17        nan      0.46      2/42
+loan_growth_qoq        vol        0.17        nan      0.43      2/42
 
-loan_growth_yoy        raw        0.07       0.59      0.54     48/46
-loan_growth_yoy        rank       0.02       0.59      0.53     48/46
-loan_growth_yoy        rz         0.04       0.60      0.52     48/46
-loan_growth_yoy        chg        0.06       0.55      0.55     28/41
-loan_growth_yoy        chg_rank   0.04       0.54      0.55     28/41
-loan_growth_yoy        vol        0.12       0.52      0.47     28/41
+loan_growth_yoy        raw        0.07       0.61      0.53     54/46
+loan_growth_yoy        rank       0.01       0.61      0.51     54/46
+loan_growth_yoy        rz         0.03       0.61      0.51     54/46
+loan_growth_yoy        chg        0.07       0.55      0.55     30/41
+loan_growth_yoy        chg_rank   0.03       0.54      0.56     30/41
+loan_growth_yoy        vol        0.11       0.50      0.45     30/41
 
 Selection rule (training periods only): min_coverage=0.5, min_auc_ci_low=0.5, min_sign_stability=0.6, max_ks_within_train=0.15, redundant_rho=0.8
 Test columns are reported only; they are not used to decide.
 
 feature                        category      cov tr cov te KS in tr KS tr-te  AUC tr [95% CI]    stab AUC te  decision
-cet1_ratio:raw                 Capital         100%   100%     0.22     0.25  0.61 [0.51, 0.71]   71%   0.58  drop: drifts
-cet1_ratio:rank                Capital         100%   100%     0.02     0.01  0.61 [0.52, 0.71]   71%   0.57  drop: redundant with cet1_ratio:rz
-cet1_ratio:rz                  Capital         100%   100%     0.08     0.07  0.61 [0.52, 0.71]   71%   0.57  keep
-cet1_ratio:chg                 Capital          77%    93%     0.17     0.13  0.51 [0.42, 0.59]   40%   0.50  drop: no signal, unstable direction, drifts
-cet1_ratio:chg_rank            Capital          77%    93%     0.15     0.04  0.55 [0.49, 0.62]   80%   0.49  drop: no signal, drifts
-cet1_ratio:chg_pct             Capital          77%    93%     0.17     0.14  0.51 [0.43, 0.59]   40%   0.50  drop: no signal, unstable direction, drifts
-cet1_ratio:vol                 Capital          77%    93%     0.09     0.05  0.60 [0.50, 0.69]   80%   0.60  drop: no signal
+cet1_ratio:raw                 Capital         100%   100%     0.22     0.25  0.61 [0.51, 0.70]   71%   0.58  drop: drifts
+cet1_ratio:rank                Capital         100%   100%     0.02     0.02  0.61 [0.52, 0.70]   71%   0.58  drop: redundant with cet1_ratio:rz
+cet1_ratio:rz                  Capital         100%   100%     0.08     0.08  0.62 [0.52, 0.70]   71%   0.58  keep
+cet1_ratio:chg                 Capital          76%    93%     0.17     0.13  0.51 [0.43, 0.60]   67%   0.52  drop: no signal, drifts
+cet1_ratio:chg_rank            Capital          76%    93%     0.14     0.04  0.55 [0.48, 0.61]   67%   0.51  drop: no signal
+cet1_ratio:chg_pct             Capital          76%    93%     0.18     0.14  0.51 [0.43, 0.59]   67%   0.52  drop: no signal, drifts
+cet1_ratio:vol                 Capital          76%    93%     0.11     0.06  0.59 [0.50, 0.67]   83%   0.61  drop: redundant with tier1_ratio:vol
 
-tier1_ratio:raw                Capital         100%   100%     0.22     0.28  0.60 [0.50, 0.71]   71%   0.55  drop: drifts
-tier1_ratio:rank               Capital         100%   100%     0.03     0.01  0.60 [0.51, 0.70]   71%   0.54  drop: redundant with cet1_ratio:rz
-tier1_ratio:rz                 Capital         100%   100%     0.06     0.05  0.60 [0.51, 0.70]   71%   0.54  drop: redundant with cet1_ratio:rz
-tier1_ratio:chg                Capital          77%    93%     0.15     0.13  0.52 [0.43, 0.62]   60%   0.53  drop: no signal
-tier1_ratio:chg_rank           Capital          77%    93%     0.13     0.05  0.55 [0.48, 0.62]  100%   0.45  drop: no signal
-tier1_ratio:chg_pct            Capital          77%    93%     0.15     0.14  0.53 [0.44, 0.61]   40%   0.53  drop: no signal, unstable direction, drifts
-tier1_ratio:vol                Capital          77%    93%     0.05     0.04  0.60 [0.51, 0.69]  100%   0.60  keep
+tier1_ratio:raw                Capital         100%   100%     0.22     0.28  0.61 [0.50, 0.70]   71%   0.55  drop: drifts
+tier1_ratio:rank               Capital         100%   100%     0.03     0.02  0.61 [0.51, 0.70]   71%   0.54  drop: redundant with cet1_ratio:rz
+tier1_ratio:rz                 Capital         100%   100%     0.06     0.05  0.61 [0.51, 0.70]   71%   0.55  drop: redundant with cet1_ratio:rz
+tier1_ratio:chg                Capital          76%    93%     0.15     0.13  0.50 [0.41, 0.59]   33%   0.51  drop: no signal, unstable direction, drifts
+tier1_ratio:chg_rank           Capital          76%    93%     0.13     0.05  0.55 [0.48, 0.63]   83%   0.46  drop: no signal
+tier1_ratio:chg_pct            Capital          76%    93%     0.16     0.14  0.51 [0.42, 0.59]   33%   0.51  drop: no signal, unstable direction, drifts
+tier1_ratio:vol                Capital          76%    93%     0.06     0.05  0.60 [0.51, 0.68]  100%   0.61  keep
 
-total_capital_ratio:raw        Capital         100%   100%     0.20     0.30  0.60 [0.50, 0.69]   71%   0.54  drop: drifts
-total_capital_ratio:rank       Capital         100%   100%     0.03     0.01  0.60 [0.51, 0.69]   71%   0.54  drop: redundant with cet1_ratio:rz
-total_capital_ratio:rz         Capital         100%   100%     0.06     0.04  0.60 [0.51, 0.69]   71%   0.54  drop: redundant with cet1_ratio:rz
-total_capital_ratio:chg        Capital          77%    93%     0.15     0.11  0.54 [0.45, 0.62]   60%   0.54  drop: no signal, drifts
-total_capital_ratio:chg_rank   Capital          77%    93%     0.13     0.06  0.52 [0.46, 0.59]   60%   0.45  drop: no signal
-total_capital_ratio:chg_pct    Capital          77%    93%     0.15     0.12  0.54 [0.46, 0.62]   60%   0.54  drop: no signal, drifts
-total_capital_ratio:vol        Capital          77%    93%     0.07     0.06  0.60 [0.51, 0.68]   80%   0.64  drop: redundant with tier1_ratio:vol
+total_capital_ratio:raw        Capital         100%   100%     0.20     0.29  0.61 [0.52, 0.70]   71%   0.54  drop: drifts
+total_capital_ratio:rank       Capital         100%   100%     0.03     0.01  0.61 [0.52, 0.69]   71%   0.54  drop: redundant with cet1_ratio:rz
+total_capital_ratio:rz         Capital         100%   100%     0.05     0.04  0.60 [0.52, 0.69]   71%   0.54  keep
+total_capital_ratio:chg        Capital          76%    93%     0.15     0.11  0.52 [0.43, 0.60]   33%   0.52  drop: no signal, unstable direction, drifts
+total_capital_ratio:chg_rank   Capital          76%    93%     0.13     0.06  0.53 [0.46, 0.60]   67%   0.46  drop: no signal
+total_capital_ratio:chg_pct    Capital          76%    93%     0.15     0.12  0.52 [0.43, 0.60]   33%   0.53  drop: no signal, unstable direction
+total_capital_ratio:vol        Capital          76%    93%     0.07     0.06  0.58 [0.50, 0.67]   83%   0.64  drop: no signal
 
-leverage_ratio:raw             Capital          85%   100%     0.13     0.08  0.55 [0.46, 0.64]   86%   0.68  drop: no signal
-leverage_ratio:rank            Capital          85%   100%     0.01     0.02  0.56 [0.47, 0.65]   86%   0.67  drop: no signal
-leverage_ratio:rz              Capital          85%   100%     0.04     0.12  0.56 [0.47, 0.65]   86%   0.67  drop: no signal
-leverage_ratio:chg             Capital          51%    93%     0.17     0.14  0.57 [0.49, 0.64]   50%   0.44  drop: no signal, unstable direction, drifts
-leverage_ratio:chg_rank        Capital          51%    93%     0.17     0.13  0.54 [0.46, 0.60]   50%   0.46  drop: no signal, unstable direction, drifts
-leverage_ratio:chg_pct         Capital          51%    93%     0.18     0.13  0.58 [0.51, 0.65]   75%   0.44  drop: drifts
-leverage_ratio:vol             Capital          51%    93%     0.17     0.13  0.54 [0.44, 0.64]   75%   0.61  drop: no signal, drifts
+leverage_ratio:raw             Capital          85%   100%     0.13     0.07  0.53 [0.47, 0.61]   86%   0.67  drop: no signal
+leverage_ratio:rank            Capital          85%   100%     0.01     0.02  0.55 [0.48, 0.62]   71%   0.67  drop: no signal
+leverage_ratio:rz              Capital          85%   100%     0.04     0.11  0.55 [0.48, 0.63]   86%   0.67  drop: no signal
+leverage_ratio:chg             Capital          51%    93%     0.18     0.13  0.56 [0.48, 0.65]   50%   0.43  drop: no signal, unstable direction, drifts
+leverage_ratio:chg_rank        Capital          51%    93%     0.16     0.12  0.53 [0.45, 0.61]   50%   0.43  drop: no signal, unstable direction, drifts
+leverage_ratio:chg_pct         Capital          51%    93%     0.19     0.13  0.57 [0.49, 0.66]   50%   0.43  drop: no signal, unstable direction, drifts
+leverage_ratio:vol             Capital          50%    93%     0.16     0.13  0.54 [0.44, 0.63]   75%   0.60  drop: no signal, drifts
 
-npl_ratio:raw                  Asset quality    94%    92%     0.22     0.33  0.55 [0.46, 0.65]   57%   0.45  drop: no signal, unstable direction, drifts
-npl_ratio:rank                 Asset quality    94%    92%     0.03     0.02  0.55 [0.45, 0.64]   57%   0.45  drop: no signal, unstable direction
-npl_ratio:rz                   Asset quality    94%    92%     0.15     0.16  0.55 [0.46, 0.64]   43%   0.45  drop: no signal, unstable direction
-npl_ratio:chg                  Asset quality    59%    86%     0.06     0.26  0.62 [0.52, 0.73]   75%   0.69  keep
-npl_ratio:chg_rank             Asset quality    59%    86%     0.10     0.10  0.54 [0.44, 0.65]   75%   0.32  drop: no signal
-npl_ratio:vol                  Asset quality    59%    86%     0.08     0.24  0.51 [0.39, 0.63]   50%   0.40  drop: no signal, unstable direction
+npl_ratio:raw                  Asset quality    94%    92%     0.22     0.33  0.56 [0.45, 0.66]   57%   0.47  drop: no signal, unstable direction, drifts
+npl_ratio:rank                 Asset quality    94%    92%     0.02     0.02  0.56 [0.45, 0.66]   57%   0.47  drop: no signal, unstable direction
+npl_ratio:rz                   Asset quality    94%    92%     0.15     0.16  0.55 [0.45, 0.65]   57%   0.47  drop: no signal, unstable direction
+npl_ratio:chg                  Asset quality    59%    86%     0.06     0.26  0.61 [0.51, 0.73]   80%   0.68  keep
+npl_ratio:chg_rank             Asset quality    59%    86%     0.09     0.10  0.54 [0.42, 0.63]   80%   0.33  drop: no signal
+npl_ratio:vol                  Asset quality    59%    86%     0.09     0.24  0.51 [0.39, 0.61]   60%   0.62  drop: no signal
 
-stage2_share:raw               Asset quality    36%    89%      nan     0.13  0.51 [0.39, 0.62]  100%   0.33  drop: coverage, no signal, drifts
-stage2_share:rank              Asset quality    36%    89%      nan     0.01  0.55 [0.43, 0.66]  100%   0.33  drop: coverage, no signal, drifts
-stage2_share:rz                Asset quality    36%    89%      nan     0.03  0.56 [0.45, 0.67]  100%   0.33  drop: coverage, no signal, drifts
-stage2_share:chg               Asset quality    19%    83%      nan     0.15  0.56 [0.44, 0.69]    0%   0.54  drop: coverage, no signal, unstable direction, drifts
-stage2_share:chg_rank          Asset quality    19%    83%      nan     0.11  0.58 [0.43, 0.72]  100%   0.43  drop: coverage, no signal, drifts
-stage2_share:vol               Asset quality    19%    83%      nan     0.16  0.51 [0.39, 0.64]  100%   0.39  drop: coverage, no signal, drifts
+stage2_share:raw               Asset quality    35%    89%      nan     0.13  0.50 [0.38, 0.64]    0%   0.67  drop: coverage, no signal, unstable direction, drift not measurable
+stage2_share:rank              Asset quality    35%    89%      nan     0.02  0.54 [0.40, 0.65]  100%   0.33  drop: coverage, no signal, drift not measurable
+stage2_share:rz                Asset quality    35%    89%      nan     0.03  0.55 [0.41, 0.67]  100%   0.33  drop: coverage, no signal, drift not measurable
+stage2_share:chg               Asset quality    19%    84%      nan     0.15  0.59 [0.46, 0.70]  100%   0.54  drop: coverage, no signal, drift not measurable
+stage2_share:chg_rank          Asset quality    19%    84%      nan     0.11  0.56 [0.42, 0.69]  100%   0.43  drop: coverage, no signal, drift not measurable
+stage2_share:vol               Asset quality    19%    84%      nan     0.15  0.50 [0.38, 0.63]  100%   0.37  drop: coverage, no signal, drift not measurable
 
 roe_annualised:raw             Earnings         95%    92%     0.09     0.32  0.60 [0.52, 0.68]   71%   0.63  keep
-roe_annualised:rank            Earnings         95%    92%     0.03     0.02  0.58 [0.49, 0.65]   71%   0.65  drop: no signal
-roe_annualised:rz              Earnings         95%    92%     0.04     0.07  0.58 [0.49, 0.66]   71%   0.65  drop: no signal
-roe_annualised:chg             Earnings         72%    86%     0.20     0.22  0.54 [0.45, 0.62]   60%   0.53  drop: no signal, drifts
-roe_annualised:chg_rank        Earnings         72%    86%     0.10     0.07  0.53 [0.46, 0.60]   80%   0.52  drop: no signal
-roe_annualised:vol             Earnings         72%    86%     0.07     0.04  0.55 [0.47, 0.64]   60%   0.47  drop: no signal
+roe_annualised:rank            Earnings         95%    92%     0.02     0.01  0.58 [0.50, 0.66]   71%   0.64  drop: redundant with roe_annualised:raw
+roe_annualised:rz              Earnings         95%    92%     0.04     0.07  0.58 [0.51, 0.66]   71%   0.64  drop: redundant with roe_annualised:raw
+roe_annualised:chg             Earnings         72%    86%     0.19     0.22  0.54 [0.46, 0.61]   50%   0.53  drop: no signal, unstable direction, drifts
+roe_annualised:chg_rank        Earnings         72%    86%     0.10     0.07  0.53 [0.47, 0.61]   83%   0.52  drop: no signal
+roe_annualised:vol             Earnings         72%    86%     0.07     0.04  0.54 [0.45, 0.62]   67%   0.46  drop: no signal
 
-nace_hhi:raw                   Concentration    21%    92%      nan     0.08  0.51 [0.39, 0.64]  100%   0.27  drop: coverage, no signal, drifts
-nace_hhi:rank                  Concentration    21%    92%      nan     0.03  0.51 [0.39, 0.64]  100%   0.27  drop: coverage, no signal, drifts
-nace_hhi:rz                    Concentration    21%    92%      nan     0.07  0.50 [0.39, 0.63]  100%   0.27  drop: coverage, no signal, drifts
-nace_hhi:chg                   Concentration     6%    86%      nan     0.13  0.51 [0.32, 0.73]  100%   0.57  drop: coverage, no signal, drifts
-nace_hhi:chg_rank              Concentration     6%    86%      nan     0.08  0.59 [0.42, 0.75]  100%   0.49  drop: coverage, no signal, drifts
-nace_hhi:chg_pct               Concentration     6%    86%      nan     0.15  0.52 [0.30, 0.74]  100%   0.53  drop: coverage, no signal, drifts
-nace_hhi:vol                   Concentration     6%    86%      nan     0.10  0.56 [0.34, 0.75]  100%   0.62  drop: coverage, no signal, drifts
+nace_hhi:raw                   Concentration    20%    92%      nan     0.08  0.50 [0.37, 0.62]    0%   0.73  drop: coverage, no signal, unstable direction, drift not measurable
+nace_hhi:rank                  Concentration    20%    92%      nan     0.03  0.50 [0.38, 0.63]  100%   0.27  drop: coverage, no signal, drift not measurable
+nace_hhi:rz                    Concentration    20%    92%      nan     0.07  0.50 [0.37, 0.62]  100%   0.73  drop: coverage, no signal, drift not measurable
+nace_hhi:chg                   Concentration     6%    86%      nan     0.13  0.51 [0.31, 0.72]  100%   0.58  drop: coverage, no signal, drift not measurable
+nace_hhi:chg_rank              Concentration     6%    86%      nan     0.07  0.59 [0.42, 0.74]  100%   0.50  drop: coverage, no signal, drift not measurable
+nace_hhi:chg_pct               Concentration     6%    86%      nan     0.15  0.52 [0.30, 0.74]  100%   0.54  drop: coverage, no signal, drift not measurable
+nace_hhi:vol                   Concentration     6%    86%      nan     0.11  0.55 [0.34, 0.74]  100%   0.60  drop: coverage, no signal, drift not measurable
 
-sovereign_hhi:raw              Concentration    66%    99%     0.14     0.10  0.52 [0.42, 0.61]   50%   0.48  drop: no signal, unstable direction
-sovereign_hhi:rank             Concentration    66%    99%     0.02     0.02  0.52 [0.42, 0.61]   50%   0.49  drop: no signal, unstable direction
-sovereign_hhi:rz               Concentration    66%    99%     0.06     0.16  0.52 [0.42, 0.61]   50%   0.49  drop: no signal, unstable direction
-sovereign_hhi:chg              Concentration    41%    91%     0.08     0.08  0.57 [0.48, 0.67]   67%   0.52  drop: coverage, no signal
-sovereign_hhi:chg_rank         Concentration    41%    91%     0.05     0.11  0.51 [0.43, 0.58]   67%   0.47  drop: coverage, no signal
-sovereign_hhi:chg_pct          Concentration    41%    91%     0.08     0.07  0.54 [0.45, 0.65]   67%   0.52  drop: coverage, no signal
-sovereign_hhi:vol              Concentration    33%    91%     0.14     0.07  0.51 [0.40, 0.60]   67%   0.59  drop: coverage, no signal
+sovereign_hhi:raw              Concentration    66%    99%     0.14     0.10  0.50 [0.40, 0.60]   50%   0.49  drop: no signal, unstable direction
+sovereign_hhi:rank             Concentration    66%    99%     0.03     0.02  0.50 [0.40, 0.60]   50%   0.49  drop: no signal, unstable direction
+sovereign_hhi:rz               Concentration    66%    99%     0.05     0.16  0.50 [0.40, 0.60]   50%   0.49  drop: no signal, unstable direction
+sovereign_hhi:chg              Concentration    41%    92%     0.07     0.10  0.57 [0.49, 0.66]   67%   0.53  drop: coverage, no signal
+sovereign_hhi:chg_rank         Concentration    41%    92%     0.07     0.10  0.52 [0.43, 0.58]   67%   0.46  drop: coverage, no signal
+sovereign_hhi:chg_pct          Concentration    41%    92%     0.06     0.08  0.55 [0.46, 0.65]   67%   0.54  drop: coverage, no signal
+sovereign_hhi:vol              Concentration    33%    92%     0.14     0.07  0.51 [0.40, 0.61]   67%   0.60  drop: coverage, no signal
 
-loan_growth_qoq:raw            Growth           29%    89%      nan     0.12  0.52 [0.37, 0.64]   67%   0.64  drop: coverage, no signal, drifts
-loan_growth_qoq:rank           Growth           29%    89%      nan     0.02  0.52 [0.37, 0.64]   67%   0.62  drop: coverage, no signal, drifts
-loan_growth_qoq:rz             Growth           29%    89%      nan     0.05  0.52 [0.37, 0.64]   67%   0.62  drop: coverage, no signal, drifts
-loan_growth_qoq:chg            Growth           13%    83%      nan     0.11  0.59 [0.40, 0.77]  100%   0.43  drop: coverage, no signal, drifts
-loan_growth_qoq:chg_rank       Growth           13%    83%      nan     0.05  0.63 [0.44, 0.79]  100%   0.46  drop: coverage, no signal, drifts
+loan_growth_qoq:raw            Growth           28%    89%      nan     0.12  0.52 [0.39, 0.64]   67%   0.62  drop: coverage, no signal, drift not measurable
+loan_growth_qoq:rank           Growth           28%    89%      nan     0.02  0.52 [0.40, 0.63]   67%   0.61  drop: coverage, no signal, drift not measurable
+loan_growth_qoq:rz             Growth           28%    89%      nan     0.05  0.52 [0.39, 0.64]   67%   0.61  drop: coverage, no signal, drift not measurable
+loan_growth_qoq:chg            Growth           12%    83%      nan     0.11  0.59 [0.39, 0.78]  100%   0.44  drop: coverage, no signal, drift not measurable
+loan_growth_qoq:chg_rank       Growth           12%    83%      nan     0.05  0.63 [0.41, 0.80]  100%   0.46  drop: coverage, no signal, drift not measurable
 
-loan_growth_yoy:raw            Growth           61%    87%     0.10     0.07  0.59 [0.48, 0.68]  100%   0.54  drop: no signal
-loan_growth_yoy:rank           Growth           61%    87%     0.03     0.02  0.59 [0.48, 0.67]  100%   0.53  drop: no signal
-loan_growth_yoy:rz             Growth           61%    87%     0.07     0.04  0.60 [0.48, 0.68]  100%   0.52  drop: no signal
-loan_growth_yoy:chg            Growth           42%    81%     0.13     0.06  0.55 [0.45, 0.63]   67%   0.55  drop: coverage, no signal
-loan_growth_yoy:chg_rank       Growth           42%    81%     0.05     0.04  0.54 [0.43, 0.63]  100%   0.55  drop: coverage, no signal
-loan_growth_yoy:vol            Growth           42%    81%     0.11     0.12  0.52 [0.42, 0.62]   67%   0.47  drop: coverage, no signal
+loan_growth_yoy:raw            Growth           62%    87%     0.09     0.07  0.61 [0.52, 0.70]  100%   0.53  drop: redundant with loan_growth_yoy:rz
+loan_growth_yoy:rank           Growth           62%    87%     0.03     0.01  0.61 [0.52, 0.70]  100%   0.51  drop: redundant with loan_growth_yoy:rz
+loan_growth_yoy:rz             Growth           62%    87%     0.07     0.03  0.61 [0.52, 0.70]  100%   0.51  keep
+loan_growth_yoy:chg            Growth           43%    81%     0.13     0.07  0.55 [0.47, 0.65]  100%   0.55  drop: coverage, no signal
+loan_growth_yoy:chg_rank       Growth           43%    81%     0.05     0.03  0.54 [0.45, 0.64]   67%   0.56  drop: coverage, no signal
+loan_growth_yoy:vol            Growth           43%    81%     0.10     0.11  0.50 [0.40, 0.61]   67%   0.45  drop: coverage, no signal
 
-kept 4 of 71: cet1_ratio:rz, tier1_ratio:vol, npl_ratio:chg, roe_annualised:raw
+kept 6 of 71: cet1_ratio:rz, tier1_ratio:vol, total_capital_ratio:rz, npl_ratio:chg, roe_annualised:raw, loan_growth_yoy:rz
+
+Spearman correlation between features (training rows; * = kept; others = best variant of each indicator)
+                                1     2     3     4     5     6     7     8     9    10    11    12    13
+* cet1_ratio:rz              1.00  0.41  0.80  0.23  0.10  0.04  0.93  0.80  0.11  0.03  0.11 -0.03  0.13  (1)
+* tier1_ratio:vol            0.41  1.00  0.37  0.06 -0.02 -0.08  0.41  0.37  0.15  0.07 -0.00 -0.00  0.05  (2)
+* total_capital_ratio:rz     0.80  0.37  1.00  0.32  0.17  0.06  0.90  1.00  0.12  0.15  0.13  0.01  0.10  (3)
+* npl_ratio:chg              0.23  0.06  0.32  1.00  0.02  0.02  0.29  0.33 -0.01  0.23   nan  0.09 -0.10  (4)
+* roe_annualised:raw         0.10 -0.02  0.17  0.02  1.00  0.33  0.13  0.16  0.09 -0.14 -0.12 -0.05  0.09  (5)
+* loan_growth_yoy:rz         0.04 -0.08  0.06  0.02  0.33  1.00  0.02  0.06 -0.12 -0.10   nan  0.00  0.35  (6)
+  tier1_ratio:rank           0.93  0.41  0.90  0.29  0.13  0.02  1.00  0.91  0.12  0.11  0.18  0.01  0.12  (7)
+  total_capital_ratio:rank   0.80  0.37  1.00  0.33  0.16  0.06  0.91  1.00  0.11  0.16  0.13  0.01  0.09  (8)
+  leverage_ratio:chg_pct     0.11  0.15  0.12 -0.01  0.09 -0.12  0.12  0.11  1.00  0.15 -0.10 -0.01 -0.03  (9)
+  stage2_share:chg           0.03  0.07  0.15  0.23 -0.14 -0.10  0.11  0.16  0.15  1.00  0.13  0.17 -0.10  (10)
+  nace_hhi:chg_rank          0.11 -0.00  0.13   nan -0.12   nan  0.18  0.13 -0.10  0.13  1.00  0.10 -0.02  (11)
+  sovereign_hhi:chg         -0.03 -0.00  0.01  0.09 -0.05  0.00  0.01  0.01 -0.01  0.17  0.10  1.00  0.03  (12)
+  loan_growth_qoq:chg_rank   0.13  0.05  0.10 -0.10  0.09  0.35  0.12  0.09 -0.03 -0.10 -0.02  0.03  1.00  (13)
+
+VIF of the kept features (834 training rows with all of them; < 5 fine, > 10 a problem)
+  cet1_ratio:rz                   2.66
+  tier1_ratio:vol                 1.22
+  total_capital_ratio:rz          2.80
+  npl_ratio:chg                   1.12
+  roe_annualised:raw              1.17
+  loan_growth_yoy:rz              1.13
+
+what each kept feature also stands for (other features with |rho| >= 0.5):
+  cet1_ratio:rz                  cet1_ratio:rank +1.00, tier1_ratio:rank +0.93, tier1_ratio:rz +0.93, cet1_ratio:raw +0.92, tier1_ratio:raw +0.86, total_capital_ratio:rank +0.80, total_capital_ratio:rz +0.80, total_capital_ratio:raw +0.75
+  tier1_ratio:vol                cet1_ratio:vol +0.92, total_capital_ratio:vol +0.84
+  total_capital_ratio:rz         total_capital_ratio:rank +1.00, total_capital_ratio:raw +0.95, tier1_ratio:rank +0.90, tier1_ratio:rz +0.90, tier1_ratio:raw +0.85, cet1_ratio:rz +0.80, cet1_ratio:rank +0.80, cet1_ratio:raw +0.75
+  npl_ratio:chg                  npl_ratio:vol -0.77, npl_ratio:rz -0.53, npl_ratio:rank -0.53, npl_ratio:raw -0.52
+  roe_annualised:raw             roe_annualised:rank +0.94, roe_annualised:rz +0.94
+  loan_growth_yoy:rz             loan_growth_yoy:rank +1.00, loan_growth_yoy:raw +0.98, loan_growth_yoy:chg_rank +0.60, loan_growth_yoy:chg +0.52
 written /var/projects/python/eba_analyst/scripts/analyses/report/feature_cards_semiannual.csv
+
+=== 1. banks leaving the sample (informative censoring) ===
+banks: 167; leaving before 2025-06-30: 55
+exits per year: 2015: 1, 2016: 11, 2017: 5, 2018: 4, 2019: 1, 2020: 13, 2021: 8, 2022: 4, 2023: 3, 2024: 5
+exits per country: DE: 7, GB: 6, IT: 6, AT: 4, ES: 4, PT: 3, CY: 3, LU: 3
+labels unknown although t+12m is inside the data: 127; because the bank left the sample: 108
+leavers with an event or E1 in the 24 months before leaving: 13 of 55
+
+value minus the median bank of the same period (median per group); AUC = leavers vs no event
+indicator              left   event start   no event    AUC
+cet1_ratio           +0.0082      +0.0195    -0.0008   0.56
+leverage_ratio       +0.0048      +0.0052    -0.0004   0.60
+npl_ratio            +0.0066      +0.0009    -0.0001   0.59
+roe_annualised       -0.0306      -0.0209    +0.0018   0.39
+
+leavers with the weakest capital at their last report
+    107 PT last=2020-06-30 CET1=0.115 NPL=0.120 ROE=-0.086 recent event=no  Caixa Económica Montepio Geral, Caixa Económi
+     39 ES last=2017-06-30 CET1=0.110 NPL=0.095 ROE=-0.007 recent event=yes Banco Mare Nostrum
+    920 DE last=2022-06-30 CET1=0.124 NPL=0.028 ROE=0.049 recent event=no  HSBC Germany Holdings GmbH
+     17 AT last=2016-06-30 CET1=0.103 NPL=0.094 ROE=0.036 recent event=no  Raiffeisen-Landesbanken-Holding GmbH
+     76 IT last=2018-06-30 CET1=0.119 NPL=0.228 ROE=-0.023 recent event=yes Banca Carige SpA - Cassa di Risparmio di Geno
+     43 IT last=2016-06-30 CET1=0.107 NPL=0.297 ROE=-0.237 recent event=yes Veneto Banca SCpA
+    103 IT last=2016-06-30 CET1=0.108 NPL=0.310 ROE=-0.646 recent event=yes Banca Popolare di Vicenza SCpA
+      7 PT last=2016-06-30 CET1=0.110 NPL=0.082 ROE=0.147 recent event=no  Banco BPI SA
+     52 IT last=2020-06-30 CET1=0.135 NPL=0.075 ROE=0.054 recent event=no  Unione di Banche Italiane S.p.A.
+  bfa_tenedora ES last=2020-06-30 CET1=0.138 NPL=0.047 ROE=0.012 recent event=no  BFA Tenedora de Acciones, S.A.U.
+
+=== 2. publication lag ===
+edition  published (approx.)  reference dates                      lag in months
+2015     2015-12-01           2014-12, 2015-06                     6-12
+2016     2016-12-01           2015-12, 2016-06                     6-12
+2017     2017-12-01           2016-12, 2017-06                     6-12
+2018     2018-12-01           2017-12, 2018-06                     6-12
+2019     2019-12-01           2018-09, 2018-12, 2019-03, 2019-06   6-15
+2020     2020-12-01           2019-09, 2019-12, 2020-03, 2020-06   6-15
+2021     2021-12-01           2020-09, 2020-12, 2021-03, 2021-06   6-15
+2022     2022-12-01           2021-09, 2021-12, 2022-03, 2022-06   6-15
+2023     2023-12-01           2022-09, 2022-12, 2023-03, 2023-06   6-15
+2024     2024-12-01           2023-09, 2023-12, 2024-03, 2024-06   6-15
+2025     2025-12-01           2024-09, 2024-12, 2025-03, 2025-06   6-15
+
+event episodes: 121; months of the 12-month event window still ahead when the data were published: median 0, none left for 62 (51%)
+
+known cases marked by the label: lead counted from the reference date vs from publication
+  Monte dei Paschi         first signal 2015-06-30  lead  24 months, after publication  18
+  Veneto Banca             first signal 2015-06-30  lead  24 months, after publication  18
+  Popolare di Vicenza      first signal 2015-06-30  lead  24 months, after publication  18
+  Norddeutsche Landesbank  first signal 2017-12-31  lead  24 months, after publication  12
+  Caixa Geral              first signal 2015-06-30  lead  21 months, after publication  15
+  HSH                      first signal 2016-12-31  lead  23 months, after publication  11
+  Novo Banco               first signal 2015-12-31  lead  22 months, after publication  10
+  ABLV                     first signal 2016-06-30  lead  20 months, after publication  14
+
+=== 3. known public distress cases ===
+case                     date        bank  in panel                E2/E3  E1  lead(m)  verdict
+Monte dei Paschi         2017-06-30    81  2014-12-31..2025-06-30      4   2       24  marked (precautionary recapitalisation)
+Banco Popular            2017-06-07    51  2014-12-31..2016-06-30      0   0        -  missed: left the sample (resolution, sold to Santander)
+Veneto Banca             2017-06-25    43  2014-12-31..2016-06-30      1   2       24  marked (liquidation)
+Popolare di Vicenza      2017-06-25   103  2014-12-31..2016-06-30      1   2       24  marked (liquidation)
+Carige                   2019-01-02    76  2014-12-31..2018-06-30      0   0        -  missed: left the sample (temporary administration)
+Norddeutsche Landesbank  2019-12-31    73  2014-12-31..2025-06-30      2   2       24  marked (recapitalisation)
+Caixa Geral              2017-03-31   101  2014-12-31..2025-06-30      2   1       21  marked (state recapitalisation)
+Sberbank Europe          2022-02-28   116  2015-12-31..2021-06-30      0   0        -  missed: left the sample (failing or likely to fail)
+HSH                      2018-11-28  hsh_hamburg_commercial_bank  2014-12-31..2025-06-30      1   1       23  marked (sale after state aid)
+Banco Mare Nostrum       2017-12-29    39  2014-12-31..2017-06-30      0   0        -  missed: left the sample (merger into state-owned Bankia)
+Novo Banco               2017-10-18  novo_banco_to_lsf_nani  2015-12-31..2025-06-30      1   0       22  marked (sale with contingent capital)
+ABLV                     2018-02-23    34  2014-12-31..2017-06-30      1   0       20  marked (failing or likely to fail)
+Etruria                  2015-11-22     -  name not found
+Banca Marche             2015-11-22     -  name not found
+Piraeus                  2015-12-31   134  2015-12-31..2025-06-30      0   0        -  no history before the event (recapitalisation)
+National Bank of Greece  2015-12-31   123  2015-12-31..2025-06-30      0   0        -  no history before the event (recapitalisation)
+Alpha                    2015-12-31  alpha_services_to_alpha_bank  2015-12-31..2025-06-30      1   0        0  no history before the event (recapitalisation)
+Eurobank                 2015-12-31   133  2015-12-31..2025-06-30      0   0        -  no history before the event (recapitalisation)
+Popolare di Bari         2019-12-31     -  name not found
+
+cases with history in the panel: 12; marked 8, missed because the bank left 4, missed otherwise 0; without history before the event 4
+
+=== 4. recurrence of events ===
+prior event = an event window of the same bank that closed in the 24 months before t
+part    rows  with prior  P(event|prior)  P(event|none)  AUC of the rule
+train   1406         253           13.0%           7.6%             0.55
+test     554         134           15.7%           7.1%             0.59
+episodes that follow an earlier one: 29 of 121
+
+banks with most episodes (economic banks: an approved group counts once)
+  aareal_to_atlantic_lux   5 episodes  DE  finrep=True   ATLANTIC LUX HOLDCO S.A R.L.
+    167   5 episodes  DE  finrep=True   State Street Europe Holdings Germany S.a.r.l. & Co. KG
+  hypo_real_estate_to_pfandbriefbank   3 episodes  DE  finrep=True   Deutsche Pfandbriefbank AG
+  nova_kbm_to_biser_topco   3 episodes  SI  finrep=True   BISER TOPCO S.A R.L.
+  sns_volksholding_volksbank   3 episodes  NL  finrep=True   de Volksbank N.V.
+     73   3 episodes  DE  finrep=True   Norddeutsche Landesbank - Girozentrale -
+     81   3 episodes  IT  finrep=True   Banca Monte dei Paschi di Siena S.p.A.
+  hsh_hamburg_commercial_bank   3 episodes  DE  finrep=True   Hamburg Commercial Bank AG
+    134   3 episodes  GR  finrep=True   Piraeus Financial Holdings
+  citibank_holdings_to_europe   3 episodes  IE  finrep=True   Citibank Europe plc
+    207   3 episodes  LU  finrep=False  J.P. Morgan Bank Luxembourg S.A.
+      2   2 episodes  DE  finrep=True   DekaBank Deutsche Girozentrale
+      8   2 episodes  DK  finrep=True   Jyske Bank A/S
+     12   2 episodes  DE  finrep=False  DEUTSCHE APOTHEKER- UND ÄRZTEBANK EG
+     23   2 episodes  AT  finrep=True   Raiffeisenbankengruppe OÖ Verbund eGen
+
+=== 5. mergers and scope changes ===
+event window = t..t+12m; structural change = loan book change of at least 30% over the same window
+event windows with a structural change: 6.8%; other windows: 2.0%; event rate when flagged: 25.0%
+banks with most event windows that include a structural change:
+    162  2  EE  AS LHV Group
+  iccrea  2  IT  ICCREA BANCA S.P.A.
+     29  2  ES  Unicaja Banco, S.A.
+    922  2  SI  AIKGROUP (CY) LIMITED
+    121  1  RO  Banca Transilvania
+     25  1  SI  Nova Ljubljanska Banka d.d., Ljubljana
+  criteria_to_caixabank  1  ES  CaixaBank, S.A.
+    405  1  LV  Akciju sabiedrība "Citadele banka"
+  promontoria_to_bawag  1  AT  BAWAG Group AG
+banks already joined through the approved crosswalk: 49
+
+training AUC of the selected features (> 0.5 = higher before events): all windows vs without structural changes
+  total_capital_ratio:rz   0.60 -> 0.62
+  npl_ratio:rank           0.56 -> 0.55
+  npl_ratio:vol            0.51 -> 0.51
+  roe_annualised:raw       0.40 -> 0.39
+  roe_annualised:vol       0.54 -> 0.53
+  sovereign_hhi:raw        0.50 -> 0.49
+  loan_growth_yoy:raw      0.39 -> 0.39
+
+=== 6. learning curve ===
+test: 554 rows, 51 events (base rate 9.2%); descriptive use of the test period
+features                    share of banks  banks  events  ROC-AUC (sd)   PR-AUC (sd)
+selected 7                             25%     36      31  0.552 (0.030)  0.161 (0.026)
+selected 7                             50%     72      60  0.557 (0.011)  0.174 (0.006)
+selected 7                             75%    109      93  0.560 (0.006)  0.176 (0.005)
+selected 7                            100%    145     121  0.563 (0.000)  0.177 (0.000)
+selected 6 (no sovereign)              25%     36      31  0.551 (0.029)  0.160 (0.025)
+selected 6 (no sovereign)              50%     72      60  0.557 (0.009)  0.172 (0.004)
+selected 6 (no sovereign)              75%    109      93  0.560 (0.005)  0.175 (0.003)
+selected 6 (no sovereign)             100%    145     121  0.561 (0.000)  0.175 (0.000)
+raw levels 11                          25%     36      31  0.470 (0.114)  0.142 (0.045)
+raw levels 11                          50%     72      60  0.484 (0.069)  0.150 (0.036)
+raw levels 11                          75%    109      93  0.513 (0.058)  0.168 (0.022)
+raw levels 11                         100%    145     121  0.492 (0.000)  0.171 (0.000)
+
+=== 7. country ===
+variance shares (values clipped to p1-p99)
+indicator              country  bank in country  common in time  bank-specific change
+cet1_ratio                 20%              58%              2%                   20%
+tier1_ratio                21%              56%              3%                   20%
+total_capital_ratio        25%              51%              3%                   21%
+leverage_ratio             45%              41%              1%                   12%
+npl_ratio                  46%              21%              5%                   27%
+stage2_share               24%              45%              2%                   28%
+roe_annualised             14%              27%             12%                   48%
+nace_hhi                   42%              56%              0%                    2%
+sovereign_hhi              24%              62%              1%                   14%
+loan_growth_qoq             7%               8%              4%                   81%
+loan_growth_yoy            16%              17%              2%                   65%
+
+country  banks  labelled rows  episodes  per 100 rows
+DE          33            377        31           8.2
+IT          19            220        10           4.5
+GR           5             72         8          11.1
+LU           6             66         7          10.6
+IE          10             80         6           7.5
+SI           5             41         6          14.6
+SE           6            102         6           5.9
+AT          10            108         5           4.6
+MT           3             41         4           9.8
+ES          18            226         4           1.8
+NL           9             82         4           4.9
+IS           3             36         4          11.1
+episodes in the 3 countries with most episodes: 49 of 121
+
+selected features: training AUC with CI resampling banks vs resampling countries
+feature                   AUC   CI banks        CI countries
+total_capital_ratio:rz    0.60  [0.52, 0.69]    [0.42, 0.75]
+npl_ratio:rank            0.56  [0.45, 0.66]    [0.42, 0.67]
+npl_ratio:vol             0.51  [0.39, 0.61]    [0.36, 0.70]
+roe_annualised:raw        0.60  [0.52, 0.68]    [0.46, 0.72]
+roe_annualised:vol        0.54  [0.45, 0.62]    [0.43, 0.66]
+sovereign_hhi:raw         0.50  [0.40, 0.60]    [0.43, 0.60]
+loan_growth_yoy:raw       0.61  [0.52, 0.70]    [0.50, 0.72]
+
+=== 8. RWA density ===
+rwa_density = leverage ratio / CET1 ratio ~ RWA / leverage exposure (Tier 1 ~ CET1)
+
+Selection rule (training periods only): min_coverage=0.5, min_auc_ci_low=0.5, min_sign_stability=0.6, max_ks_within_train=0.15, redundant_rho=0.8
+Test columns are reported only; they are not used to decide.
+
+feature                        category      cov tr cov te KS in tr KS tr-te  AUC tr [95% CI]    stab AUC te  decision
+rwa_density:raw                -                85%   100%     0.07     0.19  0.56 [0.46, 0.65]   57%   0.42  drop: no signal, unstable direction
+rwa_density:rank               -                85%   100%     0.01     0.02  0.55 [0.45, 0.64]   57%   0.42  drop: no signal, unstable direction
+rwa_density:rz                 -                85%   100%     0.08     0.03  0.55 [0.45, 0.64]   57%   0.43  drop: no signal, unstable direction
+rwa_density:chg                -                51%    93%     0.08     0.12  0.53 [0.45, 0.62]   50%   0.48  drop: no signal, unstable direction
+rwa_density:chg_rank           -                51%    93%     0.07     0.14  0.55 [0.48, 0.62]   75%   0.49  drop: no signal
+rwa_density:vol                -                50%    93%     0.12     0.04  0.51 [0.41, 0.61]   50%   0.39  drop: no signal, unstable direction
+
+kept 0 of 6: none
+
+correlation with cet1_ratio:rz
+  rwa_density:raw          rho = -0.31
+  rwa_density:rank         rho = -0.30
+  rwa_density:rz           rho = -0.31
+  rwa_density:chg          rho = +0.10
+  rwa_density:chg_rank     rho = -0.01
+  rwa_density:vol          rho = -0.17
+
+=== 9. implausible values ===
+rule                       rows  banks  of which event rows  examples
+NPL exactly 0                20      4                    2  119 RBC Investor Services , 24 Landwirtschaftliche Re, 1229 RBS Holdings N.V.
+Stage 2 exactly 0            39      3                    3  676 UBS Europe SE, 119 RBC Investor Services , 855 LP Group B.V.
+sector HHI = 1                9      1                    0  131 SBAB Bank AB - Grupp
+sovereign HHI = 1            41     19                    4  860 BANCA MEDIOLANUM S.P.A, 79 Sydbank A/S, 44 Permanent TSB Group Ho
+Tier 1 < CET1                 0      0                    0  
+total capital < Tier 1        0      0                    0  
+leverage > Tier 1 ratio       0      0                    0  
+CET1 above 50%                3      1                    2  207 J.P. Morgan Bank Luxem
+|ROE| above 100%              7      6                    2  134 Piraeus Financial Hold, 47 SNS REAAL N.V., 103 Banca Popolare di Vice
+NPL above 50%                16      4                    2  134 Piraeus Financial Hold, 94 Bank of Cyprus Public , 112 ALPHA SERVICES AND HOL
+CET1 identical in 4 or more consecutive reports: 0 cases at 0 banks
+panel flags (outlier = more than 3 MAD from the period median):
+  npl_ratio              outlier              471
+  nace_hhi               outlier              464
+  roe_annualised         outlier              380
+  loan_growth_qoq        outlier              360
+  loan_growth_yoy        outlier              342
+  leverage_ratio         outlier              304
+  cet1_ratio             outlier              299
+  total_capital_ratio    outlier              298
+  tier1_ratio            outlier              286
+  stage2_share           outlier              186
+  loan_growth_yoy        extreme_growth        16
+  sovereign_hhi          outlier                7
+
+=== 10. label sensitivity and alternative definitions ===
+training AUC is raw: > 0.5 = higher before events, < 0.5 = lower before events
+variant                      rows  events  episodes  banks  Jaccard  known marked  CET1 rz at start  AUC cet1:rz  tier1:vol  npl:chg  roe
+baseline: abs 12m 5%         2165     192       121     81     1.00       8 of 12             +0.45         0.62       0.60     0.61  0.40
+horizon 6m                   2335     228       183    104     0.38       8 of 12             +0.59         0.62       0.65     0.58  0.37
+horizon 24m                  1842     195        89     67     0.33       6 of 12             +0.45         0.71       0.70     0.67  0.47
+tail 10%                     2165     409       235    122     0.47       8 of 12             +0.29         0.63       0.63     0.57  0.43
+tail 2.5%                    2165     103        60     48     0.54       6 of 12             +0.60         0.57       0.64     0.62  0.38
+relative CET1 fall           2165     190       122     82     0.85       8 of 12             +0.27         0.56       0.57     0.54  0.40
+fall into bottom quartile    2165     114        71     54     0.59       8 of 12             -0.05         0.40       0.51     0.61  0.34
+E2 only (no NPL rise)        2165     101        68     49     0.53       6 of 12             +1.07         0.77       0.63     0.56  0.44
+
+=== summary of findings ===
+1 leaving the sample   55 of 167 banks leave; 108 of 127 unknown labels are lost by exit; 13 leavers had an event or E1 in the 24m before
+2 publication lag      lag 5-17 months; median 0 months of the event window left after publication; 51% of episodes with none; real lead of marked cases 10-18 months
+3 known cases          8 of 12 cases with history marked; 4 lost by exit; 0 missed otherwise; 4 without history
+4 recurrence           P(event | earlier event) 16% vs 7%; rule AUC on test 0.59; 29 of 121 episodes are repeats
+5 mergers, scope       7% of event windows vs 2% of others include a loan-book change >= 30%
+6 learning curve       ROC-AUC on test, 25% -> 100% of training banks: selected 7 0.55 -> 0.56; selected 6 (no sovereign) 0.55 -> 0.56; raw levels 11 0.47 -> 0.49
+7 country              country share of variance: NPL 46%, leverage 45%, CET1 20%; top 3 countries hold 49 of 121 episodes; lower CI bounds with country resampling 0.36-0.50
+8 RWA density          kept by the rule: none
+9 implausible values   122 bank-periods break at least one rule; 0 stale CET1 runs
+10 label variants      baseline: abs 12m 5%: 121 episodes, 8/12 cases, CET1 rz +0.45; horizon 6m: 183 episodes, 8/12 cases, CET1 rz +0.59; horizon 24m: 89 episodes, 6/12 cases, CET1 rz +0.45; tail 10%: 235 episodes, 8/12 cases, CET1 rz +0.29; tail 2.5%: 60 episodes, 6/12 cases, CET1 rz +0.60; relative CET1 fall: 122 episodes, 8/12 cases, CET1 rz +0.27; fall into bottom quartile: 71 episodes, 8/12 cases, CET1 rz -0.05; E2 only (no NPL rise): 68 episodes, 6/12 cases, CET1 rz +1.07
 saved /var/projects/python/eba_analyst/scripts/analyses/report/events_semiannual.png
 saved /var/projects/python/eba_analyst/scripts/analyses/report/event_study_semiannual.png
 saved /var/projects/python/eba_analyst/scripts/analyses/report/features_semiannual.png
 saved /var/projects/python/eba_analyst/scripts/analyses/report/feature_cards_semiannual.png
+saved /var/projects/python/eba_analyst/scripts/analyses/report/feature_correlation_semiannual.png
+saved /var/projects/python/eba_analyst/scripts/analyses/report/exits_semiannual.png
+saved /var/projects/python/eba_analyst/scripts/analyses/report/learning_curve_semiannual.png
+saved /var/projects/python/eba_analyst/scripts/analyses/report/countries_semiannual.png
 saved /var/projects/python/eba_analyst/scripts/analyses/report/missing_semiannual.png
 saved /var/projects/python/eba_analyst/scripts/analyses/report/correlation_semiannual.png
 saved /var/projects/python/eba_analyst/scripts/analyses/report/over_time_cet1_ratio_semiannual.png
