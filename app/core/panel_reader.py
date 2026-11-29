@@ -43,6 +43,25 @@ def loan_series_break(root: str | Path = "config") -> date:
     return _break(root, "loan_series_break")
 
 
+def approved_crosswalks(root: str | Path = "config") -> dict[str, str]:
+    """{LEI: group_id} of the members of the approved groups in `<root>/bank_crosswalk.yaml`."""
+    path = Path(root) / "bank_crosswalk.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
+    result = {}
+    for item in (data or {}).get("crosswalks", []):
+        if item.get("status") == "approved":
+            for member in item.get("members", []):
+                result[str(member["lei"]).strip()] = item["group_id"]
+    return result
+
+
+def continuity_keys(cur, root: str | Path = "config") -> dict[int, str]:
+    """{bank_id: economic bank}: the approved group of the bank's LEI, else str(bank_id) (the panel's continuity_key)."""
+    groups = approved_crosswalks(root)
+    cur.execute("SELECT bank_id, btrim(lei) FROM bank")
+    return {bank_id: groups.get(lei) or str(bank_id) for bank_id, lei in cur.fetchall()}
+
+
 PANEL_QUERY = f"""SELECT p.bank_id, v.period_end, p.version_id, p.flags, {", ".join("p." + c for c in INDICATORS)}
     FROM panel_row p JOIN dataset_version v USING (version_id)
     WHERE v.is_active ORDER BY v.period_end, p.bank_id"""

@@ -29,14 +29,8 @@ FLAG_NAMES = {
 
 
 def _approved_crosswalks(root: Path) -> dict[str, str]:
-    path = root / "bank_crosswalk.yaml"
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
-    result = {}
-    for item in (data or {}).get("crosswalks", []):
-        if item.get("status") == "approved":
-            for member in item.get("members", []):
-                result[str(member["lei"]).strip()] = item["group_id"]
-    return result
+    from app.core.panel_reader import approved_crosswalks
+    return approved_crosswalks(root)
 
 
 FEATURES = (

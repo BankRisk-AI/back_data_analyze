@@ -6,7 +6,7 @@ from datetime import date
 
 from app.core.config import get_schema
 from app.core.database import connect
-from app.core.panel_reader import load_panel
+from app.core.panel_reader import continuity_keys, load_panel
 
 
 def _as_date(value: date | str) -> date:
@@ -33,6 +33,15 @@ def _read_only_cursor():
         conn.close()
 
 
+def _with_units(cursor) -> list[dict]:
+    """Panel rows plus `unit`: the economic bank (approved crosswalk group, else str(bank_id)); bank_id stays for display."""
+    keys = continuity_keys(cursor)
+    rows = load_panel(cursor).rows
+    for row in rows:
+        row["unit"] = keys.get(row["bank_id"], str(row["bank_id"]))
+    return rows
+
+
 def get_panel(bank_id: int | None = None, period: date | str | None = None,
               date_from: date | str | None = None, date_to: date | str | None = None,
               cur=None) -> list[dict]:
@@ -45,9 +54,9 @@ def get_panel(bank_id: int | None = None, period: date | str | None = None,
     """
     if cur is None:
         with _read_only_cursor() as read_cursor:
-            rows = load_panel(read_cursor).rows
+            rows = _with_units(read_cursor)
     else:
-        rows = load_panel(cur).rows
+        rows = _with_units(cur)
     if bank_id is not None:
         rows = [r for r in rows if r["bank_id"] == bank_id]
     if period is not None:

@@ -22,6 +22,7 @@ from datetime import date
 import matplotlib.pyplot as plt
 import numpy as np
 
+from app.core.panel_reader import approved_crosswalks
 from scripts.analyses.dataset import TEST_END, TEST_START, TRAIN_END
 from scripts.analyses.draw_graph import (
     DEFAULT_INDICATORS,
@@ -29,7 +30,7 @@ from scripts.analyses.draw_graph import (
     _month_end,
     winsorised_rows,
 )
-from scripts.analyses.events import E1_MINIMA, HORIZON, auc, episode_starts, period_medians
+from scripts.analyses.events import E1_MINIMA, HORIZON, auc, episode_starts, period_medians, unit
 from scripts.analyses.feature_cards import (
     _auc,
     _bootstrap_ci,
@@ -106,24 +107,46 @@ def bank_info() -> dict[int, dict]:
     try:
         conn.set_session(readonly=True)
         with conn.cursor() as cur:
-            cur.execute("SELECT bank_id, name, country_code, finrep_reported FROM bank")
-            return {b: {"name": (n or "").strip(), "country": (c or "").strip(), "finrep": f}
-                    for b, n, c, f in cur.fetchall()}
+            cur.execute("SELECT bank_id, name, country_code, finrep_reported, btrim(lei) FROM bank")
+            leis = {}
+            info = {}
+            for b, n, c, f, lei in cur.fetchall():
+                leis[b] = lei
+                info[b] = {"name": (n or "").strip(), "country": (c or "").strip(), "finrep": f}
+            # economic banks (CW-2): every bank_id knows its unit; a group has an entry of its own (its newest LEI)
+            groups = approved_crosswalks()
+            for b in list(info):
+                key = groups.get(leis[b]) or str(b)
+                info[b]["unit"] = key
+            for group_id in set(groups.values()):
+                members = [b for b in leis if groups.get(leis[b]) == group_id]
+                if members:
+                    info[group_id] = dict(info[max(members, key=lambda m: _member_order(groups, leis, m))], unit=group_id)
+            return info
     finally:
         conn.close()
 
 
-def _bank_periods(rows: list[dict]) -> dict[int, list]:
+def _member_order(groups: dict, leis: dict, bank_id: int) -> int:
+    """Position of the bank's LEI in the crosswalk file: the last member is the newest LEI of its group."""
+    import yaml
+    order = [str(m["lei"]).strip() for g in yaml.safe_load(open("config/bank_crosswalk.yaml", encoding="utf-8"))["crosswalks"]
+             for m in g["members"]]
+    return order.index(leis[bank_id]) if leis[bank_id] in order else -1
+
+
+def _bank_periods(rows: list[dict], key=unit) -> dict:
+    """Periods per economic bank (key=unit) or per bank_id (key=lambda r: r["bank_id"])."""
     periods = defaultdict(list)
     for r in rows:
-        periods[r["bank_id"]].append(r["period"])
+        periods[key(r)].append(r["period"])
     return {b: sorted(p) for b, p in periods.items()}
 
 
 def _items_by_bank(items: list[dict]) -> dict[int, list]:
     by_bank = defaultdict(list)
     for i in items:
-        by_bank[i["bank_id"]].append(i)
+        by_bank[unit(i)].append(i)
     return by_bank
 
 
@@ -174,13 +197,13 @@ def print_censoring(rows: list[dict], items: list[dict], info: dict):
     last = max(r["period"] for r in rows)
     periods = _bank_periods(rows)
     exits = {b: p[-1] for b, p in periods.items() if p[-1] < last}
-    row_at = {(r["bank_id"], r["period"]): r for r in rows}
+    row_at = {(unit(r), r["period"]): r for r in rows}
     medians = period_medians(rows, CHECKED)
     by_bank = _items_by_bank(items)
     unknown = [i for i in items
                if i["event"] is None and _month_end(i["period"], HORIZON) <= last]
-    censored = [i for i in unknown if i["bank_id"] in exits
-                and _month_end(i["period"], HORIZON) > exits[i["bank_id"]]]
+    censored = [i for i in unknown if unit(i) in exits
+                and _month_end(i["period"], HORIZON) > exits[unit(i)]]
     print(f"banks: {len(periods)}; leaving before {last}: {len(exits)}")
     per_year = sorted(Counter(p.year for p in exits.values()).items())
     print("exits per year: " + ", ".join(f"{y}: {n}" for y, n in per_year))
@@ -195,8 +218,8 @@ def print_censoring(rows: list[dict], items: list[dict], info: dict):
 
     groups = {
         "left": [row_at[(b, p)] for b, p in exits.items()],
-        "event start": [row_at[(i["bank_id"], i["period"])] for i in episode_starts(items)],
-        "no event": [row_at[(i["bank_id"], i["period"])] for i in items if i["event"] is False],
+        "event start": [row_at[(unit(i), i["period"])] for i in episode_starts(items)],
+        "no event": [row_at[(unit(i), i["period"])] for i in items if i["event"] is False],
     }
 
     def relative(group, ind):
@@ -304,7 +327,7 @@ def known_case_results(rows: list[dict], items: list[dict], info: dict) -> list[
     by_bank = _items_by_bank(items)
     results = []
     for pattern, when, what in KNOWN_CASES:
-        banks = [b for b, d in info.items() if pattern.lower() in d["name"].lower()]
+        banks = sorted({d.get("unit", b) for b, d in info.items() if pattern.lower() in d["name"].lower()}, key=str)
         in_panel = [b for b in banks if b in periods]
         if not in_panel:
             verdict = "name not found" if not banks else "not in panel"
@@ -408,8 +431,8 @@ def print_recurrence(items: list[dict]) -> None:
 
 def print_event_banks(items: list[dict], info: dict, top: int = 15) -> None:
     """Banks with most episodes, with name, country and FINREP reporting."""
-    counts = Counter(i["bank_id"] for i in episode_starts(items))
-    print("\nbanks with most episodes")
+    counts = Counter(unit(i) for i in episode_starts(items))
+    print("\nbanks with most episodes (economic banks: an approved group counts once)")
     for bank, n in counts.most_common(top):
         d = info.get(bank, {})
         print(f"  {bank:5d}  {n:2d} episodes  {d.get('country', ''):2s}  "
@@ -421,11 +444,11 @@ def print_event_banks(items: list[dict], info: dict, top: int = 15) -> None:
 def print_structural_changes(rows: list[dict], items: list[dict], info: dict,
                              features: dict, threshold: float = 0.3) -> None:
     """Event windows in which the loan book grows or shrinks by >= threshold (M&A, sales)."""
-    row_at = {(r["bank_id"], r["period"]): r for r in rows}
+    row_at = {(unit(r), r["period"]): r for r in rows}
     labelled = _labelled_items(items)
     flagged = {}
     for i in labelled:
-        end = row_at.get((i["bank_id"], _month_end(i["period"], HORIZON)))
+        end = row_at.get((unit(i), _month_end(i["period"], HORIZON)))
         growth = end["loan_growth_yoy"] if end else None
         flagged[id(i)] = growth is not None and abs(growth) >= threshold
     events = [i for i in labelled if i["event"]]
@@ -438,7 +461,7 @@ def print_structural_changes(rows: list[dict], items: list[dict], info: dict,
           f"{threshold:.0%} over the same window")
     print(f"event windows with a structural change: {share_events:.1%}; "
           f"other windows: {share_others:.1%}; event rate when flagged: {rate_flagged:.1%}")
-    counts = Counter(i["bank_id"] for i in events if flagged[id(i)])
+    counts = Counter(unit(i) for i in events if flagged[id(i)])
     print("banks with most event windows that include a structural change:")
     for bank, n in counts.most_common(10):
         d = info.get(bank, {})
@@ -492,7 +515,7 @@ def print_learning_curve(features: dict, items: list[dict], repeats: int = 20,
     }
     train, test = _labelled(items)
     y_test = np.array([bool(i["event"]) for i in test])
-    banks = sorted({i["bank_id"] for i in train})
+    banks = sorted({str(unit(i)) for i in train})            # the bootstrap resamples economic banks
     curve = {name: {} for name in sets}
     print(f"test: {len(test)} rows, {int(y_test.sum())} events (base rate {y_test.mean():.1%}); "
           f"descriptive use of the test period")
@@ -505,7 +528,7 @@ def print_learning_curve(features: dict, items: list[dict], repeats: int = 20,
                 rng = np.random.default_rng(seed)
                 size = max(2, int(round(fraction * len(banks))))
                 chosen = set(rng.choice(banks, size=size, replace=False).tolist())
-                subset = [i for i in train if i["bank_id"] in chosen]
+                subset = [i for i in train if str(unit(i)) in chosen]
                 y = np.array([bool(i["event"]) for i in subset])
                 if y.sum() < 5:
                     continue
@@ -702,7 +725,7 @@ def print_plausibility(rows: list[dict], items: list[dict], info: dict) -> None:
         total.update((r["bank_id"], r["period"]) for r in hits)
         print(f"{name:25s} {len(hits):5d} {len(banks):6d} {events:20d}  {examples}")
     stale = []
-    for bank, periods in _bank_periods(rows).items():
+    for bank, periods in _bank_periods(rows, key=lambda r: r["bank_id"]).items():
         by_period = {r["period"]: r for r in rows if r["bank_id"] == bank}
         run = 1
         for prev, cur in zip(periods, periods[1:]):
@@ -749,12 +772,12 @@ def label_variant(rows: list[dict], semiannual: bool, horizon: int = 12, tail: f
     kind: abs = CET1 change in points; rel = CET1 change in percent of the level;
           weak = abs fall that also ends in the bottom quartile of CET1 in its period.
     """
-    index = {(r["bank_id"], r["period"]): r for r in rows}
+    index = {(unit(r), r["period"]): r for r in rows}
     ranks = _period_ranks(rows, "cet1_ratio")
     base = [r for r in rows if r["period"].month in (6, 12)] if semiannual else rows
     items = []
     for r in base:
-        later = index.get((r["bank_id"], _month_end(r["period"], horizon)))
+        later = index.get((unit(r), _month_end(r["period"], horizon)))
         d_cet1 = None
         if later and r["cet1_ratio"] is not None and later["cet1_ratio"] is not None:
             if kind == "rel":
@@ -768,7 +791,7 @@ def label_variant(rows: list[dict], semiannual: bool, horizon: int = 12, tail: f
             d_npl = later["npl_ratio"] - r["npl_ratio"]
         weak = later is not None and ranks.get((later["bank_id"], later["period"]), 1.0) <= 0.25
         breach = any(r[k] is not None and r[k] < v for k, v in E1_MINIMA.items())
-        items.append({"bank_id": r["bank_id"], "period": r["period"], "d_cet1": d_cet1,
+        items.append({"bank_id": r["bank_id"], "unit": unit(r), "period": r["period"], "d_cet1": d_cet1,
                       "d_npl": d_npl, "weak": weak, "e1": breach})
     train = [i for i in items if i["period"] <= TRAIN_END]
     cut_cet1 = np.quantile([i["d_cet1"] for i in train if i["d_cet1"] is not None], tail)
@@ -806,7 +829,7 @@ def print_label_variants(rows: list[dict], info: dict, features: dict, semiannua
         rz = [v for v in rz if v is not None]
         train, _ = _labelled(items)
         aucs = _kept_aucs(features, train, KEPT)
-        banks = len({i["bank_id"] for i in starts})
+        banks = len({unit(i) for i in starts})
         results.append({"name": name, "rows": len(labelled), "events": len(events),
                         "episodes": len(starts), "banks": banks, "jaccard": jaccard,
                         "marked": cases["marked"], "with_history": cases["with_history"],

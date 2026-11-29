@@ -65,9 +65,14 @@ RECOMMENDED = LabelSpec(kind="weak", e3_kind="weak", exits=True, drop_scope_chan
 
 # ---------- labels ----------
 
+def unit(row: dict):
+    """The economic bank of a row: its approved crosswalk group, else the bank (CW-2). Rows without `unit` use bank_id."""
+    return row.get("unit", row["bank_id"])
+
+
 def _forward_change(index: dict, row: dict, indicator: str, months: int = HORIZON):
-    """x(t + months) - x(t) for the same bank, or None."""
-    later = index.get((row["bank_id"], _month_end(row["period"], months)))
+    """x(t + months) - x(t) for the same economic bank, or None."""
+    later = index.get((unit(row), _month_end(row["period"], months)))
     if later is None or row[indicator] is None or later[indicator] is None:
         return None
     return later[indicator] - row[indicator]
@@ -91,7 +96,7 @@ def _period_ranks(rows: list[dict], indicator: str) -> dict:
 def _scope_change(index: dict, row: dict, horizon: int) -> bool:
     """A loan-book change >= SCOPE_CHANGE reported inside the window (merger, sale, split)."""
     for months in range(3, horizon + 1, 3):
-        later = index.get((row["bank_id"], _month_end(row["period"], months)))
+        later = index.get((unit(row), _month_end(row["period"], months)))
         if later is not None and later["loan_growth_yoy"] is not None \
                 and abs(later["loan_growth_yoy"]) >= SCOPE_CHANGE:
             return True
@@ -109,12 +114,12 @@ def _weak_last_report(row: dict, npl_ranks: dict) -> bool:
 def label_rows(rows: list[dict], semiannual: bool = False, spec: LabelSpec | None = None):
     """One item per row with e1..e4 and event (None = unknown). Returns (items, info)."""
     spec = spec or ORIGINAL
-    index = {(r["bank_id"], r["period"]): r for r in rows}
+    index = {(unit(r), r["period"]): r for r in rows}
     last_period = max(r["period"] for r in rows)
-    last_report: dict[int, date] = {}
+    last_report: dict = {}                 # per economic bank: it leaves only when its whole group does
     for r in rows:
-        if r["bank_id"] not in last_report or r["period"] > last_report[r["bank_id"]]:
-            last_report[r["bank_id"]] = r["period"]
+        if unit(r) not in last_report or r["period"] > last_report[unit(r)]:
+            last_report[unit(r)] = r["period"]
     cet1_ranks = _period_ranks(rows, "cet1_ratio")
     npl_ranks = _period_ranks(rows, "npl_ratio")
     base = [r for r in rows if r["period"].month in (6, 12)] if semiannual else rows
@@ -122,7 +127,7 @@ def label_rows(rows: list[dict], semiannual: bool = False, spec: LabelSpec | Non
     items = []
     for r in base:
         end = _month_end(r["period"], spec.horizon)
-        later = index.get((r["bank_id"], end))
+        later = index.get((unit(r), end))
         d_cet1 = None
         if later is not None and r["cet1_ratio"] is not None and later["cet1_ratio"] is not None:
             if spec.kind == "rel":
@@ -137,13 +142,14 @@ def label_rows(rows: list[dict], semiannual: bool = False, spec: LabelSpec | Non
             cet1_ranks.get((later["bank_id"], later["period"]), 1.0) <= WEAK_QUARTILE
         npl_ends_bad = later is not None and \
             npl_ranks.get((later["bank_id"], later["period"]), 0.0) >= 1 - WEAK_QUARTILE
-        last = last_report[r["bank_id"]]
+        last = last_report[unit(r)]
         leaves = r["period"] <= last < end <= last_period
         e4 = None
-        if spec.exits and leaves and _weak_last_report(index[(r["bank_id"], last)], npl_ranks):
+        if spec.exits and leaves and _weak_last_report(index[(unit(r), last)], npl_ranks):
             e4 = True
         items.append({
             "bank_id": r["bank_id"],
+            "unit": unit(r),
             "period": r["period"],
             "d_cet1": d_cet1,
             "d_npl": d_npl,
@@ -184,7 +190,7 @@ def episode_starts(items: list[dict], key: str = "event") -> list[dict]:
     """First item of each run of consecutive event rows of a bank (one episode = one event)."""
     by_bank = defaultdict(list)
     for i in items:
-        by_bank[i["bank_id"]].append(i)
+        by_bank[unit(i)].append(i)
     starts = []
     for bank_items in by_bank.values():
         bank_items.sort(key=lambda i: i["period"])
@@ -232,16 +238,16 @@ def print_events(items: list[dict], info: dict) -> None:
         e2 = sum(bool(i["e2"]) for i in group)
         e3 = sum(bool(i["e3"]) for i in group)
         e4 = sum(bool(i["e4"]) for i in group)
-        banks = len({i["bank_id"] for i in events})
+        banks = len({unit(i) for i in events})
         print(f"{year}  {len(known):8d} {e1:7d} {e2:8d} {e3:8d} {e4:8d} {len(events):11d} "
               f"{rate:6.1%} {starts_per_year[year]:9d} {banks:6d}")
     known = [i for i in items if i["event"] is not None]
     events = [i for i in known if i["event"]]
     print(f"total: {len(known)} labelled rows, {len(events)} event rows, {len(starts)} episodes, "
-          f"{len({i['bank_id'] for i in starts})} banks with at least one episode")
+          f"{len({unit(i) for i in starts})} banks with at least one episode")
     e1_banks = sorted({i["bank_id"] for i in items if i["e1"]})
     print(f"E1 breaches: {sum(i['e1'] for i in items)} rows at {len(e1_banks)} banks: {e1_banks}")
-    top = Counter(i["bank_id"] for i in starts).most_common(10)
+    top = Counter(unit(i) for i in starts).most_common(10)
     print("banks with most episodes: " + ", ".join(f"{b} ({n})" for b, n in top))
 
 
@@ -301,7 +307,7 @@ def period_medians(rows: list[dict], indicators: tuple[str, ...]) -> dict:
 def event_profiles(rows: list[dict], items: list[dict],
                    indicators: tuple[str, ...] = DEFAULT_INDICATORS):
     """{indicator: {offset: (event values, control values)}} relative to the period median."""
-    index = {(r["bank_id"], r["period"]): r for r in rows}
+    index = {(unit(r), r["period"]): r for r in rows}
     medians = period_medians(rows, indicators)
     events = episode_starts(items)
     controls = [i for i in items if i["event"] is False]
@@ -310,7 +316,7 @@ def event_profiles(rows: list[dict], items: list[dict],
         for i in group:
             for k in OFFSETS:
                 period = _month_end(i["period"], k)
-                r = index.get((i["bank_id"], period))
+                r = index.get((unit(i), period))
                 if r is None:
                     continue
                 for ind in indicators:

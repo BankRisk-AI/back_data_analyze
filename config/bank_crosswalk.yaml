@@ -79,6 +79,8 @@ crosswalks:
 - group_id: abanca_holding_to_corporacion
   status: approved
   members:
+  - lei: '95980020140005986047'
+    name: Abanca Holding Hispania
   - lei: 9598003BP0LHPHDWV834
     name: ABANCA Holding Financiero
     S.A.: null
@@ -86,9 +88,12 @@ crosswalks:
     name: Abanca Corporacion Bancaria
     S.A.: null
   reason: declared predecessor LEI in TR_Metadata; adjacency and size continuity
-  evidence: 201906 to 201909; ES; loans 37972.363 to 41156.344 (+8.4%).
+  evidence: 201906 to 201909; ES; loans 37972.363 to 41156.344 (+8.4%). CW-2 added the first member
+    (CW-1 row 27) - Holding Hispania 201412-201506 to Holding Financiero 201512-201906, declared in
+    the 2017-2018 metadata, no overlap, CET1 1.04, loans 1.00, RWA 1.01.
   decided_by: owner
   decided_on: '2026-11-21'
+  updated_on: '2026-11-29'
 - group_id: allied_irish_to_aib
   status: approved
   members:
@@ -194,57 +199,53 @@ crosswalks:
   decided_by: owner
   decided_on: '2026-11-21'
 - group_id: nordea_group_to_abp
-  status: proposed
+  status: approved
   members:
   - lei: 6SCPQ280AIY8EP3XFW53
     name: Nordea Bank - group
   - lei: 529900ODI3047E2LIV03
     name: Nordea Bank Abp
-  reason: successor without declared predecessor; evidence only
-  evidence: SE 201806 -> FI 201809; assets 548980.162 -> 554553.275; CET1 19.960%
-    -> 20.260%; country and legal-entity change; no declared predecessor.
+  reason: 'owner decision: same group, change of domicile; adjacent periods, same name, amounts within 3%'
+  evidence: 'CW-1 row 21: SE 201806 -> FI 201809; CET1 amount 1.00, loans 1.03, RWA 0.99; no declared predecessor
+    (country change SE to FI).'
+  decided_by: owner
+  decided_on: '2026-11-29'
 - group_id: abn_amro_group_to_bank
-  status: proposed
+  status: approved
   members:
   - lei: 724500DWE10NNL1AXZ52
     name: ABN AMRO Group N.V.
   - lei: BFXS5XCH7N0Y05NIXW11
     name: ABN AMRO Bank N.V.
-  reason: successor without declared predecessor; evidence only
-  evidence: NL 201806 -> 201809; assets 490756.153 -> 496321.811; CET1 18.340% ->
-    18.570%; no declared predecessor.
+  reason: declared predecessor LEI in TR_Metadata (2015); adjacency and amount continuity
+  evidence: 'CW-1 row 22: NL 201806 -> 201809; CET1 amount 1.01, loans 1.01, RWA 1.00.'
+  decided_by: owner
+  decided_on: '2026-11-29'
 - group_id: novo_banco_to_lsf_nani
-  status: proposed
+  status: approved
   members:
   - lei: 5493009W2E2YDCXY6S81
     name: Novo Banco, SA
   - lei: 222100K6QL2V4MLHWQ08
     name: LSF NANI INVESTMENTS S.A R.L.
-  reason: successor without declared predecessor; evidence only
-  evidence: PT 201806 -> 201809; assets 49429.563 -> 50188.031; CET1 13.490% -> 13.490%;
-    successor after sale; no declared predecessor.
+  reason: 'owner decision: external ownership evidence, no declared predecessor'
+  evidence: 'CW-1 row 23: owner decision: LSF Nani is Lone Star''s holding of Novo Banco since 2017; amounts within
+    3% (PT 201806 -> 201809; CET1 amount 0.97, loans 1.03, RWA 0.97).'
+  decided_by: owner
+  decided_on: '2026-11-29'
 - group_id: promontoria_to_bawag
-  status: proposed
+  status: approved
   members:
   - lei: 5299004SNO5GECIBWJ18
     name: Promontoria Sacher Holding N.V.
   - lei: 529900S9YO2JHTIIDG38
     name: BAWAG Group AG
-  reason: successor without declared predecessor; evidence only
-  evidence: AT 201706 -> 201712; assets 39621.813 -> 46632.323; CET1 14.145% -> 13.530%;
-    no declared predecessor.
-- group_id: raiffeisen_land_to_rbi
-  status: proposed
-  members:
-  - lei: 529900JP9C734S1LE008
-    name: Raiffeisen-Landesbanken-Holding GmbH
-  - lei: 9ZHRYM6F437SQJ6OUG95
-    name: Raiffeisen Bank International AG
-  reason: successor without declared predecessor; evidence only
-  evidence: AT 201606 -> 201612; predecessor assets 70106.245, successor asset fact
-    unavailable/zero and CET1 NULL; no declared predecessor.
+  reason: declared predecessor LEI in TR_Metadata (2018-2025); adjacency and amount continuity
+  evidence: 'CW-1 row 20: AT 201706 -> 201712; CET1 amount 1.14, loans 1.16, RWA 1.20 (within 0.70-1.43).'
+  decided_by: owner
+  decided_on: '2026-11-29'
 - group_id: sns_volksholding_volksbank
-  status: proposed
+  status: approved
   members:
   - lei: 72450032NPOX5UJQTI97
     name: SNS REAAL N.V.
@@ -252,19 +253,57 @@ crosswalks:
     name: Volksholding B.V.
   - lei: 724500A1FNICHSDF2I11
     name: de Volksbank N.V.
-  reason: successor without declared predecessor; evidence only
-  evidence: 'NL: SNS REAAL spans 201412-202506; Volksholding 201512-201806; de Volksbank
-    has 0 panel periods; gaps and perimeter changes prevent an applied link.'
-- group_id: volkswagen_entities
-  status: proposed
+  reason: declared predecessor LEIs in TR_Metadata (2015, 2017-2025); no overlap; loans continuous at both switches
+  evidence: 'CW-1 rows 16 and 24 (AUD-5): NL; SNS REAAL 201412-201506, Volksholding 201512-201806, de Volksbank
+    201812-202506 (14 periods of its own); loans 1.01 and 0.98, RWA 0.78 and 0.99, CET1 amount 1.40 (first switch)
+    and 1.02.'
+  decided_by: owner
+  decided_on: '2026-11-29'
+- group_id: bfa_tenedora
+  status: approved
   members:
-  - lei: 529900USFSZYPS075O24
-    name: VW Financial Services AG
-  - lei: 529900GJD3OQLRZCKW37
-    name: Volkswagen Bank Gesellschaft mit beschränkter Haftung
-  - lei: 529900SSGT49ZZSWYE62
-    name: Volkswagen Financial Services AG
-  reason: successor without declared predecessor; evidence only
-  evidence: 'DE: VW Financial Services 201606 -> Volkswagen Bank 201712 (assets 114048.612
-    -> 72469.289; CET1 11.622% -> 15.640%); later Volkswagen Financial Services 202409
-    has assets 210611.502 and CET1 16.638%; gaps and perimeter changes.'
+  - lei: 549300TJUHHEE8YXKI59
+    name: BFA Tenedora De Acciones, S.A.
+  - lei: 549300GT0XFTFHGOIS94
+    name: BFA Tenedora de Acciones, S.A.
+  reason: declared in the TR_Metadata of 6 editions (both directions); same name; no overlap
+  evidence: 'CW-1 row 28 (AUD-5): ES 201606 -> 201612; CET1 amount 1.01, loans 0.96, RWA 0.99; periods 201412-201606
+    and 201612-202006.'
+  decided_by: owner
+  decided_on: '2026-11-29'
+- group_id: hsh_hamburg_commercial_bank
+  status: approved
+  members:
+  - lei: 529900OQ416JMY9LQO42
+    name: HSH Beteiligungs Management GmbH
+  - lei: TUKDD90GPC79G1KOE162
+    name: Hamburg Commercial Bank AG
+  reason: declared in the TR_Metadata of 8 editions (2019-2025); the two LEIs tile the periods exactly
+  evidence: 'CW-1 row 32 (banks 24 and 185): DE; Hamburg Commercial 201412-201606 and 201809-202506, HSH Beteiligungs
+    201612-201806; loans 0.94 and 0.97, RWA 0.80 and 0.98; CET1 amount 4485 -> 1804 at the first switch (ratio 13.0%
+    -> 6.5%), a real capital event.'
+  decided_by: owner
+  decided_on: '2026-11-29'
+- group_id: volksbank_wien
+  status: approved
+  members:
+  - lei: 529900D4CD6DIB3CI904
+    name: (no metadata of its own)
+  - lei: AT0000000000043000VB
+    name: VOLKSBANK WIEN AG
+  reason: declared in the TR_Metadata of 10 editions (2017-2025) as history of AT0000000000043000VB; adjacent; amounts
+    continuous
+  evidence: 'CW-1 row 33: AT 201606 -> 201612; CET1 amount 0.95, loans 0.99, RWA 0.90.'
+  decided_by: owner
+  decided_on: '2026-11-29'
+- group_id: nova_kbm_to_biser_topco
+  status: approved
+  members:
+  - lei: 549300J0GSZ83GTKBZ89
+    name: NOVA KREDITNA BANKA MARIBOR D.D.
+  - lei: 222100ZXZ9BRGDMKXL75
+    name: BISER TOPCO S.A R.L.
+  reason: declared in 3 editions; loans and RWA continuous; CET1 deviation explained
+  evidence: 'CW-1 row 31: declared in 3 editions; loans 1.13, RWA 1.14; CET1 x0.67 from holding-level consolidation.'
+  decided_by: owner
+  decided_on: '2026-11-29'

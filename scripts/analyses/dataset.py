@@ -26,7 +26,7 @@ def split_rows(rows: list[dict], semiannual: bool = False) -> tuple[list[dict], 
 
 def bank_overlap(train: list[dict], test: list[dict]) -> dict:
     """How many banks are only in train, only in test, or in both."""
-    a, b = {r["bank_id"] for r in train}, {r["bank_id"] for r in test}
+    a, b = {r.get("unit", r["bank_id"]) for r in train}, {r.get("unit", r["bank_id"]) for r in test}   # economic banks
     return {"train_banks": len(a), "test_banks": len(b), "both": len(a & b),
             "only_train": len(a - b), "only_test": len(b - a)}
 
