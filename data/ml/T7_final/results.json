@@ -1125,5 +1125,803 @@
     ],
     "feature_differences": 0,
     "label_input_differences": 0
+  },
+  "publication_aligned": {
+    "design": "T-7 revised design (post-hoc)",
+    "model": "XGB",
+    "no_new_model": true,
+    "rule": "row scored at its publication date (validity.published, approx. 1 December of the edition year); months left = months from publication to t+12; event date = t+12 for E2/E3 rows, last report for E4-only rows",
+    "months_left_by_period": {
+      "2022-06-30": 6,
+      "2022-12-31": 0,
+      "2023-06-30": 6,
+      "2023-12-31": 0,
+      "2024-06-30": 6
+    },
+    "subset_months_left_ge_6": {
+      "rows": 320,
+      "events": 11,
+      "reference_dates": [
+        "2022-06-30",
+        "2023-06-30",
+        "2024-06-30"
+      ],
+      "roc_auc": 0.7608120035304502,
+      "pr_auc": 0.08331142170548127,
+      "base_rate": 0.034375,
+      "brier": 0.038718241394027283,
+      "recall_top10": 0.2727272727272727,
+      "precision_top10": 0.09375,
+      "ci_bank": {
+        "roc_auc": [
+          0.6071819384319385,
+          0.8668853751874644
+        ],
+        "pr_auc": [
+          0.035118475274725273,
+          0.17699906415652927
+        ],
+        "brier": [
+          0.020519892039358136,
+          0.060392620235958656
+        ],
+        "recall_top10": [
+          0.0,
+          0.5
+        ],
+        "precision_top10": [
+          0.0,
+          0.1935483870967742
+        ]
+      }
+    },
+    "all_test_rows": {
+      "roc_auc": 0.7529058867641545,
+      "pr_auc": 0.09876168540196881,
+      "base_rate": 0.03969754253308128,
+      "n_rows": 529,
+      "n_events": 21
+    },
+    "events_after_publication": {
+      "events": 21,
+      "after_publication": 19,
+      "recall_top10_pooled_test": 0.3684210526315789,
+      "ci_bank": [
+        0.18168449197860964,
+        0.5833333333333334
+      ]
+    }
+  },
+  "implausible_sensitivity": {
+    "design": "T-7 revised design (post-hoc)",
+    "model": "XGB",
+    "hyperparameters": {
+      "n_estimators": 300,
+      "max_depth": 4,
+      "learning_rate": 0.01,
+      "subsample": 0.9,
+      "colsample_bytree": 1.0,
+      "reg_lambda": 1
+    },
+    "rule": "bank-periods breaking any validity.PLAUSIBILITY rule dropped from train and test rows (labels and features of the other rows unchanged); same hyperparameters, refit only",
+    "bank_periods_breaking_a_rule_in_panel": 122,
+    "train_rows_dropped": 49,
+    "test_rows_dropped": 11,
+    "train_events_after": 59,
+    "test_rows": 518,
+    "test_events": 20,
+    "roc_auc": 0.7591365461847389,
+    "pr_auc": 0.094848411828305,
+    "base_rate": 0.03861003861003861,
+    "brier": 0.04226285297899748,
+    "recall_top10": 0.3,
+    "precision_top10": 0.11538461538461539,
+    "ci_bank": {
+      "roc_auc": [
+        0.6026664139450947,
+        0.8604548633757586
+      ],
+      "pr_auc": [
+        0.037404884699949584,
+        0.19997252578541153
+      ],
+      "brier": [
+        0.02197567287719903,
+        0.06673268115656983
+      ],
+      "recall_top10": [
+        0.1111111111111111,
+        0.4783043478260867
+      ],
+      "precision_top10": [
+        0.0196078431372549,
+        0.23076923076923078
+      ]
+    },
+    "ci_country": {
+      "roc_auc": [
+        0.48074836807680704,
+        0.8536772123323013
+      ],
+      "pr_auc": [
+        0.021921097019432192,
+        0.2097543237610164
+      ],
+      "brier": [
+        0.018651823181391726,
+        0.0705030601659781
+      ],
+      "recall_top10": [
+        0.0,
+        0.45454545454545453
+      ],
+      "precision_top10": [
+        0.0,
+        0.24
+      ]
+    },
+    "n_rows": 518,
+    "n_events": 20,
+    "n_banks": 115,
+    "n_countries": 26,
+    "reference_all_rows": {
+      "roc_auc": 0.7529058867641545,
+      "pr_auc": 0.09876168540196881
+    }
+  },
+  "audit_cv": {
+    "design": "T-7 revised design (post-hoc)",
+    "folds_year_x_group": [
+      {
+        "year": 2016,
+        "group": 0,
+        "train_years": "2014-2014",
+        "train_rows": 76,
+        "train_events": 6,
+        "train_banks": 76,
+        "valid_rows": 48,
+        "valid_events": 2,
+        "valid_banks": 25,
+        "latest_training_window_end": "2015-12-31",
+        "validation_starts": "2016-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 162
+      },
+      {
+        "year": 2016,
+        "group": 1,
+        "train_years": "2014-2014",
+        "train_rows": 78,
+        "train_events": 6,
+        "train_banks": 78,
+        "valid_rows": 40,
+        "valid_events": 1,
+        "valid_banks": 22,
+        "latest_training_window_end": "2015-12-31",
+        "validation_starts": "2016-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 167
+      },
+      {
+        "year": 2016,
+        "group": 2,
+        "train_years": "2014-2014",
+        "train_rows": 74,
+        "train_events": 6,
+        "train_banks": 74,
+        "valid_rows": 47,
+        "valid_events": 3,
+        "valid_banks": 24,
+        "latest_training_window_end": "2015-12-31",
+        "validation_starts": "2016-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 157
+      },
+      {
+        "year": 2016,
+        "group": 3,
+        "train_years": "2014-2014",
+        "train_rows": 78,
+        "train_events": 6,
+        "train_banks": 78,
+        "valid_rows": 40,
+        "valid_events": 1,
+        "valid_banks": 21,
+        "latest_training_window_end": "2015-12-31",
+        "validation_starts": "2016-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 168
+      },
+      {
+        "year": 2016,
+        "group": 4,
+        "train_years": "2014-2014",
+        "train_rows": 78,
+        "train_events": 8,
+        "train_banks": 78,
+        "valid_rows": 42,
+        "valid_events": 2,
+        "valid_banks": 24,
+        "latest_training_window_end": "2015-12-31",
+        "validation_starts": "2016-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 166
+      },
+      {
+        "year": 2017,
+        "group": 0,
+        "train_years": "2014-2015",
+        "train_rows": 238,
+        "train_events": 19,
+        "train_banks": 90,
+        "valid_rows": 44,
+        "valid_events": 1,
+        "valid_banks": 23,
+        "latest_training_window_end": "2016-12-31",
+        "validation_starts": "2017-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 169
+      },
+      {
+        "year": 2017,
+        "group": 1,
+        "train_years": "2014-2015",
+        "train_rows": 245,
+        "train_events": 20,
+        "train_banks": 93,
+        "valid_rows": 41,
+        "valid_events": 1,
+        "valid_banks": 22,
+        "latest_training_window_end": "2016-12-31",
+        "validation_starts": "2017-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 177
+      },
+      {
+        "year": 2017,
+        "group": 2,
+        "train_years": "2014-2015",
+        "train_rows": 231,
+        "train_events": 18,
+        "train_banks": 88,
+        "valid_rows": 52,
+        "valid_events": 3,
+        "valid_banks": 27,
+        "latest_training_window_end": "2016-12-31",
+        "validation_starts": "2017-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 170
+      },
+      {
+        "year": 2017,
+        "group": 3,
+        "train_years": "2014-2015",
+        "train_rows": 246,
+        "train_events": 19,
+        "train_banks": 95,
+        "valid_rows": 42,
+        "valid_events": 2,
+        "valid_banks": 22,
+        "latest_training_window_end": "2016-12-31",
+        "validation_starts": "2017-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 177
+      },
+      {
+        "year": 2017,
+        "group": 4,
+        "train_years": "2014-2015",
+        "train_rows": 244,
+        "train_events": 24,
+        "train_banks": 94,
+        "valid_rows": 42,
+        "valid_events": 1,
+        "valid_banks": 22,
+        "latest_training_window_end": "2016-12-31",
+        "validation_starts": "2017-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 175
+      },
+      {
+        "year": 2018,
+        "group": 0,
+        "train_years": "2014-2016",
+        "train_rows": 407,
+        "train_events": 26,
+        "train_banks": 97,
+        "valid_rows": 46,
+        "valid_events": 1,
+        "valid_banks": 24,
+        "latest_training_window_end": "2017-12-31",
+        "validation_starts": "2018-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 177
+      },
+      {
+        "year": 2018,
+        "group": 1,
+        "train_years": "2014-2016",
+        "train_rows": 422,
+        "train_events": 28,
+        "train_banks": 100,
+        "valid_rows": 39,
+        "valid_events": 2,
+        "valid_banks": 20,
+        "latest_training_window_end": "2017-12-31",
+        "validation_starts": "2018-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 180
+      },
+      {
+        "year": 2018,
+        "group": 2,
+        "train_years": "2014-2016",
+        "train_rows": 401,
+        "train_events": 24,
+        "train_banks": 97,
+        "valid_rows": 53,
+        "valid_events": 2,
+        "valid_banks": 28,
+        "latest_training_window_end": "2017-12-31",
+        "validation_starts": "2018-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 169
+      },
+      {
+        "year": 2018,
+        "group": 3,
+        "train_years": "2014-2016",
+        "train_rows": 423,
+        "train_events": 27,
+        "train_banks": 102,
+        "valid_rows": 43,
+        "valid_events": 0,
+        "valid_banks": 23,
+        "latest_training_window_end": "2017-12-31",
+        "validation_starts": "2018-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 179
+      },
+      {
+        "year": 2018,
+        "group": 4,
+        "train_years": "2014-2016",
+        "train_rows": 419,
+        "train_events": 31,
+        "train_banks": 100,
+        "valid_rows": 39,
+        "valid_events": 1,
+        "valid_banks": 20,
+        "latest_training_window_end": "2017-12-31",
+        "validation_starts": "2018-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 179
+      },
+      {
+        "year": 2019,
+        "group": 0,
+        "train_years": "2014-2017",
+        "train_rows": 584,
+        "train_events": 33,
+        "train_banks": 103,
+        "valid_rows": 42,
+        "valid_events": 1,
+        "valid_banks": 23,
+        "latest_training_window_end": "2018-12-31",
+        "validation_starts": "2019-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 174
+      },
+      {
+        "year": 2019,
+        "group": 1,
+        "train_years": "2014-2017",
+        "train_rows": 602,
+        "train_events": 35,
+        "train_banks": 106,
+        "valid_rows": 40,
+        "valid_events": 1,
+        "valid_banks": 22,
+        "latest_training_window_end": "2018-12-31",
+        "validation_starts": "2019-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 181
+      },
+      {
+        "year": 2019,
+        "group": 2,
+        "train_years": "2014-2017",
+        "train_rows": 570,
+        "train_events": 29,
+        "train_banks": 101,
+        "valid_rows": 51,
+        "valid_events": 1,
+        "valid_banks": 27,
+        "latest_training_window_end": "2018-12-31",
+        "validation_starts": "2019-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 167
+      },
+      {
+        "year": 2019,
+        "group": 3,
+        "train_years": "2014-2017",
+        "train_rows": 602,
+        "train_events": 33,
+        "train_banks": 108,
+        "valid_rows": 42,
+        "valid_events": 0,
+        "valid_banks": 22,
+        "latest_training_window_end": "2018-12-31",
+        "validation_starts": "2019-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 177
+      },
+      {
+        "year": 2019,
+        "group": 4,
+        "train_years": "2014-2017",
+        "train_rows": 598,
+        "train_events": 38,
+        "train_banks": 106,
+        "valid_rows": 39,
+        "valid_events": 1,
+        "valid_banks": 23,
+        "latest_training_window_end": "2018-12-31",
+        "validation_starts": "2019-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 181
+      },
+      {
+        "year": 2020,
+        "group": 0,
+        "train_years": "2014-2018",
+        "train_rows": 758,
+        "train_events": 38,
+        "train_banks": 106,
+        "valid_rows": 38,
+        "valid_events": 3,
+        "valid_banks": 20,
+        "latest_training_window_end": "2019-12-31",
+        "validation_starts": "2020-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 172
+      },
+      {
+        "year": 2020,
+        "group": 1,
+        "train_years": "2014-2018",
+        "train_rows": 783,
+        "train_events": 39,
+        "train_banks": 109,
+        "valid_rows": 42,
+        "valid_events": 2,
+        "valid_banks": 22,
+        "latest_training_window_end": "2019-12-31",
+        "validation_starts": "2020-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 174
+      },
+      {
+        "year": 2020,
+        "group": 2,
+        "train_years": "2014-2018",
+        "train_rows": 737,
+        "train_events": 33,
+        "train_banks": 103,
+        "valid_rows": 44,
+        "valid_events": 2,
+        "valid_banks": 25,
+        "latest_training_window_end": "2019-12-31",
+        "validation_starts": "2020-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 163
+      },
+      {
+        "year": 2020,
+        "group": 3,
+        "train_years": "2014-2018",
+        "train_rows": 779,
+        "train_events": 39,
+        "train_banks": 109,
+        "valid_rows": 42,
+        "valid_events": 3,
+        "valid_banks": 22,
+        "latest_training_window_end": "2019-12-31",
+        "validation_starts": "2020-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 172
+      },
+      {
+        "year": 2020,
+        "group": 4,
+        "train_years": "2014-2018",
+        "train_rows": 779,
+        "train_events": 43,
+        "train_banks": 109,
+        "valid_rows": 36,
+        "valid_events": 2,
+        "valid_banks": 19,
+        "latest_training_window_end": "2019-12-31",
+        "validation_starts": "2020-01-01",
+        "training_windows_reaching_validation_year": 0,
+        "validation_banks_in_training": 0,
+        "rows_of_gap_year_excluded": 175
+      }
+    ],
+    "folds_by_year": [
+      {
+        "year": 2016,
+        "validation_rows": 217,
+        "validation_events": 9,
+        "validation_banks": 116,
+        "train_years": "2014-2014",
+        "train_rows_range": [
+          74,
+          78
+        ],
+        "train_events_range": [
+          6,
+          8
+        ],
+        "gap_year": 2015,
+        "max_training_windows_reaching_validation_year": 0,
+        "max_validation_banks_in_training": 0
+      },
+      {
+        "year": 2017,
+        "validation_rows": 221,
+        "validation_events": 8,
+        "validation_banks": 116,
+        "train_years": "2014-2015",
+        "train_rows_range": [
+          231,
+          246
+        ],
+        "train_events_range": [
+          18,
+          24
+        ],
+        "gap_year": 2016,
+        "max_training_windows_reaching_validation_year": 0,
+        "max_validation_banks_in_training": 0
+      },
+      {
+        "year": 2018,
+        "validation_rows": 220,
+        "validation_events": 6,
+        "validation_banks": 115,
+        "train_years": "2014-2016",
+        "train_rows_range": [
+          401,
+          423
+        ],
+        "train_events_range": [
+          24,
+          31
+        ],
+        "gap_year": 2017,
+        "max_training_windows_reaching_validation_year": 0,
+        "max_validation_banks_in_training": 0
+      },
+      {
+        "year": 2019,
+        "validation_rows": 214,
+        "validation_events": 4,
+        "validation_banks": 117,
+        "train_years": "2014-2017",
+        "train_rows_range": [
+          570,
+          602
+        ],
+        "train_events_range": [
+          29,
+          38
+        ],
+        "gap_year": 2018,
+        "max_training_windows_reaching_validation_year": 0,
+        "max_validation_banks_in_training": 0
+      },
+      {
+        "year": 2020,
+        "validation_rows": 202,
+        "validation_events": 12,
+        "validation_banks": 108,
+        "train_years": "2014-2018",
+        "train_rows_range": [
+          737,
+          783
+        ],
+        "train_events_range": [
+          33,
+          43
+        ],
+        "gap_year": 2019,
+        "max_training_windows_reaching_validation_year": 0,
+        "max_validation_banks_in_training": 0
+      }
+    ],
+    "purging": "by construction: training rows are those with year <= validation year - 2, so the latest training window (Dec Y-2 + 12 m = Dec Y-1) ends before the validation year starts; year Y-1 is an embargo/gap year inside CV; no purging step was needed or added",
+    "group_handling": "validation-group banks are removed from the training rows of the same fold (groups != g)",
+    "nesting": "none: hyperparameter search and model selection use the same folds and the same mean PR-AUC that is reported",
+    "residual_leakage": "label tail cut-offs are global (training periods <= 2020), not refitted per fold (as T3)"
+  },
+  "shap_stability": {
+    "design": "T-7 revised design (post-hoc)",
+    "basis": "out-of-fold SHAP of each fold model on its own validation rows (XGB, selected hyperparameters), Table 3.6 families",
+    "2016": {
+      "rows": 217,
+      "ranking": [
+        "Capital",
+        "Asset quality",
+        "Earnings",
+        "Concentration"
+      ],
+      "mean_abs_shap": {
+        "Capital": 0.8070308492961018,
+        "Asset quality": 0.621355917773992,
+        "Earnings": 0.3321398393109372,
+        "Concentration": 0.0
+      },
+      "top_two_capital_earnings": false
+    },
+    "2017": {
+      "rows": 221,
+      "ranking": [
+        "Asset quality",
+        "Capital",
+        "Earnings",
+        "Concentration"
+      ],
+      "mean_abs_shap": {
+        "Asset quality": 0.7562693773683155,
+        "Capital": 0.38416431759530467,
+        "Earnings": 0.3784967479373068,
+        "Concentration": 0.10123927360906253
+      },
+      "top_two_capital_earnings": false
+    },
+    "2018": {
+      "rows": 220,
+      "ranking": [
+        "Asset quality",
+        "Earnings",
+        "Capital",
+        "Concentration"
+      ],
+      "mean_abs_shap": {
+        "Asset quality": 0.7636138210359301,
+        "Earnings": 0.44984037578430036,
+        "Capital": 0.31227902010313385,
+        "Concentration": 0.14346609043846414
+      },
+      "top_two_capital_earnings": false
+    },
+    "2019": {
+      "rows": 214,
+      "ranking": [
+        "Asset quality",
+        "Earnings",
+        "Concentration",
+        "Capital"
+      ],
+      "mean_abs_shap": {
+        "Asset quality": 0.720997774625535,
+        "Earnings": 0.49607492430892036,
+        "Concentration": 0.38561594203603017,
+        "Capital": 0.25835930547626934
+      },
+      "top_two_capital_earnings": false
+    },
+    "2020": {
+      "rows": 202,
+      "ranking": [
+        "Asset quality",
+        "Concentration",
+        "Earnings",
+        "Capital"
+      ],
+      "mean_abs_shap": {
+        "Asset quality": 0.7114205669723881,
+        "Concentration": 0.4300701748533635,
+        "Earnings": 0.33966294955894455,
+        "Capital": 0.23135300458519545
+      },
+      "top_two_capital_earnings": false
+    },
+    "pooled_oof": {
+      "rows": 1074,
+      "ranking": [
+        "Asset quality",
+        "Capital",
+        "Earnings",
+        "Concentration"
+      ],
+      "mean_abs_shap": {
+        "Asset quality": 0.7150514762398003,
+        "Capital": 0.4010703828739637,
+        "Earnings": 0.3998686766389013,
+        "Concentration": 0.20794451236513484
+      },
+      "top_two_capital_earnings": false
+    }
+  },
+  "shap_figures": {
+    "beeswarm": "shap_beeswarm.png",
+    "base_value_test": 0.10399327427148819,
+    "cases": {
+      "Monte dei Paschi": {
+        "file": "shap_case_monte_dei_paschi.png",
+        "first_alert": "2016-12-31",
+        "score_source": "out-of-fold (CV): the case has no test-period score",
+        "log_odds": 2.8174185752868652,
+        "base_value": 0.13797515630722046,
+        "top_contributions": {
+          "npl_ratio:rank": 1.48533296585083,
+          "roe_annualised:raw": 0.6181830763816833,
+          "total_capital_ratio:rz": 0.5759273171424866
+        }
+      },
+      "Veneto Banca": {
+        "file": "shap_case_veneto_banca.png",
+        "first_alert": "2016-06-30",
+        "score_source": "out-of-fold (CV): the case has no test-period score",
+        "log_odds": 3.0744898319244385,
+        "base_value": 0.1767311990261078,
+        "top_contributions": {
+          "npl_ratio:rank": 1.9706244468688965,
+          "roe_annualised:raw": 0.5000057816505432,
+          "total_capital_ratio:rz": 0.4271286129951477
+        }
+      },
+      "HSH": {
+        "file": "shap_case_hsh.png",
+        "first_alert": "2017-06-30",
+        "score_source": "out-of-fold (CV): the case has no test-period score",
+        "log_odds": 0.6338140368461609,
+        "base_value": 0.11269236356019974,
+        "top_contributions": {
+          "npl_ratio:rank": 1.692411184310913,
+          "total_capital_ratio:rz": -0.3887328803539276,
+          "sovereign_hhi:raw": -0.2935832142829895
+        }
+      },
+      "Novo Banco": {
+        "file": "shap_case_novo_banco.png",
+        "first_alert": "2016-06-30",
+        "score_source": "out-of-fold (CV): the case has no test-period score",
+        "log_odds": 2.699079990386963,
+        "base_value": 0.13797515630722046,
+        "top_contributions": {
+          "npl_ratio:rank": 1.4817346334457397,
+          "total_capital_ratio:rz": 0.626469612121582,
+          "roe_annualised:raw": 0.45290037989616394
+        }
+      }
+    }
   }
 }
