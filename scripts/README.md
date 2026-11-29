@@ -37,6 +37,7 @@ Run every script from the repository root as a module (`python -m scripts....`).
 |---|---|---|
 | `scripts.ml.train_thesis` | Primary thesis run (§3.5): search, OOF, final test, SMOTE comparison. Hours; run with nohup. | `python -m scripts.ml.train_thesis --out data/ml/T7_final` (the T3 primary run is `data/ml/reference`) |
 | `scripts.ml.sensitivity` | Sensitivity runs: label E3, or tail quantile 0.975. | `python -m scripts.ml.sensitivity --which q975 --out data/ml/<run>` (the T3 sensitivity runs are in the ML archive, see `data/ml/README.md`) |
+| `scripts.ml.t7.run` | T-7 revised design (post-hoc): checkpoint, CV search, selected model, baselines, sensitivities, hypotheses; writes `data/ml/T7_final` only. About 25 min. | `python -m scripts.ml.t7.run --scratch <dir outside the repo> [--stage checkpoint]` |
 | `scripts.ml.compare_runs` | Golden check: two run directories identical (results + hypotheses), exit 1 otherwise. | `python -m scripts.ml.compare_runs data/ml/reference <other run>` (the R1 golden run is in the ML archive) |
 | `scripts.ml.r1_margin_grid` | R1 margin diagnostic grid on the final test of a run. | `python -m scripts.ml.r1_margin_grid --run data/ml/reference` |
 | `scripts.ml.update_model_cards` | One-off, WRITES to the DB: register T3_primary and add SHAP model cards. | `python -m scripts.ml.update_model_cards --target test --register` |

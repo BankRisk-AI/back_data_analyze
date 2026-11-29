@@ -1,0 +1,127 @@
+{
+  "design": "T-7 revised design (post-hoc)",
+  "model": "XGB",
+  "model_file": "model.joblib",
+  "model_sha256": "917803d4c4eedb1023b54c43954a514cd905078c3b02e8d082c4cb52f1dab6dd",
+  "features": [
+    "total_capital_ratio:rz",
+    "npl_ratio:rank",
+    "npl_ratio:vol",
+    "roe_annualised:raw",
+    "roe_annualised:vol",
+    "sovereign_hhi:raw",
+    "loan_growth_yoy:raw"
+  ],
+  "label_spec": {
+    "kind": "weak",
+    "horizon": 12,
+    "tail": 0.05,
+    "e3": true,
+    "e3_kind": "weak",
+    "exits": true,
+    "drop_scope_changes": true,
+    "name": "weak_12m_e3weak_exits_noscope"
+  },
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 4,
+    "learning_rate": 0.01,
+    "subsample": 0.9,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1
+  },
+  "class_weights": "balanced (LR, RF); scale_pos_weight = neg/pos (XGB)",
+  "cv_scores": {
+    "mean_pr_auc": 0.2211829250630994,
+    "pr_auc_by_year": {
+      "2016": 0.3991498956058666,
+      "2017": 0.38298977142260726,
+      "2018": 0.04897815852160762,
+      "2019": 0.13309487237835174,
+      "2020": 0.14170192738706378
+    },
+    "all_candidates": {
+      "LR": 0.2095961485349353,
+      "RF": 0.20181918968022053,
+      "XGB": 0.2211829250630994
+    }
+  },
+  "test_metrics_with_ci": {
+    "roc_auc": 0.7529058867641545,
+    "pr_auc": 0.09876168540196881,
+    "base_rate": 0.03969754253308128,
+    "brier": 0.042529284930903154,
+    "recall_top10": 0.38095238095238093,
+    "precision_top10": 0.1509433962264151,
+    "ci_bank": {
+      "roc_auc": [
+        0.5967558266446311,
+        0.8580535984663582
+      ],
+      "pr_auc": [
+        0.040545016681330426,
+        0.19076229346525397
+      ],
+      "brier": [
+        0.022616180784642847,
+        0.06510307940941493
+      ],
+      "recall_top10": [
+        0.15789473684210525,
+        0.5384615384615384
+      ],
+      "precision_top10": [
+        0.03773584905660377,
+        0.23076923076923078
+      ]
+    },
+    "ci_country": {
+      "roc_auc": [
+        0.4938771554027474,
+        0.8621056386142593
+      ],
+      "pr_auc": [
+        0.03032085223211479,
+        0.20726234516320272
+      ],
+      "brier": [
+        0.018616150608166133,
+        0.0703776490880121
+      ],
+      "recall_top10": [
+        0.14285714285714285,
+        0.5454545454545454
+      ],
+      "precision_top10": [
+        0.021739130434782608,
+        0.25
+      ]
+    },
+    "n_rows": 529,
+    "n_events": 21,
+    "n_banks": 117,
+    "n_countries": 26
+  },
+  "training": {
+    "rows": 1375,
+    "events": 64
+  },
+  "seeds": {
+    "model": 20261121,
+    "cv_groups": 20261121,
+    "bootstrap": 20261121
+  },
+  "git_head": "fc4ab58c889eceb6a3ca7a7375bd3a221702f847",
+  "config_sha256": {
+    "config/panel.yaml": "0274504a536113154b668b1ab652825e1bf658d360cdb69a129406bb925da60c",
+    "config/bank_crosswalk.yaml": "41e884e1336ef0cf2c13fc0dbc3f177cc0aac0defefe72bf54728ad617d7f530",
+    "config/ml.yaml": "6760b2bb38a5bb387a740069af18c57c439e04fe025c5c19cae7ae2e80a0d8ff",
+    "app/modules/eba_rules/config/module.yaml": "c1078ae97919b070d1018f8cc43b5874436d9d81e62d343c2a08f52ce1810c11",
+    "app/modules/eba_rules/config/profiles/bnm.yaml": "bc4706fd5971c5904838cd52a4fe1502121ce7a9e85eed51bff69804f931c31b",
+    "app/modules/eba_rules/config/profiles/eu_eba_v1.1.yaml": "28a28fa0f89da8435abdb0d6042a69cb2bff421c456926374dd202e0089f7e40",
+    "app/modules/eba_rules/config/regulatory_levels.yaml": "85cdf01f5a0c8ae17ae2abbdc1b1f4e67a10b6ae50023b1afdb3b04cf90cf61e"
+  },
+  "panel_hash": "71b718f15d65862e8565aac134421494950f8d3670429ddc6dfaedb121d09333",
+  "label_note": "labels differ from T3 (reference model); comparison is descriptive",
+  "registry": "not registered in the production registry"
+}

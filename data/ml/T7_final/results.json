@@ -1,0 +1,1129 @@
+{
+  "design": "T-7 revised design (post-hoc)",
+  "note": "T-7 revised design (post-hoc): labels and features differ from T3, comparison is descriptive",
+  "provenance": {
+    "git_head": "fc4ab58c889eceb6a3ca7a7375bd3a221702f847",
+    "panel_hash": "71b718f15d65862e8565aac134421494950f8d3670429ddc6dfaedb121d09333",
+    "config_sha256": {
+      "config/panel.yaml": "0274504a536113154b668b1ab652825e1bf658d360cdb69a129406bb925da60c",
+      "config/bank_crosswalk.yaml": "41e884e1336ef0cf2c13fc0dbc3f177cc0aac0defefe72bf54728ad617d7f530",
+      "config/ml.yaml": "6760b2bb38a5bb387a740069af18c57c439e04fe025c5c19cae7ae2e80a0d8ff",
+      "app/modules/eba_rules/config/module.yaml": "c1078ae97919b070d1018f8cc43b5874436d9d81e62d343c2a08f52ce1810c11",
+      "app/modules/eba_rules/config/profiles/bnm.yaml": "bc4706fd5971c5904838cd52a4fe1502121ce7a9e85eed51bff69804f931c31b",
+      "app/modules/eba_rules/config/profiles/eu_eba_v1.1.yaml": "28a28fa0f89da8435abdb0d6042a69cb2bff421c456926374dd202e0089f7e40",
+      "app/modules/eba_rules/config/regulatory_levels.yaml": "85cdf01f5a0c8ae17ae2abbdc1b1f4e67a10b6ae50023b1afdb3b04cf90cf61e"
+    },
+    "config_sha256_combined": "24c2b883ab0c678fd0736a857217315d4a002805e7ce25829db18491a6ce11dd"
+  },
+  "dataset": {
+    "labelled": 2099,
+    "event_rows": 88,
+    "episodes": 49,
+    "banks_with_episode": 37,
+    "e4_rows": 23,
+    "test_rows": 529,
+    "test_events": 21,
+    "train_rows": 1375,
+    "train_events": 64,
+    "cutoffs": {
+      "cet1_fall": -0.025637905099999997,
+      "npl_rise": 0.005904929881355237
+    },
+    "scope_dropped": 95,
+    "label": "weak_12m_e3weak_exits_noscope"
+  },
+  "bank_overlap_train_test": {
+    "train_banks": 143,
+    "test_banks": 117,
+    "both": 102,
+    "only_train": 41,
+    "only_test": 15
+  },
+  "selected_model": "XGB",
+  "selection_rule": "best mean validation PR-AUC over CV years 2016-2020",
+  "cv": {
+    "LR": {
+      "n_configurations": 10,
+      "params": {
+        "penalty": "l1",
+        "solver": "liblinear",
+        "C": 0.1
+      },
+      "mean_pr_auc": 0.2095961485349353,
+      "pr_auc_by_year": {
+        "2016": 0.29966801535428983,
+        "2017": 0.26008548977298973,
+        "2018": 0.0587002386603318,
+        "2019": 0.2934909627180225,
+        "2020": 0.1360360361690426
+      }
+    },
+    "RF": {
+      "n_configurations": 60,
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1,
+        "max_features": "log2"
+      },
+      "mean_pr_auc": 0.20181918968022053,
+      "pr_auc_by_year": {
+        "2016": 0.3016553163611987,
+        "2017": 0.4026912262262509,
+        "2018": 0.06898926898926899,
+        "2019": 0.09941496068832517,
+        "2020": 0.1363451761360587
+      }
+    },
+    "XGB": {
+      "n_configurations": 60,
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.01,
+        "subsample": 0.9,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1
+      },
+      "mean_pr_auc": 0.2211829250630994,
+      "pr_auc_by_year": {
+        "2016": 0.3991498956058666,
+        "2017": 0.38298977142260726,
+        "2018": 0.04897815852160762,
+        "2019": 0.13309487237835174,
+        "2020": 0.14170192738706378
+      }
+    }
+  },
+  "candidates": {
+    "LR": {
+      "roc_auc": 0.7976190476190476,
+      "pr_auc": 0.11237961900732127,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.10519485778162084,
+      "recall_top10": 0.19047619047619047,
+      "precision_top10": 0.07547169811320754,
+      "ci_bank": {
+        "roc_auc": [
+          0.7203665530039575,
+          0.8710368389780154
+        ],
+        "pr_auc": [
+          0.047429034209412836,
+          0.2788947854806388
+        ],
+        "brier": [
+          0.07863390949210057,
+          0.13386733530284975
+        ],
+        "recall_top10": [
+          0.0,
+          0.48049999999999726
+        ],
+        "precision_top10": [
+          0.0,
+          0.2
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.6980958103171612,
+          0.895245046923879
+        ],
+        "pr_auc": [
+          0.03883322092073589,
+          0.3823964073628803
+        ],
+        "brier": [
+          0.07343784803182993,
+          0.14621705111322408
+        ],
+        "recall_top10": [
+          0.0,
+          0.6
+        ],
+        "precision_top10": [
+          0.0,
+          0.23914574402939376
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 26
+    },
+    "RF": {
+      "roc_auc": 0.6848987626546681,
+      "pr_auc": 0.07920108858500854,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.0389671747526195,
+      "recall_top10": 0.19047619047619047,
+      "precision_top10": 0.07547169811320754,
+      "ci_bank": {
+        "roc_auc": [
+          0.5171964788249399,
+          0.8085323046420535
+        ],
+        "pr_auc": [
+          0.02828289354775477,
+          0.18872530496140194
+        ],
+        "brier": [
+          0.01682597583463397,
+          0.06444997672261338
+        ],
+        "recall_top10": [
+          0.0,
+          0.4
+        ],
+        "precision_top10": [
+          0.0,
+          0.17307692307692307
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.4552199074074074,
+          0.817627522965025
+        ],
+        "pr_auc": [
+          0.0205763537782247,
+          0.20889489579696227
+        ],
+        "brier": [
+          0.011685342053182618,
+          0.07281862750415297
+        ],
+        "recall_top10": [
+          0.0,
+          0.42857142857142855
+        ],
+        "precision_top10": [
+          0.0,
+          0.16666666666666666
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 26
+    },
+    "XGB": {
+      "roc_auc": 0.7529058867641545,
+      "pr_auc": 0.09876168540196881,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.042529284930903154,
+      "recall_top10": 0.38095238095238093,
+      "precision_top10": 0.1509433962264151,
+      "ci_bank": {
+        "roc_auc": [
+          0.5967558266446311,
+          0.8580535984663582
+        ],
+        "pr_auc": [
+          0.040545016681330426,
+          0.19076229346525397
+        ],
+        "brier": [
+          0.022616180784642847,
+          0.06510307940941493
+        ],
+        "recall_top10": [
+          0.15789473684210525,
+          0.5384615384615384
+        ],
+        "precision_top10": [
+          0.03773584905660377,
+          0.23076923076923078
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.4938771554027474,
+          0.8621056386142593
+        ],
+        "pr_auc": [
+          0.03032085223211479,
+          0.20726234516320272
+        ],
+        "brier": [
+          0.018616150608166133,
+          0.0703776490880121
+        ],
+        "recall_top10": [
+          0.14285714285714285,
+          0.5454545454545454
+        ],
+        "precision_top10": [
+          0.021739130434782608,
+          0.25
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 26
+    }
+  },
+  "baselines": {
+    "recurrence_24m": {
+      "roc_auc": 0.5855830521184852,
+      "pr_auc": 0.060770777216901974,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.0945179584120983,
+      "recall_top10": 0.2598639455782313,
+      "precision_top10": 0.10296495956873315,
+      "ci_bank": {
+        "roc_auc": [
+          0.4694616809009145,
+          0.6681606624758221
+        ],
+        "pr_auc": [
+          0.0186207102952913,
+          0.15065649113970098
+        ],
+        "brier": [
+          0.051079528784339356,
+          0.14156583988707397
+        ],
+        "recall_top10": [
+          0.04356193027738752,
+          0.40979844308857566
+        ],
+        "precision_top10": [
+          0.006753314819846317,
+          0.2172238830485661
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.45039930052794547,
+          0.6490746011151795
+        ],
+        "pr_auc": [
+          0.010792987094840242,
+          0.15602762132038223
+        ],
+        "brier": [
+          0.0508678955453149,
+          0.15304913099344017
+        ],
+        "recall_top10": [
+          0.002990938943227914,
+          0.3750996291964374
+        ],
+        "precision_top10": [
+          0.0005018994439649352,
+          0.2431054381341188
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 26
+    },
+    "npl_rank_alone": {
+      "roc_auc": 0.7705286839145107,
+      "pr_auc": 0.14852440290118368,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.3179561717411359,
+      "recall_top10": 0.2857142857142857,
+      "precision_top10": 0.11320754716981132,
+      "ci_bank": {
+        "roc_auc": [
+          0.6706578920570264,
+          0.8643920188985977
+        ],
+        "pr_auc": [
+          0.04234035995474652,
+          0.32391228083998114
+        ],
+        "brier": [
+          0.27022290820313805,
+          0.36840259459635527
+        ],
+        "recall_top10": [
+          0.08333333333333333,
+          0.5384615384615384
+        ],
+        "precision_top10": [
+          0.018867924528301886,
+          0.24
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.6624332836974347,
+          0.8823648205800426
+        ],
+        "pr_auc": [
+          0.03353927846663627,
+          0.35994760266994585
+        ],
+        "brier": [
+          0.23007758810312506,
+          0.42043439326719023
+        ],
+        "recall_top10": [
+          0.08695652173913043,
+          0.6005555555555551
+        ],
+        "precision_top10": [
+          0.017543859649122806,
+          0.28345238095238084
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 26
+    },
+    "lr_raw_levels_11": {
+      "roc_auc": 0.7637795275590551,
+      "pr_auc": 0.09421066719444247,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.12117237154672247,
+      "recall_top10": 0.2857142857142857,
+      "precision_top10": 0.11320754716981132,
+      "ci_bank": {
+        "roc_auc": [
+          0.6347834424388271,
+          0.8868616287592859
+        ],
+        "pr_auc": [
+          0.041840081552139786,
+          0.20377380049729338
+        ],
+        "brier": [
+          0.10048275878003171,
+          0.1467167532275417
+        ],
+        "recall_top10": [
+          0.0,
+          0.5882352941176471
+        ],
+        "precision_top10": [
+          0.0,
+          0.26
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.6261471022517534,
+          0.8948889128529658
+        ],
+        "pr_auc": [
+          0.04099543243074353,
+          0.15935963714772464
+        ],
+        "brier": [
+          0.09774419200098125,
+          0.14164631968920324
+        ],
+        "recall_top10": [
+          0.08333333333333333,
+          0.5714285714285714
+        ],
+        "precision_top10": [
+          0.022198067632850243,
+          0.1896551724137931
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 26,
+      "cv": {
+        "params": {
+          "penalty": "l2",
+          "solver": "liblinear",
+          "C": 0.01
+        },
+        "mean_pr_auc": 0.21226679315424604
+      }
+    }
+  },
+  "sensitivities": {
+    "a_without_sovereign_hhi": {
+      "roc_auc": 0.7311586051743532,
+      "pr_auc": 0.09087693470016053,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.046187119773207684,
+      "recall_top10": 0.23809523809523808,
+      "precision_top10": 0.09433962264150944,
+      "ci_bank": {
+        "roc_auc": [
+          0.6497493720716804,
+          0.7962125672779933
+        ],
+        "pr_auc": [
+          0.03463561489851552,
+          0.20609174054120624
+        ],
+        "brier": [
+          0.027254000285194025,
+          0.06719496270155591
+        ],
+        "recall_top10": [
+          0.07142857142857142,
+          0.3684210526315789
+        ],
+        "precision_top10": [
+          0.018518518518518517,
+          0.2037037037037037
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.6069737404901605,
+          0.8200278790267879
+        ],
+        "pr_auc": [
+          0.024794724655805112,
+          0.1842254089221047
+        ],
+        "brier": [
+          0.023124446327916444,
+          0.0733565407269205
+        ],
+        "recall_top10": [
+          0.0,
+          0.32148617511520733
+        ],
+        "precision_top10": [
+          0.0,
+          0.1968852459016392
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 26,
+      "cv_mean_pr_auc": 0.22540090685232128,
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 1.0,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1
+      },
+      "n_train_rows": 1375,
+      "n_train_events": 64
+    },
+    "b_plus_rwa_density_rz": {
+      "roc_auc": 0.7760592425946757,
+      "pr_auc": 0.11987935056480895,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.039777757908498135,
+      "recall_top10": 0.2857142857142857,
+      "precision_top10": 0.11320754716981132,
+      "ci_bank": {
+        "roc_auc": [
+          0.6562938099155742,
+          0.8716864437877822
+        ],
+        "pr_auc": [
+          0.03546434317895211,
+          0.31750329291044427
+        ],
+        "brier": [
+          0.019560460852725583,
+          0.06192745225820835
+        ],
+        "recall_top10": [
+          0.0,
+          0.5217391304347826
+        ],
+        "precision_top10": [
+          0.0,
+          0.2545454545454545
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.610139903319977,
+          0.8588347173972493
+        ],
+        "pr_auc": [
+          0.02555231950016106,
+          0.30864684851923313
+        ],
+        "brier": [
+          0.016547860377789148,
+          0.06641934028280763
+        ],
+        "recall_top10": [
+          0.0,
+          0.44
+        ],
+        "precision_top10": [
+          0.0,
+          0.2540149393090569
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 26,
+      "cv_mean_pr_auc": 0.21345645654201428,
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.01,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1
+      },
+      "n_train_rows": 1375,
+      "n_train_events": 64
+    },
+    "c_without_HSH_episode_2015_12": {
+      "roc_auc": 0.7676227971503562,
+      "pr_auc": 0.10158281868124523,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.0399844322941819,
+      "recall_top10": 0.23809523809523808,
+      "precision_top10": 0.09433962264150944,
+      "ci_bank": {
+        "roc_auc": [
+          0.622529601327656,
+          0.8664778300275239
+        ],
+        "pr_auc": [
+          0.038976352672976944,
+          0.21405249569814094
+        ],
+        "brier": [
+          0.019412020946304877,
+          0.06352004805557032
+        ],
+        "recall_top10": [
+          0.1,
+          0.42857142857142855
+        ],
+        "precision_top10": [
+          0.018867924528301886,
+          0.20754716981132076
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.5403019781144782,
+          0.8640868062102633
+        ],
+        "pr_auc": [
+          0.029086683542086135,
+          0.20812854173138975
+        ],
+        "brier": [
+          0.015295202087656912,
+          0.06994777935141416
+        ],
+        "recall_top10": [
+          0.12475000000000001,
+          0.4444444444444444
+        ],
+        "precision_top10": [
+          0.019980392156862748,
+          0.21052631578947367
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 26,
+      "cv_mean_pr_auc": 0.22147689821397915,
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.01,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1
+      },
+      "rows_set_to_unknown": 1,
+      "train_events": 63,
+      "hsh_units": [
+        "hsh_hamburg_commercial_bank"
+      ],
+      "episodes_found": 1
+    },
+    "d_lr_country_dummies": {
+      "roc_auc": 0.750843644544432,
+      "pr_auc": 0.08504044459306702,
+      "base_rate": 0.03969754253308128,
+      "brier": 0.10421712566560226,
+      "recall_top10": 0.19047619047619047,
+      "precision_top10": 0.07547169811320754,
+      "ci_bank": {
+        "roc_auc": [
+          0.6349190476190476,
+          0.8502539290332919
+        ],
+        "pr_auc": [
+          0.032751750284576754,
+          0.1931087077906295
+        ],
+        "brier": [
+          0.071254485702657,
+          0.13896210462607156
+        ],
+        "recall_top10": [
+          0.0,
+          0.4287267080745333
+        ],
+        "precision_top10": [
+          0.0,
+          0.19230769230769232
+        ]
+      },
+      "ci_country": {
+        "roc_auc": [
+          0.5725009466890579,
+          0.873515258481083
+        ],
+        "pr_auc": [
+          0.022251580254700205,
+          0.26113233277882764
+        ],
+        "brier": [
+          0.06079610023401899,
+          0.156495178858982
+        ],
+        "recall_top10": [
+          0.0,
+          0.5454545454545454
+        ],
+        "precision_top10": [
+          0.0,
+          0.2222222222222222
+        ]
+      },
+      "n_rows": 529,
+      "n_events": 21,
+      "n_banks": 117,
+      "n_countries": 27,
+      "cv_mean_pr_auc": 0.2105837789605683,
+      "params": {
+        "penalty": "l1",
+        "solver": "liblinear",
+        "C": 0.1
+      },
+      "n_train_rows": 1375,
+      "n_train_events": 64,
+      "reference_lr_without_dummies": {
+        "roc_auc": 0.7976190476190476,
+        "pr_auc": 0.11237961900732127,
+        "base_rate": 0.03969754253308128,
+        "brier": 0.10519485778162084,
+        "recall_top10": 0.19047619047619047,
+        "precision_top10": 0.07547169811320754,
+        "ci_bank": {
+          "roc_auc": [
+            0.7203665530039575,
+            0.8710368389780154
+          ],
+          "pr_auc": [
+            0.047429034209412836,
+            0.2788947854806388
+          ],
+          "brier": [
+            0.07863390949210057,
+            0.13386733530284975
+          ],
+          "recall_top10": [
+            0.0,
+            0.48049999999999726
+          ],
+          "precision_top10": [
+            0.0,
+            0.2
+          ]
+        },
+        "ci_country": {
+          "roc_auc": [
+            0.6980958103171612,
+            0.895245046923879
+          ],
+          "pr_auc": [
+            0.03883322092073589,
+            0.3823964073628803
+          ],
+          "brier": [
+            0.07343784803182993,
+            0.14621705111322408
+          ],
+          "recall_top10": [
+            0.0,
+            0.6
+          ],
+          "precision_top10": [
+            0.0,
+            0.23914574402939376
+          ]
+        },
+        "n_rows": 529,
+        "n_events": 21,
+        "n_banks": 117,
+        "n_countries": 26
+      }
+    }
+  },
+  "known_cases": [
+    {
+      "case": "Monte dei Paschi",
+      "date": "2017-06-30",
+      "what": "precautionary recapitalisation",
+      "unit": "81",
+      "name": "Banca Monte dei Paschi di Siena S.p.A.",
+      "rows_in_window": 5,
+      "rows_scored": 3,
+      "status": "alert",
+      "first_alert": "2016-12-31",
+      "lead_months_reference": 6,
+      "published": "2017-12-01",
+      "lead_months_publication": -6,
+      "score_source": "out-of-fold (CV)"
+    },
+    {
+      "case": "Banco Popular",
+      "date": "2017-06-07",
+      "what": "resolution, sold to Santander",
+      "unit": "51",
+      "name": "Banco Popular Espa\u00f1ol SA",
+      "rows_in_window": 3,
+      "rows_scored": 0,
+      "status": "no scored row in the 24 months before"
+    },
+    {
+      "case": "Veneto Banca",
+      "date": "2017-06-25",
+      "what": "liquidation",
+      "unit": "43",
+      "name": "Veneto Banca SCpA",
+      "rows_in_window": 3,
+      "rows_scored": 1,
+      "status": "alert",
+      "first_alert": "2016-06-30",
+      "lead_months_reference": 12,
+      "published": "2016-12-01",
+      "lead_months_publication": 6,
+      "score_source": "out-of-fold (CV)"
+    },
+    {
+      "case": "Popolare di Vicenza",
+      "date": "2017-06-25",
+      "what": "liquidation",
+      "unit": "103",
+      "name": "Banca Popolare di Vicenza SCpA",
+      "rows_in_window": 3,
+      "rows_scored": 1,
+      "status": "alert",
+      "first_alert": "2016-06-30",
+      "lead_months_reference": 12,
+      "published": "2016-12-01",
+      "lead_months_publication": 6,
+      "score_source": "out-of-fold (CV)"
+    },
+    {
+      "case": "Carige",
+      "date": "2019-01-02",
+      "what": "temporary administration",
+      "unit": "76",
+      "name": "Banca Carige SpA - Cassa di Risparmio di Genova e Imperia",
+      "rows_in_window": 3,
+      "rows_scored": 3,
+      "status": "alert",
+      "first_alert": "2017-06-30",
+      "lead_months_reference": 19,
+      "published": "2017-12-01",
+      "lead_months_publication": 13,
+      "score_source": "out-of-fold (CV)"
+    },
+    {
+      "case": "Norddeutsche Landesbank",
+      "date": "2019-12-31",
+      "what": "recapitalisation",
+      "unit": "73",
+      "name": "Norddeutsche Landesbank - Girozentrale -",
+      "rows_in_window": 5,
+      "rows_scored": 5,
+      "status": "no alert"
+    },
+    {
+      "case": "Caixa Geral",
+      "date": "2017-03-31",
+      "what": "state recapitalisation",
+      "unit": "101",
+      "name": "Caixa Geral de Dep\u00f3sitos, S.A.",
+      "rows_in_window": 4,
+      "rows_scored": 2,
+      "status": "alert",
+      "first_alert": "2016-06-30",
+      "lead_months_reference": 9,
+      "published": "2016-12-01",
+      "lead_months_publication": 3,
+      "score_source": "out-of-fold (CV)"
+    },
+    {
+      "case": "Sberbank Europe",
+      "date": "2022-02-28",
+      "what": "failing or likely to fail",
+      "unit": "116",
+      "name": "Sberbank Europe AG",
+      "rows_in_window": 3,
+      "rows_scored": 2,
+      "status": "no alert"
+    },
+    {
+      "case": "HSH",
+      "date": "2018-11-28",
+      "what": "sale after state aid",
+      "unit": "hsh_hamburg_commercial_bank",
+      "name": "Hamburg Commercial Bank AG",
+      "rows_in_window": 4,
+      "rows_scored": 4,
+      "status": "alert",
+      "first_alert": "2017-06-30",
+      "lead_months_reference": 17,
+      "published": "2017-12-01",
+      "lead_months_publication": 11,
+      "score_source": "out-of-fold (CV)"
+    },
+    {
+      "case": "Banco Mare Nostrum",
+      "date": "2017-12-29",
+      "what": "merger into state-owned Bankia",
+      "unit": "39",
+      "name": "Banco Mare Nostrum",
+      "rows_in_window": 4,
+      "rows_scored": 3,
+      "status": "alert",
+      "first_alert": "2016-12-31",
+      "lead_months_reference": 12,
+      "published": "2017-12-01",
+      "lead_months_publication": 0,
+      "score_source": "out-of-fold (CV)"
+    },
+    {
+      "case": "Novo Banco",
+      "date": "2017-10-18",
+      "what": "sale with contingent capital",
+      "unit": "novo_banco_to_lsf_nani",
+      "name": "LSF NANI INVESTMENTS S.A R.L.",
+      "rows_in_window": 4,
+      "rows_scored": 3,
+      "status": "alert",
+      "first_alert": "2016-06-30",
+      "lead_months_reference": 16,
+      "published": "2016-12-01",
+      "lead_months_publication": 10,
+      "score_source": "out-of-fold (CV)"
+    },
+    {
+      "case": "ABLV",
+      "date": "2018-02-23",
+      "what": "failing or likely to fail",
+      "unit": "34",
+      "name": "ABLV Bank",
+      "rows_in_window": 3,
+      "rows_scored": 1,
+      "status": "no alert"
+    },
+    {
+      "case": "Etruria",
+      "date": "2015-11-22",
+      "what": "resolution",
+      "unit": null,
+      "status": "not in panel"
+    },
+    {
+      "case": "Banca Marche",
+      "date": "2015-11-22",
+      "what": "resolution",
+      "unit": null,
+      "status": "not in panel"
+    },
+    {
+      "case": "Piraeus",
+      "date": "2015-12-31",
+      "what": "recapitalisation",
+      "unit": "134",
+      "name": "Piraeus Financial Holdings",
+      "rows_in_window": 1,
+      "rows_scored": 0,
+      "status": "no scored row in the 24 months before"
+    },
+    {
+      "case": "National Bank of Greece",
+      "date": "2015-12-31",
+      "what": "recapitalisation",
+      "unit": "123",
+      "name": "National Bank of Greece, S.A.",
+      "rows_in_window": 1,
+      "rows_scored": 0,
+      "status": "no scored row in the 24 months before"
+    },
+    {
+      "case": "Alpha",
+      "date": "2015-12-31",
+      "what": "recapitalisation",
+      "unit": "alpha_services_to_alpha_bank",
+      "name": "Alpha Bank S.A.",
+      "rows_in_window": 1,
+      "rows_scored": 0,
+      "status": "no scored row in the 24 months before"
+    },
+    {
+      "case": "Eurobank",
+      "date": "2015-12-31",
+      "what": "recapitalisation",
+      "unit": "133",
+      "name": "Eurobank Ergasias Services and Holdings S.A.",
+      "rows_in_window": 1,
+      "rows_scored": 0,
+      "status": "no scored row in the 24 months before"
+    },
+    {
+      "case": "Popolare di Bari",
+      "date": "2019-12-31",
+      "what": "temporary administration",
+      "unit": null,
+      "status": "not in panel"
+    }
+  ],
+  "known_cases_note": "alert = score in the top 10% of the rows scored in that period; scores are out-of-fold (CV) up to 2020, final model from 2021; labelled training rows only before 2021; 2014-2015 and unlabelled rows are not scored out of sample",
+  "checks": {
+    "features": [
+      {
+        "period": "2016-12-31",
+        "compared": 819,
+        "differences": 0
+      },
+      {
+        "period": "2019-06-30",
+        "compared": 840,
+        "differences": 0
+      },
+      {
+        "period": "2020-12-31",
+        "compared": 756,
+        "differences": 0
+      },
+      {
+        "period": "2022-12-31",
+        "compared": 798,
+        "differences": 0
+      },
+      {
+        "period": "2024-06-30",
+        "compared": 812,
+        "differences": 0
+      }
+    ],
+    "labels": [
+      {
+        "period": "2014-12-31",
+        "rows": 100,
+        "differences": 0
+      },
+      {
+        "period": "2015-06-30",
+        "rows": 100,
+        "differences": 0
+      },
+      {
+        "period": "2015-12-31",
+        "rows": 119,
+        "differences": 0
+      },
+      {
+        "period": "2016-06-30",
+        "rows": 119,
+        "differences": 0
+      },
+      {
+        "period": "2016-12-31",
+        "rows": 120,
+        "differences": 0
+      },
+      {
+        "period": "2017-06-30",
+        "rows": 120,
+        "differences": 0
+      },
+      {
+        "period": "2017-12-31",
+        "rows": 118,
+        "differences": 0
+      },
+      {
+        "period": "2018-06-30",
+        "rows": 118,
+        "differences": 0
+      },
+      {
+        "period": "2018-12-31",
+        "rows": 117,
+        "differences": 0
+      },
+      {
+        "period": "2019-06-30",
+        "rows": 120,
+        "differences": 0
+      },
+      {
+        "period": "2019-12-31",
+        "rows": 117,
+        "differences": 0
+      },
+      {
+        "period": "2020-06-30",
+        "rows": 125,
+        "differences": 0
+      },
+      {
+        "period": "2020-12-31",
+        "rows": 108,
+        "differences": 0
+      },
+      {
+        "period": "2021-06-30",
+        "rows": 112,
+        "differences": 0
+      },
+      {
+        "period": "2021-12-31",
+        "rows": 105,
+        "differences": 0
+      },
+      {
+        "period": "2022-06-30",
+        "rows": 115,
+        "differences": 0
+      },
+      {
+        "period": "2022-12-31",
+        "rows": 114,
+        "differences": 0
+      },
+      {
+        "period": "2023-06-30",
+        "rows": 116,
+        "differences": 0
+      },
+      {
+        "period": "2023-12-31",
+        "rows": 113,
+        "differences": 0
+      },
+      {
+        "period": "2024-06-30",
+        "rows": 116,
+        "differences": 0
+      }
+    ],
+    "feature_differences": 0,
+    "label_input_differences": 0
+  }
+}
