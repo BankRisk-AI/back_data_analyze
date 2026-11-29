@@ -26,9 +26,19 @@ decision maker. Where the reports only show training numbers but the analysis wa
 | 14 | Models and search spaces | LR, RF, XGB, T3 space `table35` | `app/modules/eba_ml/application/models.py` | No |
 | 15 | Sensitivities | a) no sovereign_hhi:raw, b) + rwa_density:rz, c) no HSH episode 2015-12, d) LR with country dummies | task T-7 step 5; R §7, §8 | a)-b) b chosen from R §8 (training evidence); c) motivated by R §3/§4 episode lists; none of them influences the selected model |
 
-## H3 definition (T-7c)
+## H1a, H3, H5 as chapter 3 defines them (T-7e)
 
-Chapter 3 defines H3 on trend variables = loan growth (quarterly/annual) and the change in the NPL ratio (Table 3.4), same algorithm and hyperparameters on levels vs levels + trend, criterion ROC-AUC increase with Wilcoxon on CV folds p < 0.05. T-7 uses trend = `loan_growth_yoy:raw` (A = 6 features, B = 7). Source: chapter 3 Table 3.4 (as quoted in the T-7c task); no test data in the choice. The T3 implementation (`scripts/hypotheses/h3.py`) deviates from chapter 3 (loan growth as level, rank columns as trend, PR-AUC instead of ROC-AUC, levels-only re-searched): **implementation deviates from the chapter 3 definition**; the T3 verdict is not rerun or changed. See `docs/audit/T-7_results.md`.
+Authoritative text (quoted by the owner; not in the repository): Table 3.2 H1a: paired bank-cluster bootstrap on pooled out-of-time predictions, fold-wise Wilcoxon complementary, supported if 95% CI of dPR-AUC > 0 and dROC-AUC >= 0.03 for at least one ensemble; H3: levels vs levels + trends, same algorithm and tuning budget, paired bootstrap + fold-wise Wilcoxon, supported if 95% CI of dPR-AUC > 0; H5: grouped mean |SHAP| per family, supported if Capital and Earnings are the top two; section 3.6: H5 on test-period predictions of the winning model; Table 3.6 families (loan growth = Asset quality (trend), Liquidity = lcr). T-7 choices: trend = `loan_growth_yoy:raw`; H1a was already computed on pooled out-of-time CV predictions (verdict unchanged with the dROC >= 0.03 condition added); H3 on pooled CV dPR-AUC with an own search for A; H5 with Table 3.6 families, Liquidity empty. No test data in these choices; test-period differences are reported separately. Code `scripts/ml/t7/chapter3.py`; the T-7c (ROC-AUC) H3 and the T-7d (Growth family) H5 are superseded and kept in `hypotheses.json`.
+
+**Implementation of T3 deviates from the chapter 3 definition** (T3 verdicts not rerun): (1) loan growth treated as level in H3; (2) `_rank` columns treated as trend in H3; (3) NPL change as 12-month change (semiannual adaptation); (4) H5 on out-of-fold rows, not test-period predictions; (5) H5 with a separate Growth family. Not deviations: PR-AUC for H3 and the same tuning budget. Observation: `scripts/hypotheses/h1a.py` computes dPR and dROC but encodes no verdict rule; T3's H1a dROC (RF -0.021, XGB -0.029) is below 0.03, so the added condition would not change the T3 verdict.
+
+## H5 criterion note (T-7d)
+
+Publication-aligned evaluation uses `validity.published` (approximate 1 December of the edition year) and no new model; the plausibility sensitivity uses `validity.PLAUSIBILITY` and a refit with the same hyperparameters. Code `scripts/ml/t7/extras_d.py`. These use test rows for description only and change no earlier choice.
+
+## AUDIT-ML (CV audit and SHAP completion)
+
+Findings (details and code references in `docs/audit/T-7_results.md`): CV has an embargo/gap year by construction (training years <= validation year - 2; 0 training windows reach the validation year), validation banks are excluded from training in the same fold, search and selection share the folds (no nesting: the CV score of the selected configuration is optimistic), Holm is applied to H1a. No change to the CV, the selected model or any verdict. SHAP additions use the final model on test rows (beeswarm) and out-of-fold fold models (case waterfalls, family stability); they influence no choice. Code `scripts/ml/t7/audit_shap.py`.
 
 ## Consequences
 

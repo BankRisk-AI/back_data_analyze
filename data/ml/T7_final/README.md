@@ -7,6 +7,8 @@ Not registered in the production registry. Results and limits: `docs/audit/T-7_r
 | file | content |
 |---|---|
 | `model.joblib` | the selected model (XGB; see `model_card.json`), sklearn/xgboost object, `predict_proba` on the 7 features |
+| `shap_families.png`, `shap_background.csv` | H5 figure; the 100 training rows used as background by the LR LinearExplainer |
+| `shap_beeswarm.png`, `shap_case_*.png` | SHAP beeswarm (test rows) and waterfalls of the first alert of Monte dei Paschi, Veneto Banca, HSH, Novo Banco (out-of-fold scores) |
 | `model_card.json` | design, features, label spec, hyperparameters, CV scores, test metrics with CIs, config sha256, git HEAD, panel hash |
 | `dataset.csv`, `manifest.json` | 2,099 labelled rows (economic bank x June/December), split, CV group, label parts, 7 features + the 11 raw levels; manifest has the sha256, counts and provenance |
 | `results.json` | all candidates, baselines, sensitivities, known cases, checks: numbers only |
