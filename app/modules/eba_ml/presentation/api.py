@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Body, Query
+from fastapi import APIRouter, Body, Depends, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.api import problem_responses
+from app.core.exceptions import InvalidParameter
+from app.modules.auth.public import AuthUser, audited, require_admin, require_user
 from app.modules.eba_ml.application import service
 
 TAG = "ml"
@@ -115,7 +117,7 @@ class DeleteRequest(BaseModel):
 
 
 def build_router(schema: str | None = None):
-    router = APIRouter(prefix="/api/ml", tags=[TAG])
+    router = APIRouter(prefix="/api/ml", tags=[TAG], dependencies=[Depends(require_user)])
 
     @router.get("/options", operation_id="get_ml_options", summary="ML options",
                 response_model=MLOptions)
@@ -127,8 +129,12 @@ def build_router(schema: str | None = None):
         return service.list_rows("ml_dataset", page, page_size)
 
     @router.post("/datasets", operation_id="create_ml_dataset", summary="Create ML dataset",
-                 responses=problem_responses(422))
-    def create_dataset(payload: DatasetRequest): return service.create_dataset(payload.model_dump())
+                 responses=problem_responses(401, 403, 422), dependencies=[Depends(require_admin)])
+    def create_dataset(payload: DatasetRequest, request: Request, admin: AuthUser = Depends(require_admin)):
+        with audited(request, admin, "ml.create_dataset", "ml_dataset") as box:
+            out = service.create_dataset(payload.model_dump())
+            box.entity_id = out.get("dataset_id")
+            return out
 
     @router.get("/datasets/{dataset_id}", operation_id="get_ml_dataset", summary="Get ML dataset",
                  response_model=DatasetRow, responses=problem_responses(404))
@@ -140,16 +146,25 @@ def build_router(schema: str | None = None):
         return service.list_rows("ml_experiment", page, page_size)
 
     @router.post("/experiments", operation_id="create_ml_experiment", summary="Create ML experiment",
-                 responses=problem_responses(422))
-    def create_experiment(payload: ExperimentRequest): return service.create_experiment(payload.model_dump())
+                 responses=problem_responses(401, 403, 409, 422), dependencies=[Depends(require_admin)])
+    def create_experiment(payload: ExperimentRequest, request: Request, admin: AuthUser = Depends(require_admin)):
+        """Enqueues the training job (one at a time; 409 `training-in-progress` otherwise). The model it produces is a candidate,
+        never the champion: promotion is a separate admin action."""
+        with audited(request, admin, "ml.train", "ml_experiment") as box:
+            out = service.create_experiment(payload.model_dump(), created_by=admin.id)
+            box.entity_id = out.get("experiment_id")
+            box.detail["job_id"] = out.get("job_id")
+            return out
 
     @router.get("/experiments/{experiment_id}", operation_id="get_ml_experiment", summary="Get ML experiment",
                  response_model=ExperimentRow, responses=problem_responses(404))
     def experiment(experiment_id: int): return service.get_row("ml_experiment", "experiment_id", experiment_id)
 
     @router.post("/experiments/{experiment_id}/cancel", operation_id="cancel_ml_experiment", summary="Cancel ML experiment",
-                 responses=problem_responses(404, 400))
-    def cancel(experiment_id: int): return service.cancel_experiment(experiment_id)
+                 responses=problem_responses(401, 403, 404, 400), dependencies=[Depends(require_admin)])
+    def cancel(experiment_id: int, request: Request, admin: AuthUser = Depends(require_admin)):
+        with audited(request, admin, "ml.cancel_experiment", "ml_experiment", experiment_id):
+            return service.cancel_experiment(experiment_id)
 
     @router.get("/models", operation_id="list_ml_models", summary="List ML models",
                 response_model=PagedModels)
@@ -167,18 +182,27 @@ def build_router(schema: str | None = None):
     def model(model_id: int): return service.get_row("ml_model", "model_id", model_id)
 
     @router.post("/models/{model_id}/champion", operation_id="promote_ml_model", summary="Promote ML champion",
-                 responses=problem_responses(404, 400))
-    def champion(model_id: int): return service.promote_model(model_id)
+                 responses=problem_responses(401, 403, 404, 400), dependencies=[Depends(require_admin)])
+    def champion(model_id: int, request: Request, admin: AuthUser = Depends(require_admin)):
+        with audited(request, admin, "ml.promote_model", "ml_model", model_id):
+            return service.promote_model(model_id)
 
     @router.post("/models/{model_id}/archive", operation_id="archive_ml_model", summary="Archive ML model",
-                 responses=problem_responses(404, 409))
-    def archive(model_id: int): return service.archive_model(model_id)
+                 responses=problem_responses(401, 403, 404, 409, 422), dependencies=[Depends(require_admin)])
+    def archive(model_id: int, request: Request, admin: AuthUser = Depends(require_admin),
+                confirm: int = Query(..., description="Must equal the model id: exact confirmation")):
+        if confirm != model_id:
+            raise InvalidParameter("confirm must equal the model id")
+        with audited(request, admin, "ml.archive_model", "ml_model", model_id):
+            return service.archive_model(model_id)
 
     @router.delete("/models/{model_id}", operation_id="delete_ml_model", summary="Delete ML model",
-                   responses=problem_responses(404, 409, 422))
-    def delete(model_id: int, payload: DeleteRequest):
-        service.hard_delete_model(model_id, payload.model_name)
-        return {"model_id": model_id, "status": "deleted"}
+                   responses=problem_responses(401, 403, 404, 409, 422), dependencies=[Depends(require_admin)])
+    def delete(model_id: int, payload: DeleteRequest, request: Request, admin: AuthUser = Depends(require_admin)):
+        """Admin only; the exact model name is the confirmation; protected and champion models are refused; audited."""
+        with audited(request, admin, "ml.delete_model", "ml_model", model_id):
+            service.hard_delete_model(model_id, payload.model_name)
+            return {"model_id": model_id, "status": "deleted"}
 
     @router.get("/predictions", operation_id="list_ml_predictions", summary="List ML predictions",
                 response_model=PagedPredictions)

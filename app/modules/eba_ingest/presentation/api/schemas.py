@@ -65,7 +65,7 @@ class ImportSummary(BaseModel):
 class IngestConfig(BaseModel):
     max_upload_mb: float = Field(description="Largest accepted file, in MB", examples=[170.0])
     accepted_extensions: list[str] = Field(examples=[[".csv", ".xlsx"]])
-    authentication: bool = Field(default=False, description="False until the application has users")
+    authentication: bool = Field(default=True, description="True: every route except login, refresh, logout and /api/health needs a logged-in user")
 
 
 class DroppedStaging(BaseModel):

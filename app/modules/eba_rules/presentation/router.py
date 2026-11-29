@@ -15,9 +15,10 @@ from app.modules.eba_rules.presentation.schemas import (
 TAG = "public-analysis"   # tag of the published API contract (docs/openapi.yaml); the module adds no tag of its own
 
 
-def build_router(schema: str | None = None) -> APIRouter:
+def build_router(schema: str | None = None, guard: list | None = None) -> APIRouter:
+    """`guard`: the authentication dependencies of the application (passed by the composition root; this module imports no other module)."""
     schema = schema or get_schema()
-    router = APIRouter(prefix="/api/public", tags=[TAG])
+    router = APIRouter(prefix="/api/public", tags=[TAG], dependencies=guard or [])
 
     @router.get("/alerts/profiles", response_model=list[AlertProfile],
                 operation_id="list_alert_profiles", summary="List evaluated alert profiles")

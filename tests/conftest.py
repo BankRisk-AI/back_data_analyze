@@ -15,6 +15,8 @@ import pytest
 
 UNREACHABLE_DATABASE_URL = "postgresql://invalid-host/no-test-database"
 os.environ["DATABASE_URL"] = UNREACHABLE_DATABASE_URL
+os.environ["JWT_SECRET"] = "test-only-jwt-secret-not-for-production-use-0123456789"     # >= 32 bytes; the real one comes from .env
+os.environ["EBA_COOKIE_SECURE"] = "false"                                                                       # TestClient talks http
 
 
 def pytest_configure(config):

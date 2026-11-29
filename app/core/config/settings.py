@@ -50,3 +50,8 @@ def get_ui_dir() -> str | None:
 def get_cors_origins() -> list[str]:
     """Comma-separated origins allowed to call the API from a browser (empty: same origin only)."""
     return [o.strip() for o in os.getenv("EBA_CORS_ORIGINS", "").split(",") if o.strip()]
+
+
+def get_enable_docs() -> bool:
+    """/docs, /redoc and /openapi.json are off unless EBA_ENABLE_DOCS=1; when on they require a logged-in user."""
+    return os.getenv("EBA_ENABLE_DOCS", "").strip().lower() in ("1", "true", "yes", "on")

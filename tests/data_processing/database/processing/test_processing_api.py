@@ -12,7 +12,7 @@ AGG = ["XXXXXXXXXXXXXXXXXXXX,OT,202003,I1,Item one,0,5,"]
 
 @pytest.fixture()
 def client(db):
-    return TestClient(create_app(schema=db.schema, storage_dir=db.storage, max_bytes=2_000_000))
+    return TestClient(create_app(schema=db.schema, storage_dir=db.storage, max_bytes=2_000_000), headers=db.bearer())
 
 
 @pytest.fixture()
@@ -83,7 +83,7 @@ def test_histogram_and_scatter_endpoints(client, staged):
 
 def test_a_dropped_staging_gives_404_everywhere_never_500(client, staged):
     imp, fid = staged
-    assert client.delete(f"/api/imports/{imp}/staging").json() == {"dropped": 1}
+    assert client.delete(f"/api/imports/{imp}/staging", params={"confirm": imp}).json() == {"dropped": 1}
     assert client.get(f"/api/imports/{imp}/datasets").json() == []
     for path, params in [("", {}), ("/preview", {}), ("/items", {}), ("/profile", {}), ("/nulls", {}), ("/histogram", {"item": "I1"}),
                          ("/scatter", {"x_item": "I1", "y_item": "I2", "x_period": "202003", "y_period": "202003"})]:
@@ -103,7 +103,7 @@ def test_a_slow_query_becomes_a_504_problem(client, staged, monkeypatch):
 def test_unexpected_errors_do_not_leak_details(db, staged, monkeypatch):
     import app.modules.eba_processing.infrastructure.sql_analytics as infra
     monkeypatch.setattr(infra, "profile", lambda *a, **k: 1 / 0)
-    r = TestClient(create_app(schema=db.schema, storage_dir=db.storage), raise_server_exceptions=False).get(f"/api/datasets/{staged[1]}/profile")
+    r = TestClient(create_app(schema=db.schema, storage_dir=db.storage), raise_server_exceptions=False, headers=db.bearer()).get(f"/api/datasets/{staged[1]}/profile")
     body = problem(r, 500, "internal-error")
     assert "division" not in r.text and "ZeroDivision" not in r.text and "server log" in body["detail"]
 
@@ -115,13 +115,14 @@ def test_request_id_is_returned_and_echoed(client):
 
 # ----------------------------------------------------------------------------------- system endpoints
 def test_health_reports_database_queue_and_a_missing_worker(client, db):
-    h = client.get("/api/health").json()
-    assert h["status"] == "ok" and h["database"] is True and h["modules"] == ["eba_ingest", "eba_processing", "eba_public_analysis", "eba_rules", "eba_ml"] and h["queue"]["pending"] == 0 and h["worker_hint"] is None
+    assert client.get("/api/health").json() == {"status": "ok"}                      # public: status only
+    h = client.get("/api/health/details").json()
+    assert h["status"] == "ok" and h["database"] is True and h["modules"] == ["auth", "eba_ingest", "eba_processing", "eba_public_analysis", "eba_rules", "eba_ml"] and h["queue"]["pending"] == 0 and h["worker_hint"] is None
     imp, _ = stage(db, banks(3))
     db.cur.execute("INSERT INTO job(import_id, kind, status) VALUES (%s, 'validate_data', 'pending')", (imp,))
-    assert client.get("/api/health").json()["worker_hint"] is None                     # waiting for a few seconds is normal
+    assert client.get("/api/health/details").json()["worker_hint"] is None                     # waiting for a few seconds is normal
     db.cur.execute("UPDATE job SET created_at = now() - interval '2 minutes' WHERE status = 'pending'")
-    h = client.get("/api/health").json()
+    h = client.get("/api/health/details").json()
     assert h["status"] == "degraded" and "start the worker" in h["worker_hint"] and h["queue"]["pending"] == 1 and h["queue"]["oldest_pending_seconds"] > 100
 
 

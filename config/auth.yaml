@@ -1,0 +1,20 @@
+# Authentication settings (STAGE-6). Secrets are not here: JWT_SECRET comes from .env.
+issuer: eba-analyst
+audience: eba-analyst-api
+access_ttl_minutes: 15
+refresh_ttl_hours: 8
+lockout:
+  max_failed: 5            # failed logins per username
+  minutes: 15              # lock duration
+password:
+  min_length: 12
+  max_length: 128
+argon2:                    # argon2id parameters (RFC 9106 second recommended option, memory in KiB)
+  memory_kib: 65536
+  time_cost: 3
+  parallelism: 2
+cookies:
+  access: eba_access
+  refresh: eba_refresh
+  csrf: eba_csrf
+  refresh_path: /api/auth    # the refresh cookie is only sent to the auth endpoints

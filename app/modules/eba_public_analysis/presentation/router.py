@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from typing import Annotated, Literal
-from fastapi import APIRouter, Path, Query
+from fastapi import APIRouter, Depends, Path, Query
+
+from app.modules.auth.public import require_user
 
 from app.core.api import problem_responses
 from app.core.config import get_schema
@@ -21,7 +23,7 @@ AggregateFunction = Literal["sum", "avg", "min", "max", "count"]
 
 def build_router(schema: str | None = None) -> APIRouter:
     schema = schema or get_schema()
-    router = APIRouter(prefix="/api/public", tags=[TAG])
+    router = APIRouter(prefix="/api/public", tags=[TAG], dependencies=[Depends(require_user)])
 
     @router.get("/periods", response_model=list[PublicPeriod], operation_id="list_public_analysis_periods",
                 summary="List active public periods")

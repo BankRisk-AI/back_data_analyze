@@ -66,4 +66,6 @@ class ArtifactStore:
         raise ValueError(f"unsupported model artifact format: {format_name}")
 
     def remove(self, sha256: str) -> None:
+        from app.core.protected import assert_deletable
+        assert_deletable(self._directory(sha256))
         shutil.rmtree(self._directory(sha256))

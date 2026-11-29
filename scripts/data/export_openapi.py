@@ -13,6 +13,8 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Export the OpenAPI document")
     p.add_argument("--out", help="file to write (.yaml or .json); default: standard output")
     a = p.parse_args(argv)
+    import os
+    os.environ.setdefault("JWT_SECRET", "openapi-export-only-secret-not-used-for-signing")      # the description needs no real secret
     from app.main import create_app
     doc = create_app(schema="public").openapi()
     if a.out and a.out.endswith((".yaml", ".yml")):

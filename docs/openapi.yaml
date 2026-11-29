@@ -7,13 +7,332 @@ info:
     are jobs processed by `python -m app.worker`.'
   version: '0.2'
 paths:
+  /api/auth/login:
+    post:
+      tags:
+      - auth
+      summary: 'Log in (browser): tokens in HttpOnly cookies'
+      operationId: auth_login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionOut'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: &id001
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+  /api/auth/token:
+    post:
+      tags:
+      - auth
+      summary: 'Log in (API client): tokens in the body'
+      operationId: auth_token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenPair'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+  /api/auth/refresh:
+    post:
+      tags:
+      - auth
+      summary: Rotate the refresh cookie (browser)
+      operationId: auth_refresh
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionOut'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+  /api/auth/token/refresh:
+    post:
+      tags:
+      - auth
+      summary: Rotate a refresh token (API client)
+      operationId: auth_token_refresh
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshBody'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenPair'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+  /api/auth/logout:
+    post:
+      tags:
+      - auth
+      summary: End the login session (revokes the refresh-token family)
+      operationId: auth_logout
+      requestBody:
+        content:
+          application/json:
+            schema:
+              anyOf:
+              - $ref: '#/components/schemas/LogoutBody'
+              - type: 'null'
+              title: Body
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Auth Logout
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+  /api/auth/me:
+    get:
+      tags:
+      - auth
+      summary: The current user and role
+      operationId: auth_me
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+  /api/admin/users:
+    get:
+      tags:
+      - admin
+      summary: All users
+      operationId: admin_list_users
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/ManagedUser'
+                type: array
+                title: Response Admin List Users
+    post:
+      tags:
+      - admin
+      summary: Create a user
+      operationId: admin_create_user
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewUser'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagedUser'
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+  /api/admin/users/{user_id}:
+    patch:
+      tags:
+      - admin
+      summary: Change role or disable/enable a user
+      operationId: admin_update_user
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserChange'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagedUser'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema: *id001
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+  /api/admin/users/{user_id}/password:
+    post:
+      tags:
+      - admin
+      summary: Set a new password for a user
+      operationId: admin_reset_password
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordReset'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagedUser'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+  /api/admin/audit:
+    get:
+      tags:
+      - admin
+      summary: Audit log, newest first
+      operationId: admin_list_audit
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 100
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 0
+          title: Offset
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AuditRow'
+                title: Response Admin List Audit
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
   /api/health:
     get:
       tags:
       - system
-      summary: Is the application usable?
-      description: Database reachability and queue state. `worker_hint` tells the
-        interface to warn the user that the worker process is not running.
+      summary: Is the application usable? (public, status only)
+      description: 'Public liveness check: only `status`. Details are in `GET /api/health/details`
+        (login required).'
       operationId: get_health
       responses:
         '200':
@@ -21,7 +340,25 @@ paths:
           content:
             application/json:
               schema:
+                $ref: '#/components/schemas/PublicHealth'
+  /api/health/details:
+    get:
+      tags:
+      - system
+      summary: Database, queue and worker state
+      operationId: get_health_details
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
                 $ref: '#/components/schemas/Health'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
   /api/meta:
     get:
       tags:
@@ -60,8 +397,7 @@ paths:
           description: Not found
           content:
             application/problem+json:
-              schema: &id001
-                $ref: '#/components/schemas/Problem'
+              schema: *id001
         '422':
           description: Invalid request or parameter
           content:
@@ -149,6 +485,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ImportDetail'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
         '409':
           description: Conflict
           content:
@@ -199,7 +545,8 @@ paths:
       tags:
       - ingest
       summary: Drop the staging tables of an import
-      description: The stored original files are never touched.
+      description: The stored original files are never touched. Admin only; `confirm`
+        must equal the import id; audited.
       operationId: drop_staging
       parameters:
       - name: import_id
@@ -208,6 +555,14 @@ paths:
         schema:
           type: integer
           title: Import Id
+      - name: confirm
+        in: query
+        required: true
+        schema:
+          type: integer
+          description: 'Must equal the import id: exact confirmation of the deletion'
+          title: Confirm
+        description: 'Must equal the import id: exact confirmation of the deletion'
       responses:
         '200':
           description: Successful Response
@@ -215,6 +570,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DroppedStaging'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
         '404':
           description: Not found
           content:
@@ -250,6 +615,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LoadQueued'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
         '404':
           description: Not found
           content:
@@ -910,6 +1285,7 @@ paths:
       summary: Queue the validation of a staged import
       description: Runs the rule catalogue (see /api/processing/config) in the worker.
         Poll `GET` of the same path. Idempotent while a run is waiting or running.
+        Admin only.
       operationId: queue_validation
       parameters:
       - name: import_id
@@ -925,6 +1301,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ValidationQueued'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
         '404':
           description: Not found
           content:
@@ -1857,6 +2243,16 @@ paths:
           content:
             application/json:
               schema: {}
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
         '422':
           description: Invalid request or parameter
           content:
@@ -1932,6 +2328,10 @@ paths:
       tags:
       - ml
       summary: Create ML experiment
+      description: 'Enqueues the training job (one at a time; 409 `training-in-progress`
+        otherwise). The model it produces is a candidate,
+
+        never the champion: promotion is a separate admin action.'
       operationId: create_ml_experiment
       requestBody:
         required: true
@@ -1945,6 +2345,21 @@ paths:
           content:
             application/json:
               schema: {}
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '409':
+          description: Conflict
+          content:
+            application/problem+json:
+              schema: *id001
         '422':
           description: Invalid request or parameter
           content:
@@ -1999,6 +2414,16 @@ paths:
           content:
             application/json:
               schema: {}
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
         '404':
           description: Not found
           content:
@@ -2115,6 +2540,8 @@ paths:
       tags:
       - ml
       summary: Delete ML model
+      description: Admin only; the exact model name is the confirmation; protected
+        and champion models are refused; audited.
       operationId: delete_ml_model
       parameters:
       - name: model_id
@@ -2135,6 +2562,16 @@ paths:
           content:
             application/json:
               schema: {}
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
         '404':
           description: Not found
           content:
@@ -2169,6 +2606,16 @@ paths:
           content:
             application/json:
               schema: {}
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
         '404':
           description: Not found
           content:
@@ -2197,12 +2644,30 @@ paths:
         schema:
           type: integer
           title: Model Id
+      - name: confirm
+        in: query
+        required: true
+        schema:
+          type: integer
+          description: 'Must equal the model id: exact confirmation'
+          title: Confirm
+        description: 'Must equal the model id: exact confirmation'
       responses:
         '200':
           description: Successful Response
           content:
             application/json:
               schema: {}
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '403':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
         '404':
           description: Not found
           content:
@@ -2542,6 +3007,58 @@ components:
       - numeric
       - non_numeric
       title: AmountSummary
+    AuditRow:
+      properties:
+        audit_id:
+          type: integer
+          title: Audit Id
+        user_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: User Id
+        request_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Request Id
+        action:
+          type: string
+          title: Action
+        entity:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Entity
+        entity_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Entity Id
+        detail:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Detail
+        outcome:
+          type: string
+          title: Outcome
+        at:
+          type: string
+          title: At
+      type: object
+      required:
+      - audit_id
+      - user_id
+      - request_id
+      - action
+      - entity
+      - entity_id
+      - detail
+      - outcome
+      - at
+      title: AuditRow
     BankAlerts:
       properties:
         bank_id:
@@ -3483,8 +4000,9 @@ components:
         authentication:
           type: boolean
           title: Authentication
-          description: False until the application has users
-          default: false
+          description: 'True: every route except login, refresh, logout and /api/health
+            needs a logged-in user'
+          default: true
       type: object
       required:
       - max_upload_mb
@@ -3678,6 +4196,30 @@ components:
       - status
       - created
       title: LoadQueued
+    LoginRequest:
+      properties:
+        username:
+          type: string
+          maxLength: 128
+          title: Username
+        password:
+          type: string
+          maxLength: 256
+          title: Password
+      type: object
+      required:
+      - username
+      - password
+      title: LoginRequest
+    LogoutBody:
+      properties:
+        refresh_token:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Refresh Token
+      type: object
+      title: LogoutBody
     MLOptions:
       properties:
         grids:
@@ -3733,6 +4275,64 @@ components:
       - tail_quantiles
       - top_alert_share
       title: MLOptions
+    ManagedUser:
+      properties:
+        user_id:
+          type: integer
+          title: User Id
+        username:
+          type: string
+          title: Username
+        role:
+          type: string
+          title: Role
+        is_active:
+          type: boolean
+          title: Is Active
+        locked:
+          type: boolean
+          title: Locked
+        last_login_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Last Login At
+        created_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Created At
+      type: object
+      required:
+      - user_id
+      - username
+      - role
+      - is_active
+      - locked
+      title: ManagedUser
+    Me:
+      properties:
+        user_id:
+          type: integer
+          title: User Id
+        username:
+          type: string
+          title: Username
+        role:
+          type: string
+          title: Role
+        csrf_token:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Csrf Token
+          description: same value as the eba_csrf cookie (cookie sessions)
+      type: object
+      required:
+      - user_id
+      - username
+      - role
+      title: Me
     Meta:
       properties:
         import_statuses:
@@ -3796,6 +4396,25 @@ components:
       - status
       - protected
       title: ModelRow
+    NewUser:
+      properties:
+        username:
+          type: string
+          maxLength: 64
+          title: Username
+        password:
+          type: string
+          maxLength: 256
+          title: Password
+        role:
+          type: string
+          title: Role
+          default: user
+      type: object
+      required:
+      - username
+      - password
+      title: NewUser
     NullAnalysis:
       properties:
         file_id:
@@ -4014,6 +4633,16 @@ components:
       - bank_id
       - periods
       title: PanelSeries
+    PasswordReset:
+      properties:
+        new_password:
+          type: string
+          maxLength: 256
+          title: New Password
+      type: object
+      required:
+      - new_password
+      title: PasswordReset
     PeriodInfo:
       properties:
         period:
@@ -4370,6 +4999,18 @@ components:
       - amount
       - elapsed_ms
       title: ProfileResponse
+    PublicHealth:
+      properties:
+        status:
+          type: string
+          title: Status
+          description: ok, or degraded when the database or the worker looks wrong
+          examples:
+          - ok
+      type: object
+      required:
+      - status
+      title: PublicHealth
     PublicPeriod:
       properties:
         version_id:
@@ -4434,6 +5075,15 @@ components:
       - processing
       - failed_last_24h
       title: QueueState
+    RefreshBody:
+      properties:
+        refresh_token:
+          type: string
+          title: Refresh Token
+      type: object
+      required:
+      - refresh_token
+      title: RefreshBody
     ReportQuarter:
       properties:
         period:
@@ -4633,6 +5283,49 @@ components:
           title: Spearman
       type: object
       title: ScatterStats
+    SessionOut:
+      properties:
+        user:
+          $ref: '#/components/schemas/UserOut'
+        csrf_token:
+          type: string
+          title: Csrf Token
+        access_expires_in:
+          type: integer
+          title: Access Expires In
+          description: seconds until the access token expires
+      type: object
+      required:
+      - user
+      - csrf_token
+      - access_expires_in
+      title: SessionOut
+      description: 'Cookie login: the tokens are in HttpOnly cookies; `csrf_token`
+        goes into the X-CSRF-Token header of every POST/PUT/PATCH/DELETE.'
+    TokenPair:
+      properties:
+        token_type:
+          type: string
+          title: Token Type
+          default: Bearer
+        access_token:
+          type: string
+          title: Access Token
+        refresh_token:
+          type: string
+          title: Refresh Token
+        expires_in:
+          type: integer
+          title: Expires In
+        user:
+          $ref: '#/components/schemas/UserOut'
+      type: object
+      required:
+      - access_token
+      - refresh_token
+      - expires_in
+      - user
+      title: TokenPair
     TopValue:
       properties:
         value:
@@ -4648,6 +5341,37 @@ components:
       - value
       - count
       title: TopValue
+    UserChange:
+      properties:
+        role:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Role
+        is_active:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Is Active
+      type: object
+      title: UserChange
+    UserOut:
+      properties:
+        user_id:
+          type: integer
+          title: User Id
+        username:
+          type: string
+          title: Username
+        role:
+          type: string
+          title: Role
+      type: object
+      required:
+      - user_id
+      - username
+      - role
+      title: UserOut
     ValidationJob:
       properties:
         job_id:
@@ -4792,6 +5516,10 @@ components:
 tags:
 - name: system
   description: Health, enumerations and the state of any job.
+- name: auth
+  description: Login, refresh, logout and the current user.
+- name: admin
+  description: User management and audit log (admin only).
 - name: ingest
   description: Upload of the original files, import list and report, staging tables.
 - name: processing

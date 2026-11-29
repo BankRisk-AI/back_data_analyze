@@ -6,7 +6,10 @@ the one entry point left there is the server/worker startup:
 ```
 python -m app serve [--reload]      # HTTP API (make dev / make start)
 python -m app worker                # job worker (make worker)
+python -m app create-admin --username NAME   # first admin; the password is asked on the terminal (never an argument)
 ```
+
+Authentication (STAGE-6, `docs/design/auth.md`): `JWT_SECRET` in `.env` is required (>= 32 bytes; `python -c "import secrets; print(secrets.token_urlsafe(48))"`), the server and the worker refuse to start without it. `EBA_COOKIE_SECURE=false` only for local http, `EBA_ENABLE_DOCS=1` to serve `/docs`. Apply migration 016 with `python -m scripts.data.init_db --target test|prod`. The terminal scripts talk to the database directly and need no login.
 
 Dependency direction: `scripts` may import `app`; `app` never imports `scripts`
 (enforced by `tests/unit/architecture/test_scripts_dependency.py`).

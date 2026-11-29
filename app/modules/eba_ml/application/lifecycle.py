@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.core.exceptions import InvalidParameter
+from app.core.exceptions import InvalidParameter, NotFoundError
 from app.modules.eba_ml.domain.exceptions import ProtectedModelError
 
 
@@ -22,7 +22,7 @@ def hard_delete(conn, model_id: int, confirmation: str, artifact_store) -> None:
                            FROM ml_model WHERE model_id=%s FOR UPDATE""", (model_id,))
             model = cur.fetchone()
             if model is None:
-                raise ValueError("model does not exist")
+                raise NotFoundError("model not found")
             name, status, protected, sha = model
             can_delete(
                 {"name": name, "status": status, "protected": protected},

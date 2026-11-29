@@ -87,9 +87,19 @@ def create_dataset(payload: dict) -> dict:
         return {"dataset_id": dataset_id, "status": "building"}
 
 
-def create_experiment(payload: dict) -> dict:
+TRAINING_LOCK = 7_302_027         # advisory lock: one training job at a time
+
+
+def create_experiment(payload: dict, created_by: int | None = None) -> dict:
+    """Queues the training (build_ml_dataset -> train_model). One at a time: 409 `training-in-progress` while an experiment is
+    queued or running. `created_by` is the admin who started it (the job gets source 'user')."""
+    from app.modules.auth.public import TrainingInProgress
     _validate(payload)
     with connect(get_schema()) as conn, conn.cursor() as cur:
+        cur.execute("SELECT pg_advisory_xact_lock(%s)", (TRAINING_LOCK,))
+        cur.execute("SELECT count(*) FROM ml_experiment WHERE status IN ('queued','running')")
+        if cur.fetchone()[0]:
+            raise TrainingInProgress()
         cur.execute("INSERT INTO import_batch(status) VALUES ('uploaded') RETURNING import_id")
         import_id = cur.fetchone()[0]
         cur.execute("""INSERT INTO ml_dataset
@@ -100,15 +110,15 @@ def create_experiment(payload: dict) -> dict:
                     (payload["target"], payload["grid"], payload.get("feature_set", "robustness_v1"),
                      "0" * 64, payload.get("content_hash", "0" * 64), json.dumps({})))
         dataset_id = cur.fetchone()[0]
-        cur.execute("""INSERT INTO ml_experiment(dataset_id,config,seed,folds,budget,status)
-                       VALUES (%s,%s,%s,%s,%s,'queued') RETURNING experiment_id""",
+        cur.execute("""INSERT INTO ml_experiment(dataset_id,config,seed,folds,budget,status,created_by)
+                       VALUES (%s,%s,%s,%s,%s,'queued',%s) RETURNING experiment_id""",
                     (dataset_id, json.dumps(payload), payload.get("seed", 20261121),
                      json.dumps(payload.get("folds", [2017, 2018, 2019, 2020, 2021])),
-                     payload.get("budget", 60)))
+                     payload.get("budget", 60), created_by))
         experiment_id = cur.fetchone()[0]
-        cur.execute("""INSERT INTO job(import_id,kind,status,message)
-                       VALUES (%s,'build_ml_dataset','pending','queued') RETURNING job_id""",
-                    (import_id,))
+        cur.execute("""INSERT INTO job(import_id,kind,status,message,created_by,source)
+                       VALUES (%s,'build_ml_dataset','pending','queued',%s,%s) RETURNING job_id""",
+                    (import_id, created_by, "user" if created_by is not None else "system"))
         job_id = cur.fetchone()[0]
         cur.execute("UPDATE ml_experiment SET artifact_refs=%s WHERE experiment_id=%s",
                     (json.dumps({"job_id": job_id}), experiment_id))

@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query, Request
 
 from app.core.api import problem_responses
 from app.core.config import get_schema
+from app.modules.auth.public import AuthUser, audited, mark_job_author, require_admin, require_user
 from app.modules.eba_processing.application import analytics as analytics_uc
 from app.modules.eba_processing.application import datasets as datasets_uc
 from app.modules.eba_processing.application import validation as validation_uc
@@ -25,7 +26,7 @@ DIM = Query(default=None, description="Dimension filter column:value, repeatable
 
 def build_router(schema: str | None = None) -> APIRouter:
     schema = schema or get_schema()
-    router = APIRouter(prefix="/api", tags=[TAG])
+    router = APIRouter(prefix="/api", tags=[TAG], dependencies=[Depends(require_user)])
 
     def filters(period=None, lei=None, item=None, dim=None, exclude_aggregate=False) -> Filters:
         return Filters(period=period, lei=lei, item=item, dims=parse_dims(dim), exclude_aggregate=exclude_aggregate)
@@ -99,10 +100,14 @@ def build_router(schema: str | None = None) -> APIRouter:
         return analytics_uc.scatter(file_id, schema, filters(x_period, None, x_item, x_dim, exclude_aggregate), filters(y_period, None, y_item, y_dim, exclude_aggregate), agg, max_points)
 
     @router.post("/imports/{import_id}/validation", status_code=202, response_model=ValidationQueued, operation_id="queue_validation", summary="Queue the validation of a staged import",
-                 responses=problem_responses(404, 409))
-    def queue_validation(import_id: int):
-        """Runs the rule catalogue (see /api/processing/config) in the worker. Poll `GET` of the same path. Idempotent while a run is waiting or running."""
-        return validation_uc.enqueue_validation(import_id, schema)
+                 responses=problem_responses(401, 403, 404, 409), dependencies=[Depends(require_admin)])
+    def queue_validation(import_id: int, request: Request, admin: AuthUser = Depends(require_admin)):
+        """Runs the rule catalogue (see /api/processing/config) in the worker. Poll `GET` of the same path. Idempotent while a run is waiting or running. Admin only."""
+        with audited(request, admin, "import.validate", "import_batch", import_id):
+            queued = validation_uc.enqueue_validation(import_id, schema)
+            if queued.get("created"):
+                mark_job_author(schema, admin.id, job_ids=[queued["job_id"]])
+            return queued
 
     @router.get("/imports/{import_id}/validation", response_model=ValidationState, operation_id="get_validation", summary="State and latest report of the validation",
                 responses=problem_responses(404))

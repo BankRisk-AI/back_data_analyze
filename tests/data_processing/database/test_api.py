@@ -9,13 +9,13 @@ ROWS = ["AAAAAAAAAAAAAAAAAAAA,DE,202003,2020140,CET1 ratio,0.15,", "BBBBBBBBBBBB
 @pytest.fixture()
 def client(db):
     app = create_app(db.storage, db.schema, max_bytes=5000)
-    return TestClient(app)
+    return TestClient(app, headers=db.bearer())
 def post(client, db, name="tr_oth_x.csv", rows=ROWS, **kw):
     p = write_csv(db.dir / name, rows)
     with open(p, "rb") as f: return client.post("/api/imports", files=[("files", (name, f, "text/csv"))], **kw)
 
 def test_config(client):
-    j = client.get("/api/config").json(); assert j["accepted_extensions"] == [".csv", ".xlsx"] and j["max_upload_mb"] > 0 and j["authentication"] is False
+    j = client.get("/api/config").json(); assert j["accepted_extensions"] == [".csv", ".xlsx"] and j["max_upload_mb"] > 0 and j["authentication"] is True
 
 def test_upload_returns_the_report(client, db):
     r = post(client, db, data={"edition": "2020"}); assert r.status_code == 201
@@ -34,15 +34,15 @@ def test_list_and_detail_and_drop_staging(client, db):
     lst = client.get("/api/imports").json(); assert lst[0]["import_id"] == iid and lst[0]["file_names"] == ["tr_oth_x.csv"] and lst[0]["has_staging"] is False
     ImportWorker(db.storage, db.schema, poll_interval=0).process_one()
     assert client.get(f"/api/imports/{iid}").json()["files"][0]["rows"] == 4
-    assert client.delete(f"/api/imports/{iid}/staging").json() == {"dropped": 1}
+    assert client.delete(f"/api/imports/{iid}/staging", params={"confirm": iid}).json() == {"dropped": 1}
     assert client.get(f"/api/imports/{iid}").json()["has_staging"] is False and client.get("/api/imports").json()[0]["has_staging"] is False
 
 def test_drop_staging_is_blocked_while_job_is_pending(client, db):
     iid = post(client, db).json()["import_id"]
-    response = client.delete(f"/api/imports/{iid}/staging")
+    response = client.delete(f"/api/imports/{iid}/staging", params={"confirm": iid})
     assert response.status_code == 409 and response.json()["type"] == "staging-in-use"
     ImportWorker(db.storage, db.schema, poll_interval=0).process_one()
-    assert client.delete(f"/api/imports/{iid}/staging").status_code == 200
+    assert client.delete(f"/api/imports/{iid}/staging", params={"confirm": iid}).status_code == 200
 
 def test_problem_details_for_refusals(client, db):
     first = post(client, db).json()["import_id"]
@@ -69,7 +69,7 @@ def test_rejected_import_is_still_returned_and_listed(client, db):
 
 def test_unknown_import_and_bad_request(client):
     r = client.get("/api/imports/999"); assert r.status_code == 404 and r.json()["type"] == "not-found"
-    assert client.delete("/api/imports/999/staging").status_code == 404
+    assert client.delete("/api/imports/999/staging", params={"confirm": 999}).status_code == 404
     r = client.post("/api/imports"); assert r.status_code == 422 and r.json()["type"] == "invalid-request"
     assert client.get("/api/imports/abc").status_code == 422
 
@@ -85,4 +85,5 @@ def test_the_built_interface_is_served_with_client_side_routes(db, tmp_path):
     c = TestClient(create_app(db.storage, db.schema, ui_dir=str(ui)))
     assert c.get("/").text == "<html>APP</html>" and c.get("/imports").text == "<html>APP</html>" and c.get("/imports/3").text == "<html>APP</html>"   # SPA routes
     assert c.get("/assets/a.js").text == "console.log(1)"
-    assert c.get("/api/imports").json() == [] and c.get("/api/imports/9").status_code == 404                                                       # the API still wins
+    headers = db.bearer()
+    assert c.get("/api/imports", headers=headers).json() == [] and c.get("/api/imports/9", headers=headers).status_code == 404                                                       # the API still wins

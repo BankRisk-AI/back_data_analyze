@@ -136,7 +136,7 @@ def test_score_panel_writes_all_modes_and_r0_breach_rows_with_reproducible_named
 
 def test_api_ml_contract_422_409_pagination_and_problem_json(registry):
     from app.main import create_app
-    client = TestClient(create_app(schema=registry.schema))
+    client = TestClient(create_app(schema=registry.schema), headers=registry.bearer())
     champion = registry.add("champ-api", "champion", True)
     for i in range(3):
         registry.add(f"extra-{i}", "validated", False)
