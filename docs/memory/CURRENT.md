@@ -4,6 +4,9 @@
 Stage R-1 complete (2026-11-25): structural refactor. `app/` = API, worker, services, domain; all terminal commands in `scripts/` (see `scripts/README.md`); thesis hypotheses in `scripts/hypotheses/` (`python -m scripts.hypotheses.main --run <dir> [--quick]`). `python -m app` only has `serve` and `worker`. Behaviour unchanged: golden (a) hypotheses on T3_primary identical; golden (b) retrain in `data/ml/R1_golden` is verified with `python -m scripts.ml.compare_runs data/ml/T3_primary data/ml/R1_golden` (log: R1 background run).
 Previous: T-4c (test suite cannot touch prod; DATABASE_URL locked to eba_test). 110 unit tests pass.
 
+## AUD-5 (2026-11-29)
+Bank identity audited (106,196 fact rows of `eba` in the bank of another LEI; `eba` itself unchanged), importer fixed (D009), `scripts/data/rebuild_all.py` rebuilds from raw in 35.5 min (resumable). Next: REBUILD-1 (rebuild into a new database, compare, swap); export first what `docs/design/rebuild_from_raw.md` flags. See `docs/audit/AUD-5_bank_identity.md`.
+
 ## PROD-1 (2026-11-28)
 Prod `eba` restored from `/home/enigma/backups/eba_prod_20261128_115140.dump` after the 2020S reload corrupted bank metadata/versions; verified identical to the pre-reload snapshot. Failed copy kept as DB `eba_failed_reload_20261128`. Next: fix importer (no bank-metadata merge, no active-version flip on reload) before any 2020S re-import. See `docs/audit/PROD-1_rebuild.md`.
 

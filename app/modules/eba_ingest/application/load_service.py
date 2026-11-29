@@ -9,6 +9,7 @@ from psycopg2.extras import Json
 from app.core.config import get_schema
 from app.core.database import connect
 from app.modules.eba_ingest.config import LOAD_KIND
+from app.modules.eba_ingest.domain.bank_identity import AmbiguousBankIdentity
 from app.modules.eba_ingest.domain.exceptions import LoadError
 from app.modules.eba_ingest.infrastructure.database import repositories as repo
 from app.modules.eba_ingest.application.load_executor import _load, _metadata  # noqa: F401 (_metadata re-exported for callers)
@@ -111,6 +112,9 @@ def run_load(import_id: int, schema: str | None = None, emit=None) -> None:
         failed_conn = connect(schema)
         with failed_conn, failed_conn.cursor() as cur:
             cur.execute("UPDATE import_batch SET status='failed' WHERE import_id=%s AND status <> 'loaded'", (import_id,))
+            if isinstance(exc, AmbiguousBankIdentity):             # AUD-5: the refusal is logged, nothing was guessed
+                cur.execute("INSERT INTO decision_log(import_id,step,detail) VALUES (%s,'bank_identity_refused',%s)",
+                            (import_id, Json({"ambiguous": exc.ambiguities})))
         failed_conn.close()
         if isinstance(exc, UniqueViolation):
             constraint = getattr(exc.diag, "constraint_name", "") or ""

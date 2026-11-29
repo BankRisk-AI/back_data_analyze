@@ -15,6 +15,7 @@ from psycopg2.extras import Json
 
 from app.core.data_decisions import DataDecision, load_data_decisions
 from app.core.preflight import collision_check
+from app.modules.eba_ingest.domain.bank_identity import BankMetadata, merge_metadata, resolve_leis
 from app.modules.eba_ingest.domain.exceptions import LoadError
 from app.shared.staging import staging_identifier
 from app.shared.sql.predicates import NUMBER_REGEX, aggregate_rows_predicate, blank_text, numeric_amount
@@ -90,6 +91,9 @@ def _sdd(path: str, edition: str | None, file_groups: set[str]):
     return mapping, labels
 
 
+LEI_SHAPE = re.compile(r"[A-Za-z0-9]{20}")        # a history cell that is not a LEI (e.g. "0") is not history
+
+
 def _metadata(path: str):
     if not path:
         return []
@@ -110,10 +114,11 @@ def _metadata(path: str):
         lei = record.get("lei_code", "").strip()
         if not lei:
             continue
-        previous = {record[k].strip() for k in headers if k.startswith("lei_code_") and record.get(k, "").strip()}
+        previous = {record[k].strip() for k in headers if k.startswith("lei_code_") and LEI_SHAPE.fullmatch(record.get(k, "").strip())}
         previous.discard(lei)
+        country = (record.get("country") or record.get("country_code") or "").strip()
         out.append((lei, record.get("name") or record.get("bank_name") or None,
-                    (record.get("country") or record.get("country_code") or "")[:2] or None,
+                    country.upper() if len(country) == 2 and country.isalpha() else None,   # "Germany" is no country code
                     str(record.get("finrep", "")).lower().startswith("yes"), sorted(previous)))
     return out
 
@@ -208,22 +213,32 @@ def _check_preflight(cur, import_id: int) -> None:
         raise LoadError(f"preflight-collisions: {detail}; duplicate-facts: {tables}; no facts inserted")
 
 
-def _merge_metadata_banks(cur, path: str) -> None:
-    """Banks from TR_Metadata: a bank whose LEI history names an existing bank is merged into it."""
-    for lei, name, country, finrep, previous in _metadata(path):
-        cur.execute("SELECT bank_id FROM bank WHERE lei = ANY(%s) ORDER BY bank_id LIMIT 1 FOR UPDATE", (previous,))
-        predecessor = cur.fetchone()
-        if predecessor:
-            cur.execute("""UPDATE bank SET previous_leis = (
-                               SELECT ARRAY(SELECT DISTINCT value FROM unnest(
-                                   COALESCE(previous_leis, ARRAY[]::text[]) || %s || ARRAY[%s]) AS value ORDER BY value))
-                           WHERE bank_id=%s""", (previous, lei, predecessor[0]))
+def _merge_metadata_banks(cur, path: str, edition: str) -> None:
+    """Bank metadata of TR_Metadata under the AUD-5 rules (domain/bank_identity.py): the newest edition decides name,
+    country and finrep (an older edition never overwrites it), previous_leis only grow, no bank is merged into another.
+    Rows are written only when a value changes, so a reload leaves unchanged banks untouched."""
+    rows = _metadata(path)
+    if not rows:
+        return
+    cur.execute("""SELECT btrim(lei), name, country_code, finrep_reported,
+                          ARRAY(SELECT btrim(p) FROM unnest(previous_leis) p), metadata_edition
+                   FROM bank WHERE btrim(lei) = ANY(%s) ORDER BY bank_id FOR UPDATE""", ([row[0] for row in rows],))
+    existing = {lei: BankMetadata(name, country, finrep, tuple(sorted(previous)), edition_label)
+                for lei, name, country, finrep, previous, edition_label in cur.fetchall()}
+    for lei, name, country, finrep, previous in sorted(rows, key=lambda row: row[0]):
+        incoming = BankMetadata(name, country, finrep, tuple(sorted(set(previous) - {lei})), edition)
+        before = existing.get(lei)
+        merged = merge_metadata(before, incoming)
+        if merged == before:
             continue
-        cur.execute("""INSERT INTO bank(lei,name,country_code,finrep_reported,previous_leis)
-                       VALUES (%s,%s,%s,%s,%s)
-                       ON CONFLICT (lei) DO UPDATE SET name=EXCLUDED.name,country_code=EXCLUDED.country_code,
-                       finrep_reported=EXCLUDED.finrep_reported,previous_leis=EXCLUDED.previous_leis""",
-                    (lei, name, country, finrep, previous))
+        existing[lei] = merged
+        cur.execute("""INSERT INTO bank(lei,name,country_code,finrep_reported,previous_leis,metadata_edition)
+                       VALUES (%s,%s,%s,%s,%s,%s)
+                       ON CONFLICT (lei) DO UPDATE SET name=EXCLUDED.name, country_code=EXCLUDED.country_code,
+                       finrep_reported=EXCLUDED.finrep_reported, previous_leis=EXCLUDED.previous_leis,
+                       metadata_edition=EXCLUDED.metadata_edition""",
+                    (lei, merged.name, merged.country_code, merged.finrep_reported, list(merged.previous_leis),
+                     merged.metadata_edition))
 
 
 def _create_temp_tables(cur) -> None:
@@ -246,31 +261,47 @@ def _file_exclusions(decision_exclusions: dict, fid: int):
     return fragment, [value for _, params in exclusions for value in params]
 
 
-def _register_banks(cur, table, non_aggregate: str) -> None:
-    """Insert unknown LEIs as banks, then map every staged LEI (current or previous) to its bank_id."""
-    cur.execute(sql.SQL("""
-        WITH source_leis AS (
-            SELECT DISTINCT btrim(s.lei_code) AS lei FROM {} s
-            WHERE NOT {} AND btrim(s.lei_code) <> ''
-        )
-        INSERT INTO bank(lei)
-        SELECT l.lei FROM source_leis l
-        WHERE NOT EXISTS (
-              SELECT 1 FROM bank b
-              WHERE btrim(b.lei) = l.lei
-                 OR EXISTS (SELECT 1 FROM unnest(b.previous_leis) p WHERE btrim(p) = l.lei))
-        ON CONFLICT (lei) DO NOTHING
-    """).format(table, sql.SQL(non_aggregate)))
-    cur.execute(sql.SQL("""
-        WITH source_leis AS (
-            SELECT DISTINCT btrim(s.lei_code) AS lei FROM {} s WHERE NOT {}
-        )
-        INSERT INTO tmp_load_banks(lei, bank_id)
-        SELECT l.lei, b.bank_id FROM source_leis l
-        JOIN bank b ON btrim(b.lei) = l.lei
-            OR EXISTS (SELECT 1 FROM unnest(b.previous_leis) p WHERE btrim(p) = l.lei)
-        ON CONFLICT (lei) DO NOTHING
-    """).format(table, sql.SQL(non_aggregate)))
+def _edition_identity(path: str) -> tuple[set[str], dict[str, set[str]]]:
+    """(current LEIs, LEI -> banks that list it in their history) of the edition's own TR_Metadata."""
+    current: set[str] = set()
+    history: dict[str, set[str]] = defaultdict(set)
+    for lei, _name, _country, _finrep, previous in _metadata(path):
+        current.add(lei)
+        for old in previous:
+            history[old].add(lei)
+    return current, history
+
+
+def _register_banks(cur, table, non_aggregate: str, identity: tuple, report: dict) -> None:
+    """Map every staged LEI to a bank_id into tmp_load_banks (rule 1 of domain/bank_identity.py, decided from this
+    edition's own metadata; an unknown LEI becomes a bank). `report` collects counts and the overlaps with the history
+    of other banks."""
+    cur.execute("SELECT lei FROM tmp_load_banks")
+    done = {row[0] for row in cur.fetchall()}
+    cur.execute(sql.SQL("SELECT DISTINCT btrim(s.lei_code) FROM {} s WHERE NOT {} AND btrim(s.lei_code) <> ''")
+                .format(table, sql.SQL(non_aggregate)))
+    leis = sorted({row[0] for row in cur.fetchall()} - done)
+    if not leis:
+        return
+    owner = resolve_leis(leis, identity[0], identity[1])
+    wanted = sorted(set(owner.values()))
+    cur.execute("SELECT btrim(lei), bank_id FROM bank WHERE btrim(lei) = ANY(%s)", (wanted,))
+    bank_of = dict(cur.fetchall())
+    new = [lei for lei in wanted if lei not in bank_of]
+    for lei in new:
+        cur.execute("INSERT INTO bank(lei) VALUES (%s) RETURNING bank_id", (lei,))
+        bank_of[lei] = cur.fetchone()[0]
+    cur.execute("INSERT INTO tmp_load_banks(lei, bank_id) VALUES " + ",".join(["(%s,%s)"] * len(leis)),
+                [value for lei in leis for value in (lei, bank_of[owner[lei]])])
+    cur.execute("""SELECT p.lei, btrim(b.lei) FROM bank b
+                   CROSS JOIN LATERAL (SELECT btrim(x) AS lei FROM unnest(b.previous_leis) x) p
+                   WHERE b.previous_leis && %s::char(20)[] AND p.lei = ANY(%s) AND btrim(b.lei) <> p.lei""", (leis, leis))
+    for lei, holder in cur.fetchall():
+        if owner[lei] == lei:
+            report["history_overlaps"].setdefault(lei, set()).add(holder)
+    report["exact"] += sum(1 for lei in leis if owner[lei] == lei) - len(new)
+    report["via_history"].update({lei: bank for lei, bank in owner.items() if bank != lei})
+    report["new"] += len(new)
 
 
 def _create_versions(cur, table, name: str, versions: dict, import_id: int, non_aggregate: str, emit,
@@ -355,23 +386,32 @@ def _resolve_items(cur, plan: LoadPlan, fid: int, typ: str, table, non_aggregate
                     (group, item, label, indicator))
 
 
-def _refuse_conflicting_amounts(cur, plan: LoadPlan, fid: int, typ: str, table, non_aggregate: str,
-                                exclusion_sql, exclusion_params: list) -> list[str]:
+def _clean_file(cur, plan: LoadPlan, fid: int, table, non_aggregate: str, exclusion_sql, exclusion_params: list) -> None:
+    """tmp_clean: the non-aggregate, non-excluded rows of the staging table with every column trimmed once (and the
+    amount normalised for comparison). All later steps (conflict check, copies, insert) read this narrow table instead of
+    trimming the wide staging table again and again."""
+    columns = plan.staging_columns[fid]
+    cur.execute("DROP TABLE IF EXISTS tmp_clean")
+    select = sql.SQL(", ").join(sql.SQL("btrim(s.{0}) AS {0}").format(sql.Identifier(c)) for c in columns)
+    amount_key = (sql.SQL(", CASE WHEN btrim(s.amount) ~ %s THEN btrim(s.amount)::numeric::text ELSE btrim(s.amount) END AS amount_key")
+                  if "amount" in columns else sql.SQL(""))
+    cur.execute(sql.SQL("CREATE TEMP TABLE tmp_clean AS SELECT {}{}, s.ctid AS tid FROM {} s WHERE NOT {}{}").format(
+        select, amount_key, table, sql.SQL(non_aggregate), exclusion_sql),
+        ([NUMBER_REGEX] if "amount" in columns else []) + list(exclusion_params))
+    cur.execute("ANALYZE tmp_clean")
+
+
+def _refuse_conflicting_amounts(cur, plan: LoadPlan, fid: int, typ: str) -> list[str]:
     """Same identity with different amounts refuses the load (all file types, AUD-3: no value is ever picked
-    between conflicting copies; an owner exclusion of this file removes them first). Returns the duplicate key columns."""
+    between conflicting copies; an owner exclusion of this file removes them first, see _clean_file).
+    Returns the duplicate key columns."""
     columns = plan.staging_columns[fid]
     duplicate_key = [c for c in columns if c not in DUPLICATE_IGNORED]
     conflict_key = [c for c in duplicate_key if c != "amount"]
-    conflict_columns = sql.SQL(", ").join(sql.Identifier(c) for c in conflict_key)
     if "amount" in columns and conflict_key:
-        cur.execute(sql.SQL("""
-            SELECT count(*) FROM (
-                SELECT {} FROM {} s WHERE NOT {} {} GROUP BY {}
-                HAVING count(DISTINCT CASE WHEN btrim(amount) ~ %s
-                                           THEN btrim(amount)::numeric::text ELSE btrim(amount) END) > 1
-            ) conflicts
-        """).format(conflict_columns, table, sql.SQL(non_aggregate), exclusion_sql, conflict_columns),
-                    [*exclusion_params, NUMBER_REGEX])
+        conflict_columns = sql.SQL(", ").join(sql.Identifier(c) for c in conflict_key)
+        cur.execute(sql.SQL("""SELECT EXISTS (SELECT 1 FROM tmp_clean GROUP BY {} HAVING count(DISTINCT amount_key) > 1)""")
+                    .format(conflict_columns))
         if cur.fetchone()[0]:
             raise LoadError(f"duplicate-facts: {TARGET_TABLES[typ]}")
     return duplicate_key
@@ -413,34 +453,33 @@ def _insert_facts(cur, plan: LoadPlan, fid: int, typ: str, name: str, table, ver
     """Set-based insert of the file's non-aggregate rows (one copy per identity) into the fact table."""
     group = typ.replace("tr_", "")
     fields, expressions = _fact_select_parts(cur, plan, fid, typ)
-    duplicate_key = _refuse_conflicting_amounts(cur, plan, fid, typ, table, non_aggregate, exclusion_sql, exclusion_params)
-    duplicate_order = sql.SQL(", ").join(
-        sql.SQL(f"CASE WHEN btrim(s.amount) ~ '{NUMBER_REGEX}' THEN btrim(s.amount)::numeric::text ELSE btrim(s.amount) END")
-        if c == "amount" else sql.SQL("btrim(s.{})").format(sql.Identifier(c)) for c in duplicate_key)
+    _clean_file(cur, plan, fid, table, non_aggregate, exclusion_sql, exclusion_params)
+    duplicate_key = _refuse_conflicting_amounts(cur, plan, fid, typ)
+    key = sql.SQL(", ").join(sql.Identifier("amount_key" if c == "amount" else c) for c in duplicate_key)
     # Identical-amount copies: the kept copy is the first by (footnote, source row/column/sheet), then file order.
-    tie_break = sql.SQL(", ").join(sql.SQL("btrim(s.{}) NULLS LAST").format(sql.Identifier(c))
+    tie_break = sql.SQL(", ").join(sql.SQL("{} NULLS LAST").format(sql.Identifier(c))
                                    for c in ("footnote", "row", "column", "sheet") if c in plan.staging_columns[fid])
     tie_break = (tie_break + sql.SQL(", ")) if tie_break.as_string(cur) else sql.SQL("")
-    source = sql.SQL("(SELECT DISTINCT ON ({}) s.* FROM {} s ORDER BY {}, {}s.ctid) s").format(
-        duplicate_order, table, duplicate_order, tie_break)
+    cur.execute(sql.SQL("DROP TABLE IF EXISTS tmp_unique"))
+    cur.execute(sql.SQL("CREATE TEMP TABLE tmp_unique AS SELECT DISTINCT ON ({}) * FROM tmp_clean ORDER BY {}, {}tid").format(
+        key, key, tie_break))
+    cur.execute("ANALYZE tmp_unique, tmp_load_versions, tmp_load_banks, tmp_load_items")
     prior_loaded, prior_amount = _version_totals(cur, typ, versions)
     cur.execute("SET LOCAL enable_nestloop = off")
     cur.execute(sql.SQL("""
         INSERT INTO {} ({})
         SELECT {}
-        FROM {}
+        FROM tmp_unique s
         JOIN tmp_load_versions tv
-          ON tv.year = substring(btrim(s.period), 1, 4)::integer AND tv.quarter = {}
-        JOIN tmp_load_banks tb ON tb.lei = btrim(s.lei_code)
+          ON tv.year = substring(s.period, 1, 4)::integer AND tv.quarter = {}
+        JOIN tmp_load_banks tb ON tb.lei = s.lei_code
         JOIN tmp_load_items ti
-          ON ti.file_group = {} AND ti.item = coalesce(btrim(s.item), '') AND ti.label = coalesce({}, '')
-        WHERE NOT {}{}
+          ON ti.file_group = {} AND ti.item = coalesce(s.item, '') AND ti.label = coalesce({}, '')
         ON CONFLICT DO NOTHING
     """).format(sql.Identifier(TARGET_TABLES[typ]), sql.SQL(", ").join(map(sql.Identifier, fields)),
-                sql.SQL(", ").join(sql.SQL(expression) for expression in expressions), source,
-                sql.SQL(QUARTER_EXPR), sql.Literal(group),
-                sql.SQL("btrim(s.label)") if "label" in plan.staging_columns[fid] else sql.SQL("NULL"),
-                sql.SQL(non_aggregate), exclusion_sql), exclusion_params)
+                sql.SQL(", ").join(sql.SQL(expression) for expression in expressions),
+                sql.SQL(QUARTER_EXPR.replace("btrim(s.period)", "s.period")), sql.Literal(group),
+                sql.SQL("s.label") if "label" in plan.staging_columns[fid] else sql.SQL("NULL")))
     emit(f"loaded {name}", 70)
     total_rows, total_amount = _version_totals(cur, typ, versions, separate=True)
     cur.execute(sql.SQL("SELECT count(*) FROM {}").format(table))
@@ -451,6 +490,7 @@ def _insert_facts(cur, plan: LoadPlan, fid: int, typ: str, name: str, table, ver
     quality[typ]["aggregate_rows_excluded"] += staged - loaded
     quality[typ]["rows_loaded"] += loaded
     quality[typ]["amount_sum"] += float(total_amount - prior_amount)
+    cur.execute("DROP TABLE IF EXISTS tmp_clean, tmp_unique")
 
 
 def _post_checks(cur, import_id: int, versions: dict, quality: dict) -> None:
@@ -498,11 +538,13 @@ def _load(cur, import_id: int, emit):
     timings["reference_files"] = round(time.perf_counter() - started, 2)
     emit("resolving banks and indicators", 10)
     started = time.perf_counter()
-    _merge_metadata_banks(cur, plan.paths.get("TR_Metadata", ""))
+    _merge_metadata_banks(cur, plan.paths.get("TR_Metadata", ""), plan.edition)
     _create_temp_tables(cur)
     non_aggregate = aggregate_rows_predicate()
+    bank_report = {"exact": 0, "new": 0, "history_overlaps": {}, "via_history": {}}
+    identity = _edition_identity(plan.paths.get("TR_Metadata", ""))
     for fid, _typ, _ in plan.data:
-        _register_banks(cur, staging_identifier(fid), non_aggregate)
+        _register_banks(cur, staging_identifier(fid), non_aggregate, identity, bank_report)
     timings["bank_resolution"] = round(time.perf_counter() - started, 2)
     started = time.perf_counter()
     cur.execute("SELECT indicator_id, std_code FROM indicator")
@@ -527,6 +569,11 @@ def _load(cur, import_id: int, emit):
     timings["post_checks"] = round(time.perf_counter() - started, 2)
     if reload:
         _audit_reload(cur, import_id, head, reload, superseded, list(versions.values()))
+    cur.execute("INSERT INTO decision_log(import_id,step,detail) VALUES (%s,'bank_resolution',%s)",
+                (import_id, Json({"exact": bank_report["exact"], "new": bank_report["new"],
+                                  "via_history": dict(sorted(bank_report["via_history"].items())),
+                                  "history_overlaps": {lei: sorted(owners) for lei, owners
+                                                       in sorted(bank_report["history_overlaps"].items())}})))
     cur.execute("INSERT INTO decision_log(import_id,step,detail) VALUES (%s,'item_resolution',%s)",
                 (import_id, Json({"counts": dict(resolution)})))
     for decision_id, rows_affected in applied_decisions:

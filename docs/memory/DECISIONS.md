@@ -49,3 +49,8 @@ Decisions shared across all AI coding agents.
 - Status: Accepted
 - Decision: Agents must not commit or push unless explicitly requested.
 - Reason: Keep version-control operations under user control.
+
+## D009 — Bank identity at ingest (AUD-5)
+- Status: Accepted
+- Decision: which bank a source LEI belongs to is decided from the edition's own files: current LEI of its metadata (or not mentioned) = the bank with that LEI; listed in the history of exactly one bank of the same metadata = that bank; several = refuse and log. The history already in the database never decides. Bank metadata come from the newest edition (`bank.metadata_edition`); `previous_leis` only grow; no merge at ingest.
+- Reason: a lookup in the database depends on the import order (edition 2016 has no metadata) and attached 106,196 fact rows of `eba` to the bank of an older LEI. Joining LEIs is the owner's crosswalk. Details: `docs/audit/AUD-5_bank_identity.md`.
