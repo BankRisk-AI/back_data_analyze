@@ -139,3 +139,6 @@ Alert API default = active profile (module.yaml), labels by sha; F5/F6 in eba_ru
 
 ## Next step
 T-4b complete. All 5 items done.
+
+## DOCS-AUTH (2026-11-29)
+`/api/auth/token` returns the access token only (no refresh token; `/api/auth/token/refresh` removed). OpenAPI has an `HTTPBearer` scheme on every non-public operation. `/docs`, `/redoc`, `/openapi.json` need no login only with `EBA_ENABLE_DOCS=1` and `EBA_ENV=development`; otherwise login (off by default). New setting `EBA_ENV` (default production). Tests in `tests/data_processing/database/auth/test_auth_api.py`.

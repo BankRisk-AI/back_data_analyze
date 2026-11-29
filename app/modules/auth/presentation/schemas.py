@@ -8,14 +8,6 @@ class LoginRequest(BaseModel):
     password: str = Field(max_length=256)
 
 
-class RefreshBody(BaseModel):
-    refresh_token: str
-
-
-class LogoutBody(BaseModel):
-    refresh_token: str | None = None
-
-
 class UserOut(BaseModel):
     user_id: int
     username: str
@@ -29,10 +21,10 @@ class SessionOut(BaseModel):
     access_expires_in: int = Field(description="seconds until the access token expires")
 
 
-class TokenPair(BaseModel):
+class AccessToken(BaseModel):
+    """Answer of POST /api/auth/token: only the short-lived access token (send it as `Authorization: Bearer`); log in again when it expires."""
     token_type: str = "Bearer"
     access_token: str
-    refresh_token: str
     expires_in: int
     user: UserOut
 

@@ -13,7 +13,7 @@ from app.modules.auth.domain.models import AuthUser
 from app.modules.auth.presentation.dependencies import request_id_of, require_admin, require_user
 from app.modules.auth.presentation.middleware import origin_allowed
 from app.modules.auth.presentation.schemas import (
-    AuditRow, LoginRequest, LogoutBody, ManagedUser, Me, NewUser, PasswordReset, RefreshBody, SessionOut, TokenPair, UserChange,
+    AuditRow, LoginRequest, ManagedUser, Me, NewUser, PasswordReset, SessionOut, AccessToken, UserChange,
 )
 
 TAG = "auth"
@@ -62,12 +62,13 @@ def build_auth_router() -> APIRouter:
         response.headers.update(NO_STORE)
         return SessionOut(user=session.user, csrf_token=tokens.csrf_token(session.session_id), access_expires_in=_expires_in())
 
-    @router.post("/token", response_model=TokenPair, operation_id="auth_token", summary="Log in (API client): tokens in the body",
+    @router.post("/token", response_model=AccessToken, operation_id="auth_token",
+                 summary="Log in (API client, Swagger UI): the access token in the body; no refresh token, no cookies",
                  responses=problem_responses(401))
     def token(body: LoginRequest, request: Request, response: Response):
         session = sessions.login(_schema(request), body.username, body.password, request_id_of(request))
         response.headers.update(NO_STORE)
-        return TokenPair(access_token=session.access.token, refresh_token=session.refresh.token, expires_in=_expires_in(), user=session.user)
+        return AccessToken(access_token=session.access.token, expires_in=_expires_in(), user=session.user)
 
     @router.post("/refresh", response_model=SessionOut, operation_id="auth_refresh", summary="Rotate the refresh cookie (browser)",
                  responses=problem_responses(401, 403))
@@ -82,20 +83,11 @@ def build_auth_router() -> APIRouter:
         response.headers.update(NO_STORE)
         return SessionOut(user=session.user, csrf_token=tokens.csrf_token(session.session_id), access_expires_in=_expires_in())
 
-    @router.post("/token/refresh", response_model=TokenPair, operation_id="auth_token_refresh", summary="Rotate a refresh token (API client)",
-                 responses=problem_responses(401))
-    def token_refresh(body: RefreshBody, request: Request, response: Response):
-        session = sessions.refresh(_schema(request), body.refresh_token, request_id_of(request))
-        response.headers.update(NO_STORE)
-        return TokenPair(access_token=session.access.token, refresh_token=session.refresh.token, expires_in=_expires_in(), user=session.user)
-
     @router.post("/logout", response_model=dict, operation_id="auth_logout", summary="End the login session (revokes the refresh-token family)")
-    def logout(request: Request, body: LogoutBody | None = None):
+    def logout(request: Request):
         s = get_settings()
         session_id, user_id, from_cookie = None, None, False
         candidates = []
-        if body and body.refresh_token:
-            candidates.append((body.refresh_token, "refresh", False))
         if request.cookies.get(s.cookie_refresh):
             candidates.append((request.cookies[s.cookie_refresh], "refresh", True))
         auth = request.headers.get("authorization", "")

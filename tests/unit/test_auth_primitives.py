@@ -130,7 +130,7 @@ def test_csrf_token_is_bound_to_the_session():
 # ---- public paths ---------------------------------------------------------------------------------------------------
 @pytest.mark.parametrize("method,path,public", [
     ("POST", "/api/auth/login", True), ("POST", "/api/auth/token", True), ("POST", "/api/auth/refresh", True),
-    ("POST", "/api/auth/token/refresh", True), ("POST", "/api/auth/logout", True), ("GET", "/api/health", True),
+    ("POST", "/api/auth/token/refresh", False), ("POST", "/api/auth/logout", True), ("GET", "/api/health", True),
     ("GET", "/api/health/details", False), ("GET", "/api/meta", False), ("GET", "/api/auth/me", False),
     ("GET", "/api/public/banks", False), ("GET", "/api/does-not-exist", False), ("GET", "/api", False),
     ("GET", "/docs", False), ("GET", "/redoc", False), ("GET", "/openapi.json", False),

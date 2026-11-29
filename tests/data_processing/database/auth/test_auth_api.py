@@ -163,19 +163,49 @@ def api_login(client, username="analyst"):
     return client.post("/api/auth/token", json={"username": username, "password": TEST_PASSWORD}).json()
 
 
+def refresh_cookie(client):
+    values = [c.value for c in client.cookies.jar if c.name == "eba_refresh"]
+    assert len(values) == 1
+    return values[0]
+
+
+def cookie_login(client, username):
+    """Browser login; returns (csrf token, the raw refresh cookie)."""
+    r = client.post("/api/auth/login", json={"username": username, "password": TEST_PASSWORD})
+    assert r.status_code == 200
+    return r.json()["csrf_token"], refresh_cookie(client)
+
+
+def use_refresh_cookie(client, raw, csrf):
+    for c in [c for c in client.cookies.jar if c.name == "eba_refresh"]:
+        client.cookies.jar.clear(c.domain, c.path, c.name)
+    client.cookies.set("eba_refresh", raw, domain="testserver.local", path="/api/auth")
+    return client.post("/api/auth/refresh", headers={"X-CSRF-Token": csrf})
+
+
+def test_token_answer_has_the_access_token_only(client, db):
+    make_user(db, "dave")
+    r = client.post("/api/auth/token", json={"username": "dave", "password": TEST_PASSWORD})
+    body = r.json()
+    assert r.status_code == 200 and body["token_type"] == "Bearer" and body["access_token"] and body["user"]["role"] == "user"
+    assert "refresh_token" not in body and "eba_refresh" not in r.headers.get("set-cookie", "") and not r.cookies
+    assert client.post("/api/auth/token/refresh", json={"refresh_token": "x"}).status_code in (401, 404)   # no such route now
+    me = client.get("/api/auth/me", headers={"Authorization": f"Bearer {body['access_token']}"})      # Bearer: no CSRF needed
+    assert me.status_code == 200
+    assert client.post("/api/auth/logout", headers={"Authorization": f"Bearer {body['access_token']}"}).status_code == 200
+
+
 def test_refresh_rotates_and_reuse_revokes_the_whole_chain(client, db):
     make_user(db, "dave")
-    first = api_login(client, "dave")
-    second = client.post("/api/auth/token/refresh", json={"refresh_token": first["refresh_token"]}).json()
-    assert second["refresh_token"] != first["refresh_token"] and second["access_token"] != first["access_token"]
-    assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {second['access_token']}"}).status_code == 200
-    # the first refresh token is used again: reuse
-    reuse = client.post("/api/auth/token/refresh", json={"refresh_token": first["refresh_token"]})
+    csrf, first = cookie_login(client, "dave")
+    assert use_refresh_cookie(client, first, csrf).status_code == 200
+    second = refresh_cookie(client)
+    assert second != first
+    assert client.get("/api/auth/me").status_code == 200
+    reuse = use_refresh_cookie(client, first, csrf)                                  # the first refresh token again: reuse
     assert reuse.status_code == 401 and problem_type(reuse) == "token-revoked"
-    # the chain is dead, and so is the live access token (token_version bumped)
-    again = client.post("/api/auth/token/refresh", json={"refresh_token": second["refresh_token"]})
-    assert again.status_code == 401
-    assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {second['access_token']}"}).status_code == 401
+    assert use_refresh_cookie(client, second, csrf).status_code == 401              # the chain is dead ...
+    assert client.get("/api/auth/me").status_code == 401                            # ... and so is the live access token
     db.cur.execute("SELECT count(*) FROM refresh_token WHERE revoked_at IS NULL")
     assert db.cur.fetchone() == (0,)
     assert any(r[2] == "refresh_reuse" and r[6] == "denied" for r in audit_rows(db))
@@ -183,10 +213,10 @@ def test_refresh_rotates_and_reuse_revokes_the_whole_chain(client, db):
 
 def test_only_the_hash_of_a_refresh_token_is_stored(client, db):
     make_user(db, "dave")
-    pair = api_login(client, "dave")
+    _, raw = cookie_login(client, "dave")
     db.cur.execute("SELECT token_hash FROM refresh_token")
     stored = [r[0] for r in db.cur.fetchall()]
-    assert stored == [tokens.hash_token(pair["refresh_token"])] and pair["refresh_token"] not in stored
+    assert stored == [tokens.hash_token(raw)] and raw not in stored
 
 
 def test_logout_revokes_the_session_at_once(client, db):
@@ -194,9 +224,8 @@ def test_logout_revokes_the_session_at_once(client, db):
     pair = api_login(client, "dave")
     headers = {"Authorization": f"Bearer {pair['access_token']}"}
     assert client.get("/api/auth/me", headers=headers).status_code == 200
-    assert client.post("/api/auth/logout", headers=headers, json={"refresh_token": pair["refresh_token"]}).status_code == 200
+    assert client.post("/api/auth/logout", headers=headers).status_code == 200
     assert client.get("/api/auth/me", headers=headers).status_code == 401           # the access token still has time left, the session is gone
-    assert client.post("/api/auth/token/refresh", json={"refresh_token": pair["refresh_token"]}).status_code == 401
 
 
 def test_cookie_refresh_and_logout_need_the_csrf_token(client, db):
@@ -228,6 +257,8 @@ def test_the_built_ui_is_public(db, tmp_path):
 
 
 def test_docs_are_off_by_default_and_need_a_user_when_enabled(db, monkeypatch):
+    monkeypatch.delenv("EBA_ENV", raising=False)
+    monkeypatch.delenv("EBA_ENABLE_DOCS", raising=False)
     c = TestClient(create_app(schema=db.schema))
     assert c.get("/openapi.json").status_code == 401 and c.get("/docs").status_code == 401
     assert c.get("/openapi.json", headers=db.bearer("user")).status_code == 404          # switched off
@@ -235,6 +266,41 @@ def test_docs_are_off_by_default_and_need_a_user_when_enabled(db, monkeypatch):
     c = TestClient(create_app(schema=db.schema))
     assert c.get("/openapi.json").status_code == 401 and c.get("/docs").status_code == 401
     assert c.get("/openapi.json", headers=db.bearer("user")).status_code == 200
+
+
+@pytest.mark.parametrize("enable,env", [("1", "production"), ("1", "staging"), ("1", ""), ("", "development"), ("0", "development")])
+def test_docs_stay_behind_a_login_outside_development(db, monkeypatch, enable, env):
+    monkeypatch.setenv("EBA_ENABLE_DOCS", enable)
+    monkeypatch.setenv("EBA_ENV", env)
+    c = TestClient(create_app(schema=db.schema))
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert c.get(path).status_code == 401
+
+
+def test_docs_pages_need_no_login_in_development_but_the_api_does(db, monkeypatch):
+    monkeypatch.setenv("EBA_ENABLE_DOCS", "1")
+    monkeypatch.setenv("EBA_ENV", "development")
+    c = TestClient(create_app(schema=db.schema))
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert c.get(path).status_code == 200
+    assert c.get("/api/public/banks").status_code == 401 and c.get("/api/meta").status_code == 401   # the calls still need the token
+
+
+def test_openapi_declares_the_bearer_scheme_on_every_non_public_operation(db, monkeypatch):
+    from app.modules.auth.presentation.middleware import PUBLIC
+
+    monkeypatch.setenv("EBA_ENABLE_DOCS", "1")
+    schema = TestClient(create_app(schema=db.schema), headers=db.bearer("user")).get("/openapi.json").json()
+    assert schema["components"]["securitySchemes"]["HTTPBearer"] == {
+        "type": "http", "scheme": "bearer", "bearerFormat": "JWT", "description": schema["components"]["securitySchemes"]["HTTPBearer"]["description"]}
+    checked = 0
+    for path, methods in schema["paths"].items():
+        for method, op in methods.items():
+            public = (method.upper(), path) in PUBLIC
+            assert (op.get("security") is None) is public, (method, path)
+            assert public or op["security"] == [{"HTTPBearer": []}]
+            checked += 1
+    assert checked > 40
 
 
 # ---- CSRF ------------------------------------------------------------------------------------------------------------

@@ -1,5 +1,7 @@
 from .settings import (
+    docs_open,
     get_enable_docs,
+    get_environment,
     get_cors_origins,
     get_ui_dir,
     get_user_id,
@@ -10,7 +12,9 @@ from .settings import (
 )
 
 __all__ = [
+    "docs_open",
     "get_enable_docs",
+    "get_environment",
     "get_cors_origins",
     "get_ui_dir",
     "get_user_id",

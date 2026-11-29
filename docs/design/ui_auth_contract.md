@@ -13,7 +13,7 @@ Tokens live in HttpOnly cookies: JavaScript never sees them and nothing is store
 | `GET /api/auth/me` | none | 200 `{"user_id","username","role","csrf_token"}` | use at start-up to learn whether a session exists (401 = go to login) and the role |
 | `GET /api/health` | none | 200 `{"status":"ok"\|"degraded"}` | public; details at `GET /api/health/details` (login) |
 
-API clients (scripts) use `POST /api/auth/token` (same body as login, answer has `access_token`, `refresh_token`, `expires_in`) with `Authorization: Bearer ...`; they need no CSRF header. The UI does not use them.
+API clients (scripts) use `POST /api/auth/token` (same body as login, answer has `access_token`, `expires_in`, `user`; no refresh token, no cookies; log in again after 15 minutes) with `Authorization: Bearer ...`; they need no CSRF header. The UI does not use them.
 
 ## Cookies
 

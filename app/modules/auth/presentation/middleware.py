@@ -8,7 +8,7 @@ from starlette.datastructures import Headers
 from starlette.requests import Request
 
 from app.core.api.errors import problem
-from app.core.config import get_cors_origins
+from app.core.config import docs_open, get_cors_origins
 from app.core.exceptions import AppError
 from app.core.logging import user_id_var
 from app.modules.auth.application import sessions, tokens
@@ -19,7 +19,7 @@ from app.modules.auth.domain.models import AuthUser
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 PUBLIC = frozenset({
     ("POST", "/api/auth/login"), ("POST", "/api/auth/token"), ("POST", "/api/auth/refresh"),
-    ("POST", "/api/auth/token/refresh"), ("POST", "/api/auth/logout"), ("GET", "/api/health"), ("HEAD", "/api/health"),
+    ("POST", "/api/auth/logout"), ("GET", "/api/health"), ("HEAD", "/api/health"),
 })
 DOC_PATHS = ("/docs", "/redoc", "/openapi.json")
 
@@ -30,7 +30,9 @@ def is_public(method: str, path: str) -> bool:
         return True
     if path == "/api" or path.startswith("/api/"):
         return False
-    return not (path in DOC_PATHS or path.startswith("/docs/"))
+    if path in DOC_PATHS or path.startswith("/docs/"):
+        return docs_open()
+    return True
 
 
 def origin_allowed(headers: Headers) -> bool:

@@ -55,3 +55,13 @@ def get_cors_origins() -> list[str]:
 def get_enable_docs() -> bool:
     """/docs, /redoc and /openapi.json are off unless EBA_ENABLE_DOCS=1; when on they require a logged-in user."""
     return os.getenv("EBA_ENABLE_DOCS", "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def get_environment() -> str:
+    """EBA_ENV: `development` or `production` (default: production, the safe one)."""
+    return os.getenv("EBA_ENV", "production").strip().lower()
+
+
+def docs_open() -> bool:
+    """The docs pages need no login only when EBA_ENABLE_DOCS=1 *and* EBA_ENV=development; the API calls they make still need a token."""
+    return get_enable_docs() and get_environment() == "development"

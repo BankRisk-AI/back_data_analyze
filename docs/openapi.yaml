@@ -46,7 +46,8 @@ paths:
     post:
       tags:
       - auth
-      summary: 'Log in (API client): tokens in the body'
+      summary: 'Log in (API client, Swagger UI): the access token in the body; no
+        refresh token, no cookies'
       operationId: auth_token
       requestBody:
         content:
@@ -60,7 +61,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TokenPair'
+                $ref: '#/components/schemas/AccessToken'
         '401':
           description: Error
           content:
@@ -94,49 +95,12 @@ paths:
           content:
             application/problem+json:
               schema: *id001
-  /api/auth/token/refresh:
-    post:
-      tags:
-      - auth
-      summary: Rotate a refresh token (API client)
-      operationId: auth_token_refresh
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RefreshBody'
-        required: true
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/TokenPair'
-        '401':
-          description: Error
-          content:
-            application/problem+json:
-              schema: *id001
-        '422':
-          description: Invalid request or parameter
-          content:
-            application/problem+json:
-              schema: *id001
   /api/auth/logout:
     post:
       tags:
       - auth
       summary: End the login session (revokes the refresh-token family)
       operationId: auth_logout
-      requestBody:
-        content:
-          application/json:
-            schema:
-              anyOf:
-              - $ref: '#/components/schemas/LogoutBody'
-              - type: 'null'
-              title: Body
       responses:
         '200':
           description: Successful Response
@@ -146,11 +110,6 @@ paths:
                 additionalProperties: true
                 type: object
                 title: Response Auth Logout
-        '422':
-          description: Invalid request or parameter
-          content:
-            application/problem+json:
-              schema: *id001
   /api/auth/me:
     get:
       tags:
@@ -169,6 +128,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/admin/users:
     get:
       tags:
@@ -185,6 +146,8 @@ paths:
                   $ref: '#/components/schemas/ManagedUser'
                 type: array
                 title: Response Admin List Users
+      security:
+      - HTTPBearer: []
     post:
       tags:
       - admin
@@ -213,6 +176,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/admin/users/{user_id}:
     patch:
       tags:
@@ -254,6 +219,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/admin/users/{user_id}/password:
     post:
       tags:
@@ -290,6 +257,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/admin/audit:
     get:
       tags:
@@ -326,6 +295,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/health:
     get:
       tags:
@@ -359,6 +330,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/meta:
     get:
       tags:
@@ -372,6 +345,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Meta'
+      security:
+      - HTTPBearer: []
   /api/jobs/{job_id}:
     get:
       tags:
@@ -403,6 +378,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/imports/{import_id}/jobs:
     get:
       tags:
@@ -431,6 +408,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/config:
     get:
       tags:
@@ -446,6 +425,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/IngestConfig'
+      security:
+      - HTTPBearer: []
   /api/imports:
     get:
       tags:
@@ -462,6 +443,8 @@ paths:
                   $ref: '#/components/schemas/ImportSummary'
                 type: array
                 title: Response List Imports
+      security:
+      - HTTPBearer: []
     post:
       tags:
       - ingest
@@ -510,6 +493,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/imports/{import_id}:
     get:
       tags:
@@ -540,6 +525,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/imports/{import_id}/staging:
     delete:
       tags:
@@ -595,6 +582,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/imports/{import_id}/load:
     post:
       tags:
@@ -640,6 +629,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/processing/config:
     get:
       tags:
@@ -655,6 +646,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProcessingConfig'
+      security:
+      - HTTPBearer: []
   /api/imports/{import_id}/datasets:
     get:
       tags:
@@ -692,6 +685,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/datasets/{file_id}:
     get:
       tags:
@@ -722,6 +717,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/datasets/{file_id}/preview:
     get:
       tags:
@@ -842,6 +839,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/datasets/{file_id}/items:
     get:
       tags:
@@ -926,6 +925,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/datasets/{file_id}/profile:
     get:
       tags:
@@ -997,6 +998,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/datasets/{file_id}/nulls:
     get:
       tags:
@@ -1072,6 +1075,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/datasets/{file_id}/histogram:
     get:
       tags:
@@ -1174,6 +1179,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/datasets/{file_id}/scatter:
     get:
       tags:
@@ -1278,6 +1285,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/imports/{import_id}/validation:
     post:
       tags:
@@ -1326,6 +1335,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
     get:
       tags:
       - processing
@@ -1359,6 +1370,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/periods:
     get:
       tags:
@@ -1375,6 +1388,8 @@ paths:
                   $ref: '#/components/schemas/PublicPeriod'
                 type: array
                 title: Response List Public Analysis Periods
+      security:
+      - HTTPBearer: []
   /api/public/versions/{version_id}/datasets/{dataset}/preview:
     get:
       tags:
@@ -1439,6 +1454,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/versions/{version_id}/datasets/{dataset}/profile:
     get:
       tags:
@@ -1486,6 +1503,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/versions/{version_id}/datasets/{dataset}/histogram:
     get:
       tags:
@@ -1560,6 +1579,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/versions/{version_id}/datasets/{dataset}/aggregate:
     get:
       tags:
@@ -1638,6 +1659,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/versions/{version_id}/datasets/{dataset}/scatter:
     get:
       tags:
@@ -1709,6 +1732,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/report-types:
     get:
       tags:
@@ -1730,6 +1755,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/report-types/{report_type}/years:
     get:
       tags:
@@ -1758,6 +1785,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/report-types/{report_type}/years/{year}/quarters:
     get:
       tags:
@@ -1794,6 +1823,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/banks:
     get:
       tags:
@@ -1846,6 +1877,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/banks/{bank_id}/panel:
     get:
       tags:
@@ -1876,6 +1909,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/panel/cross-section:
     get:
       tags:
@@ -1921,6 +1956,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/panel/features:
     get:
       tags:
@@ -1934,6 +1971,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PanelFeatures'
+      security:
+      - HTTPBearer: []
   /api/public/indicators/{indicator_id}/series:
     get:
       tags:
@@ -1971,6 +2010,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/alerts/profiles:
     get:
       tags:
@@ -1987,6 +2028,8 @@ paths:
                   $ref: '#/components/schemas/AlertProfile'
                 type: array
                 title: Response List Alert Profiles
+      security:
+      - HTTPBearer: []
   /api/public/alerts/summary:
     get:
       tags:
@@ -2021,6 +2064,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/alerts:
     get:
       tags:
@@ -2095,6 +2140,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/banks/{bank_id}/alerts:
     get:
       tags:
@@ -2136,6 +2183,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/public/alerts/{alert_id}:
     get:
       tags:
@@ -2177,6 +2226,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/options:
     get:
       tags:
@@ -2190,6 +2241,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MLOptions'
+      security:
+      - HTTPBearer: []
   /api/ml/datasets:
     get:
       tags:
@@ -2226,6 +2279,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
     post:
       tags:
       - ml
@@ -2258,6 +2313,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/datasets/{dataset_id}:
     get:
       tags:
@@ -2288,6 +2345,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/experiments:
     get:
       tags:
@@ -2324,6 +2383,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
     post:
       tags:
       - ml
@@ -2365,6 +2426,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/experiments/{experiment_id}:
     get:
       tags:
@@ -2395,6 +2458,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/experiments/{experiment_id}/cancel:
     post:
       tags:
@@ -2439,6 +2504,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/models:
     get:
       tags:
@@ -2483,6 +2550,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/models/compare:
     post:
       tags:
@@ -2506,6 +2575,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/models/{model_id}:
     get:
       tags:
@@ -2536,6 +2607,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
     delete:
       tags:
       - ml
@@ -2587,6 +2660,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/models/{model_id}/champion:
     post:
       tags:
@@ -2631,6 +2706,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/models/{model_id}/archive:
     post:
       tags:
@@ -2683,6 +2760,8 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
   /api/ml/predictions:
     get:
       tags:
@@ -2734,8 +2813,32 @@ paths:
           content:
             application/problem+json:
               schema: *id001
+      security:
+      - HTTPBearer: []
 components:
   schemas:
+    AccessToken:
+      properties:
+        token_type:
+          type: string
+          title: Token Type
+          default: Bearer
+        access_token:
+          type: string
+          title: Access Token
+        expires_in:
+          type: integer
+          title: Expires In
+        user:
+          $ref: '#/components/schemas/UserOut'
+      type: object
+      required:
+      - access_token
+      - expires_in
+      - user
+      title: AccessToken
+      description: 'Answer of POST /api/auth/token: only the short-lived access token
+        (send it as `Authorization: Bearer`); log in again when it expires.'
     Aggregate:
       properties:
         version_id:
@@ -4211,15 +4314,6 @@ components:
       - username
       - password
       title: LoginRequest
-    LogoutBody:
-      properties:
-        refresh_token:
-          anyOf:
-          - type: string
-          - type: 'null'
-          title: Refresh Token
-      type: object
-      title: LogoutBody
     MLOptions:
       properties:
         grids:
@@ -5075,15 +5169,6 @@ components:
       - processing
       - failed_last_24h
       title: QueueState
-    RefreshBody:
-      properties:
-        refresh_token:
-          type: string
-          title: Refresh Token
-      type: object
-      required:
-      - refresh_token
-      title: RefreshBody
     ReportQuarter:
       properties:
         period:
@@ -5302,30 +5387,6 @@ components:
       title: SessionOut
       description: 'Cookie login: the tokens are in HttpOnly cookies; `csrf_token`
         goes into the X-CSRF-Token header of every POST/PUT/PATCH/DELETE.'
-    TokenPair:
-      properties:
-        token_type:
-          type: string
-          title: Token Type
-          default: Bearer
-        access_token:
-          type: string
-          title: Access Token
-        refresh_token:
-          type: string
-          title: Refresh Token
-        expires_in:
-          type: integer
-          title: Expires In
-        user:
-          $ref: '#/components/schemas/UserOut'
-      type: object
-      required:
-      - access_token
-      - refresh_token
-      - expires_in
-      - user
-      title: TokenPair
     TopValue:
       properties:
         value:
@@ -5513,6 +5574,13 @@ components:
       - lo
       - hi
       title: ValueRange
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access token from POST /api/auth/token (paste the token only, without
+        'Bearer ').
 tags:
 - name: system
   description: Health, enumerations and the state of any job.
