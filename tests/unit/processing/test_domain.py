@@ -3,7 +3,11 @@ import math
 import pytest
 from app.core.exceptions import InvalidParameter
 from app.modules.eba_processing.domain import RULES, column_role, parse_dims
-from app.modules.eba_processing.domain.binning import clip_bounds, make_edges, transform_bounds
+from app.modules.eba_processing.domain.binning import (
+    clip_bounds,
+    make_edges,
+    transform_bounds,
+)
 
 
 def test_linear_edges_are_equally_spaced():

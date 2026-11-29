@@ -17,15 +17,29 @@ from app.modules.eba_ml.application.config import load_ml_config
 from app.modules.eba_ml.application.dataset import build_dataset, save_dataset
 from app.modules.eba_ml.application.io import get_logger, write_json
 from app.modules.eba_ml.application.models import SEED
-from app.modules.eba_ml.application.training.assembly import assemble_result, build_split_report
-from app.modules.eba_ml.application.training.final_test import evaluate_final_test
-from app.modules.eba_ml.application.training.metrics import compute_pooled_metrics
-from app.modules.eba_ml.application.training.oof import FoldDiagnostic, refit_folds
+from app.modules.eba_ml.application.training.assembly import (
+    assemble_result,
+    build_split_report,
+)
+from app.modules.eba_ml.application.training.final_test import (
+    evaluate_final_test,
+)
+from app.modules.eba_ml.application.training.metrics import (
+    compute_pooled_metrics,
+)
+from app.modules.eba_ml.application.training.oof import (
+    FoldDiagnostic,
+    refit_folds,
+)
 from app.modules.eba_ml.application.training.search import run_fold_search
 from app.modules.eba_ml.application.training.trainers import oob_curve
 from app.modules.eba_ml.domain.labels import LABEL_OPTIONS, build_labels
 from app.modules.eba_ml.domain.operating_point import freeze_operating_point
-from app.modules.eba_rules.public import choose_r1_margin, r1_margin_grid_pp, regulatory_levels
+from app.modules.eba_rules.public import (
+    choose_r1_margin,
+    r1_margin_grid_pp,
+    regulatory_levels,
+)
 
 
 def train(

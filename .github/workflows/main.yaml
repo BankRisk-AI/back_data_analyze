@@ -9,8 +9,17 @@ on:
       - main
 
 jobs:
+  dependency_audit:
+    uses: ./.github/workflows/audit_library.yaml
+
+  security_scan:
+    needs: dependency_audit
+    uses: ./.github/workflows/security.yaml
+
   code_formatter:
+    needs: security_scan
     uses: ./.github/workflows/structure.yaml
 
   test:
+    needs: code_formatter
     uses: ./.github/workflows/test.yaml

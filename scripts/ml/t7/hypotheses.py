@@ -14,7 +14,13 @@ from __future__ import annotations
 
 import numpy as np
 from app.modules.eba_ml.domain.operating_point import compute_f2_threshold
-from app.modules.eba_rules.public import choose_r1_margin, r0_alert, r1_alert, r1_margin_grid_pp, regulatory_levels
+from app.modules.eba_rules.public import (
+    choose_r1_margin,
+    r0_alert,
+    r1_alert,
+    r1_margin_grid_pp,
+    regulatory_levels,
+)
 
 from scripts.hypotheses.context import load_settings
 from scripts.hypotheses.h1b import _equal_volume_selection

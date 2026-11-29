@@ -6,9 +6,22 @@ from datetime import datetime, timedelta, timezone
 import jwt
 import pytest
 from app.modules.auth.application import passwords, tokens
-from app.modules.auth.application.config import jwt_secret, override_settings, reset_settings
-from app.modules.auth.domain.exceptions import AuthConfigError, TokenExpired, TokenInvalid, WeakPassword
-from app.modules.auth.domain.rules import after_failed_login, is_locked, password_problems
+from app.modules.auth.application.config import (
+    jwt_secret,
+    override_settings,
+    reset_settings,
+)
+from app.modules.auth.domain.exceptions import (
+    AuthConfigError,
+    TokenExpired,
+    TokenInvalid,
+    WeakPassword,
+)
+from app.modules.auth.domain.rules import (
+    after_failed_login,
+    is_locked,
+    password_problems,
+)
 from app.modules.auth.presentation.middleware import is_public
 
 USER = {"user_id": 7, "username": "alice", "role": "user", "token_version": 3}

@@ -2,7 +2,10 @@
 declare require_admin. Walks the real application routes (no database: the application is only built)."""
 
 import pytest
-from app.modules.auth.presentation.dependencies import require_admin, require_user
+from app.modules.auth.presentation.dependencies import (
+    require_admin,
+    require_user,
+)
 from app.modules.auth.presentation.middleware import is_public
 from fastapi.routing import APIRoute
 

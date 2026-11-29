@@ -6,7 +6,10 @@ from app.core.exceptions import InvalidParameter, NotFoundError
 from app.core.panel_reader import load_panel
 from app.core.read_session import read_session
 from app.core.specialists import specialist_leis
-from app.modules.eba_public_analysis.domain.constants import FEATURES, FLAG_DESCRIPTIONS
+from app.modules.eba_public_analysis.domain.constants import (
+    FEATURES,
+    FLAG_DESCRIPTIONS,
+)
 from app.modules.eba_public_analysis.infrastructure.db import validate_page
 
 

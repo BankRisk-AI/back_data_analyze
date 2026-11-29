@@ -62,8 +62,12 @@ def make_import_worker():
     from app.core.config import get_schema, get_storage_dir
     from app.core.worker import JobHandlerRegistry
     from app.modules.eba_ingest.application.job_worker import ImportWorker
-    from app.modules.eba_ingest.application.worker_handler import register_handlers
-    from app.modules.eba_processing.application.worker_handler import register_handlers as register_validation_handlers
+    from app.modules.eba_ingest.application.worker_handler import (
+        register_handlers,
+    )
+    from app.modules.eba_processing.application.worker_handler import (
+        register_handlers as register_validation_handlers,
+    )
     registry = JobHandlerRegistry()
     register_handlers(registry, get_storage_dir(), get_schema())
     register_validation_handlers(registry, get_schema())

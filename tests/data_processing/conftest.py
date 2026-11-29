@@ -133,7 +133,10 @@ TEST_PASSWORD = "correct-horse-battery-1"
 @pytest.fixture(scope="session", autouse=True)
 def _cheap_argon2():
     """argon2id with the minimum cost: the tests hash many passwords."""
-    from app.modules.auth.application.config import override_settings, reset_settings
+    from app.modules.auth.application.config import (
+        override_settings,
+        reset_settings,
+    )
     override_settings(argon2_memory_kib=8, argon2_time_cost=1, argon2_parallelism=1)
     yield
     reset_settings()

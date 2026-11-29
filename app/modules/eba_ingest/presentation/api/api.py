@@ -4,7 +4,14 @@ from __future__ import annotations
 from fastapi import FastAPI
 
 from app.core.api import create_base_app, mount_ui
-from app.core.config import get_cors_origins, get_max_upload_bytes, get_schema, get_storage_dir, get_ui_dir, get_user_id
+from app.core.config import (
+    get_cors_origins,
+    get_max_upload_bytes,
+    get_schema,
+    get_storage_dir,
+    get_ui_dir,
+    get_user_id,
+)
 from app.modules.auth.public import install_auth
 from app.modules.eba_ingest.presentation.api.router import build_router
 from app.modules.eba_ingest.presentation.api.schemas import (  # noqa: F401  (re-exported for existing imports)

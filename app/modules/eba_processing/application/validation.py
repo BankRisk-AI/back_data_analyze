@@ -10,10 +10,21 @@ from app.core.config import get_schema
 from app.core.database import connect
 from app.core.logging import get_logger
 from app.modules.eba_processing.application.session import read_session
-from app.modules.eba_processing.domain import RULES, FileValidation, ImportNotFound, NothingToValidate, ValidationReport
+from app.modules.eba_processing.domain import (
+    RULES,
+    FileValidation,
+    ImportNotFound,
+    NothingToValidate,
+    ValidationReport,
+)
 from app.modules.eba_processing.infrastructure import jobs
-from app.modules.eba_processing.infrastructure.datasets import import_exists, list_datasets
-from app.modules.eba_processing.infrastructure.validation_sql import RULE_FUNCTIONS
+from app.modules.eba_processing.infrastructure.datasets import (
+    import_exists,
+    list_datasets,
+)
+from app.modules.eba_processing.infrastructure.validation_sql import (
+    RULE_FUNCTIONS,
+)
 
 logger = get_logger(__name__)
 

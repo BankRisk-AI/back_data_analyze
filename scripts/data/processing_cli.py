@@ -54,7 +54,10 @@ def main(argv=None) -> int:
         print(json.dumps(config, indent=2))
         return 0
     from app.core.exceptions import AppError
-    from app.modules.eba_processing.application.validation import report_to_dict, run_validation
+    from app.modules.eba_processing.application.validation import (
+        report_to_dict,
+        run_validation,
+    )
     try:
         report = report_to_dict(run_validation(a.import_id, get_schema(), emit=lambda message, percent: print(f"  {percent:3d}%  {message}", file=sys.stderr)))
     except AppError as e:

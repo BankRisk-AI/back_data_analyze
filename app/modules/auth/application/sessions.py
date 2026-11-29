@@ -8,7 +8,12 @@ from datetime import datetime, timezone
 from app.core.database import connect
 from app.modules.auth.application import passwords, tokens
 from app.modules.auth.application.config import get_settings
-from app.modules.auth.domain.exceptions import InvalidCredentials, TokenExpired, TokenInvalid, TokenRevoked
+from app.modules.auth.domain.exceptions import (
+    InvalidCredentials,
+    TokenExpired,
+    TokenInvalid,
+    TokenRevoked,
+)
 from app.modules.auth.domain.models import AuthUser
 from app.modules.auth.domain.rules import after_failed_login, is_locked
 from app.modules.auth.infrastructure import repository as repo

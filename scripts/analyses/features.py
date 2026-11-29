@@ -8,7 +8,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from scripts.analyses.dataset import TEST_END, TEST_START, TRAIN_END
-from scripts.analyses.draw_graph import DEFAULT_INDICATORS, NPL_BREAK, _month_end
+from scripts.analyses.draw_graph import (
+    DEFAULT_INDICATORS,
+    NPL_BREAK,
+    _month_end,
+)
 from scripts.analyses.events import auc
 
 VARIANTS = ("raw", "rank", "rz", "chg", "chg_rank", "chg_pct", "vol")

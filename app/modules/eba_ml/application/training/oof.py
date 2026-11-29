@@ -9,7 +9,11 @@ import time
 from typing import Any, Callable
 
 import numpy as np
-from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
+from sklearn.metrics import (
+    average_precision_score,
+    brier_score_loss,
+    roc_auc_score,
+)
 
 from app.modules.eba_ml.application.dataset import folds
 from app.modules.eba_ml.application.models import model_factory

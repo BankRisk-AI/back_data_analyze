@@ -6,7 +6,10 @@ from fastapi import FastAPI
 from app.core.config import get_schema
 from app.modules.auth.application.config import jwt_secret
 from app.modules.auth.presentation.middleware import PUBLIC, AuthMiddleware
-from app.modules.auth.presentation.router import build_admin_router, build_auth_router
+from app.modules.auth.presentation.router import (
+    build_admin_router,
+    build_auth_router,
+)
 
 
 def install_auth(app: FastAPI, schema: str | None = None) -> None:

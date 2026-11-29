@@ -21,7 +21,12 @@ import shap
 from scripts.analyses.draw_graph import _month_end
 from scripts.ml.t7 import models as mdl
 from scripts.ml.t7.chapter3 import h5_table
-from scripts.ml.t7.dataset import FEATURES, build_data, cv_groups, load_panel_rows
+from scripts.ml.t7.dataset import (
+    FEATURES,
+    build_data,
+    cv_groups,
+    load_panel_rows,
+)
 from scripts.ml.t7.evaluate import SEED
 from scripts.ml.t7.run import Variant
 

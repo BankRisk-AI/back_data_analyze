@@ -21,11 +21,28 @@ import matplotlib.pyplot as plt
 
 from scripts.analyses.draw_graph import _month_end
 from scripts.analyses.feature_cards import CATEGORY
-from scripts.analyses.validity import PLAUSIBILITY, _months_between, bank_info, published, unit_meta
+from scripts.analyses.validity import (
+    PLAUSIBILITY,
+    _months_between,
+    bank_info,
+    published,
+    unit_meta,
+)
 from scripts.hypotheses.h5 import _linear_shap
 from scripts.ml.t7 import models as mdl
-from scripts.ml.t7.dataset import FEATURES, build_data, cv_groups, load_panel_rows
-from scripts.ml.t7.evaluate import SEED, cluster_bootstrap, full_report, metrics, top_share_counts
+from scripts.ml.t7.dataset import (
+    FEATURES,
+    build_data,
+    cv_groups,
+    load_panel_rows,
+)
+from scripts.ml.t7.evaluate import (
+    SEED,
+    cluster_bootstrap,
+    full_report,
+    metrics,
+    top_share_counts,
+)
 from scripts.ml.t7.run import Variant
 
 FAMILIES = ("Capital", "Asset quality", "Earnings", "Growth", "Concentration")

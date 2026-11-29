@@ -30,7 +30,15 @@ from scripts.analyses.draw_graph import (
     _month_end,
     winsorised_rows,
 )
-from scripts.analyses.events import E1_MINIMA, HORIZON, auc, episode_starts, period_medians, unit, unit_sort_key
+from scripts.analyses.events import (
+    E1_MINIMA,
+    HORIZON,
+    auc,
+    episode_starts,
+    period_medians,
+    unit,
+    unit_sort_key,
+)
 from scripts.analyses.feature_cards import (
     _auc,
     _bootstrap_ci,

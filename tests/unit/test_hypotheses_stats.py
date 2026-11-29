@@ -1,6 +1,11 @@
 """scripts/hypotheses/stats.py: bank-cluster bootstrap, Wilcoxon, Holm."""
 import numpy as np
-from scripts.hypotheses.stats import bootstrap_metric_difference, bootstrap_recall_difference, holm_adjust, wilcoxon_one_sided
+from scripts.hypotheses.stats import (
+    bootstrap_metric_difference,
+    bootstrap_recall_difference,
+    holm_adjust,
+    wilcoxon_one_sided,
+)
 from sklearn.metrics import average_precision_score
 
 

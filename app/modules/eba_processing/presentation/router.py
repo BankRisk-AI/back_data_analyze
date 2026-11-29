@@ -7,7 +7,13 @@ from fastapi import APIRouter, Depends, Query, Request
 
 from app.core.api import problem_responses
 from app.core.config import get_schema
-from app.modules.auth.public import AuthUser, audited, mark_job_author, require_admin, require_user
+from app.modules.auth.public import (
+    AuthUser,
+    audited,
+    mark_job_author,
+    require_admin,
+    require_user,
+)
 from app.modules.eba_processing.application import analytics as analytics_uc
 from app.modules.eba_processing.application import datasets as datasets_uc
 from app.modules.eba_processing.application import validation as validation_uc

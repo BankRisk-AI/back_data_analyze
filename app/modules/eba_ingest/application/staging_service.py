@@ -21,11 +21,17 @@ from app.modules.eba_ingest.application.upload_service import (
 from app.modules.eba_ingest.domain import IngestError, UnreadableFile
 from app.modules.eba_ingest.domain.constants import DATA_TYPES
 from app.modules.eba_ingest.domain.models import FileReport, IngestReport
-from app.modules.eba_ingest.domain.services.file_detector import classify_name, missing_required, normalise_header
+from app.modules.eba_ingest.domain.services.file_detector import (
+    classify_name,
+    missing_required,
+    normalise_header,
+)
 from app.modules.eba_ingest.infrastructure.database import repositories as repo
 from app.modules.eba_ingest.infrastructure.readers import readers
 from app.modules.eba_ingest.infrastructure.staging import staging
-from app.modules.eba_ingest.infrastructure.staging.period_report import fill_period_report
+from app.modules.eba_ingest.infrastructure.staging.period_report import (
+    fill_period_report,
+)
 from app.shared.staging import staging_identifier, staging_qualified
 
 Emit = "callable[[str, int], None]"

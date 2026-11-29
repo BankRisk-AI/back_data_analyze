@@ -4,7 +4,11 @@ from __future__ import annotations
 from app.core.exceptions import BadRequestError, InvalidParameter, NotFoundError
 from app.core.read_session import read_session
 from app.core.specialists import specialist_leis
-from app.modules.eba_rules.application.profiles import active_profile_name, load_profile, profile_labels
+from app.modules.eba_rules.application.profiles import (
+    active_profile_name,
+    load_profile,
+    profile_labels,
+)
 from app.modules.eba_rules.domain.constants import MAX_PAGE_SIZE
 
 

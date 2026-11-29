@@ -23,7 +23,10 @@ def main(argv: list[str] | None = None) -> None:
     select_target(a.target)
     from app.core.config import get_schema
     from app.core.database import connect
-    from app.modules.eba_ml.application.registry import import_t3_primary_experiment, update_t3_shap_model_cards
+    from app.modules.eba_ml.application.registry import (
+        import_t3_primary_experiment,
+        update_t3_shap_model_cards,
+    )
     conn = connect(get_schema())
     try:
         if a.register:

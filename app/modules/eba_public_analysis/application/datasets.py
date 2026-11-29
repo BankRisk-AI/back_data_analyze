@@ -5,7 +5,10 @@ from psycopg2 import sql
 from app.core.database import connect
 from app.core.exceptions import InvalidParameter
 from app.modules.eba_public_analysis.domain import DATASETS
-from app.modules.eba_public_analysis.infrastructure.db import ensure_active, validate_page
+from app.modules.eba_public_analysis.infrastructure.db import (
+    ensure_active,
+    validate_page,
+)
 
 
 def _view(dataset: str) -> str:

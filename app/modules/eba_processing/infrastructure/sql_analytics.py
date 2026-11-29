@@ -6,11 +6,28 @@ import math
 from psycopg2 import sql
 
 from app.core.exceptions import InvalidParameter
-from app.modules.eba_processing.domain import TOP_VALUES_MAX_DISTINCT, Filters, column_role
-from app.modules.eba_processing.domain.binning import clip_bounds, make_edges, transform_bounds
+from app.modules.eba_processing.domain import (
+    TOP_VALUES_MAX_DISTINCT,
+    Filters,
+    column_role,
+)
+from app.modules.eba_processing.domain.binning import (
+    clip_bounds,
+    make_edges,
+    transform_bounds,
+)
 from app.modules.eba_processing.infrastructure.datasets import Dataset
-from app.modules.eba_processing.infrastructure.sql_filters import clause, conditions, where
-from app.shared.sql.predicates import NUMBER_REGEX, aggregate_rows_predicate, blank_text, numeric_amount
+from app.modules.eba_processing.infrastructure.sql_filters import (
+    clause,
+    conditions,
+    where,
+)
+from app.shared.sql.predicates import (
+    NUMBER_REGEX,
+    aggregate_rows_predicate,
+    blank_text,
+    numeric_amount,
+)
 
 NUM = numeric_amount("amount")
 BLANK_AMOUNT = blank_text("amount")

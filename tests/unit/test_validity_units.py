@@ -8,7 +8,12 @@ import matplotlib
 matplotlib.use("Agg")
 
 from scripts.analyses import validity  # noqa: E402
-from scripts.analyses.events import RECOMMENDED, label_rows, print_events, unit_sort_key  # noqa: E402
+from scripts.analyses.events import (  # noqa: E402
+    RECOMMENDED,
+    label_rows,
+    print_events,
+    unit_sort_key,
+)
 
 FIELDS = ("cet1_ratio", "tier1_ratio", "total_capital_ratio", "leverage_ratio", "npl_ratio", "stage2_share",
           "roe_annualised", "nace_hhi", "sovereign_hhi", "loan_growth_qoq", "loan_growth_yoy", "npl_delta_qoq",

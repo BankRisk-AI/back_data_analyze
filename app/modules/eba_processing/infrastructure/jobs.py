@@ -3,7 +3,10 @@ from __future__ import annotations
 
 from psycopg2.extras import Json
 
-from app.modules.eba_processing.domain import VALIDATION_JOB_KIND, VALIDATION_STEP
+from app.modules.eba_processing.domain import (
+    VALIDATION_JOB_KIND,
+    VALIDATION_STEP,
+)
 
 
 def active_job(cur, import_id: int):

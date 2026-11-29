@@ -22,7 +22,12 @@ import tempfile
 import time
 from pathlib import Path
 
-from scripts.common import EDITIONS, init_all_modules, select_target, target_summary
+from scripts.common import (
+    EDITIONS,
+    init_all_modules,
+    select_target,
+    target_summary,
+)
 
 PRODUCTION_DATABASE = "eba"
 REPO = Path(__file__).resolve().parents[2]

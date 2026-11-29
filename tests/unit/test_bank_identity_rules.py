@@ -2,7 +2,13 @@
 import itertools
 
 import pytest
-from app.modules.eba_ingest.domain.bank_identity import AmbiguousBankIdentity, BankMetadata, edition_rank, merge_metadata, resolve_leis
+from app.modules.eba_ingest.domain.bank_identity import (
+    AmbiguousBankIdentity,
+    BankMetadata,
+    edition_rank,
+    merge_metadata,
+    resolve_leis,
+)
 
 
 def _meta(name, edition, previous=(), country="DE", finrep=True):

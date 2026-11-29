@@ -4,8 +4,14 @@ import stat
 
 import pytest
 from app.modules.eba_ingest.application.load_service import _metadata
-from app.modules.eba_ingest.domain.services.file_detector import classify_name, missing_required, normalise_header
-from app.modules.eba_ingest.infrastructure.readers.readers import xlsx_bank_list_sheet
+from app.modules.eba_ingest.domain.services.file_detector import (
+    classify_name,
+    missing_required,
+    normalise_header,
+)
+from app.modules.eba_ingest.infrastructure.readers.readers import (
+    xlsx_bank_list_sheet,
+)
 from app.modules.eba_ingest.infrastructure.storage.storage import store
 from openpyxl import Workbook
 

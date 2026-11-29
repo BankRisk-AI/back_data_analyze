@@ -14,7 +14,14 @@ from app.core.panel_reader import continuity_keys, load_panel
 
 from scripts.analyses.dataset import TEST_END, TEST_START, TRAIN_END
 from scripts.analyses.draw_graph import DEFAULT_INDICATORS
-from scripts.analyses.events import RECOMMENDED, LabelSpec, episode_starts, label_rows, unit, unit_sort_key
+from scripts.analyses.events import (
+    RECOMMENDED,
+    LabelSpec,
+    episode_starts,
+    label_rows,
+    unit,
+    unit_sort_key,
+)
 from scripts.analyses.features import build_features
 from scripts.analyses.panel_data import _read_only_cursor
 from scripts.analyses.validity import FINAL

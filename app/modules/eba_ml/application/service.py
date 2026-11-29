@@ -7,7 +7,15 @@ from app.core.config import get_schema
 from app.core.database import connect
 from app.core.exceptions import BadRequestError, InvalidParameter, NotFoundError
 from app.modules.eba_ml.application import lifecycle
-from app.modules.eba_ml.domain.constants import ALGORITHMS, FEATURE_SETS, GRIDS, LABEL_OPTIONS, MAX_BUDGET, TAIL_QUANTILES, THRESHOLDS
+from app.modules.eba_ml.domain.constants import (
+    ALGORITHMS,
+    FEATURE_SETS,
+    GRIDS,
+    LABEL_OPTIONS,
+    MAX_BUDGET,
+    TAIL_QUANTILES,
+    THRESHOLDS,
+)
 from app.modules.eba_ml.domain.exceptions import ProtectedModelError
 from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
 

@@ -53,7 +53,17 @@ def test_permanent_series_break_only_nulls_cross_definition_growth():
 
 # --- AUD-4b: configurable loan series break, ROE flags ---------------------------------
 
-from app.core.panel import FactIndex, PanelContext, _flags, _npl_ratio, _quarterly_changes, _roe, _yearly_growth, loan_series_break, npl_series_break  # noqa: E402
+from app.core.panel import (  # noqa: E402
+    FactIndex,
+    PanelContext,
+    _flags,
+    _npl_ratio,
+    _quarterly_changes,
+    _roe,
+    _yearly_growth,
+    loan_series_break,
+    npl_series_break,
+)
 
 
 def _ctx(loan_break, npl_break=date(2020, 6, 30), periods=(date(2019, 12, 31), date(2020, 12, 31))):

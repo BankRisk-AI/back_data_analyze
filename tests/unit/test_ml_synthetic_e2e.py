@@ -11,7 +11,14 @@ from datetime import date
 import numpy as np
 import pytest
 
-from ml_synthetic import _FEATURES, R0, _dataset, _make_panel, _row, _two_configs  # noqa: F401
+from ml_synthetic import (  # noqa: F401
+    _FEATURES,
+    R0,
+    _dataset,
+    _make_panel,
+    _row,
+    _two_configs,
+)
 
 
 def test_training_is_deterministic_and_complete(tmp_path, monkeypatch):

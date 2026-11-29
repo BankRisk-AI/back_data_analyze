@@ -10,7 +10,13 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from scripts.common import EDITIONS, edition_files, make_import_worker, select_target, target_summary
+from scripts.common import (
+    EDITIONS,
+    edition_files,
+    make_import_worker,
+    select_target,
+    target_summary,
+)
 
 REPORT = Path("docs/design/stage2_preflight.md")
 DIAGNOSIS = ("The two remaining groups are in `2020S/tr_cre.csv` and are class (iii): "
@@ -25,7 +31,9 @@ def collisions_of(worker, directory: Path, label: str) -> list[dict]:
     from app.core.database import connect
     from app.core.preflight import collision_check
     from app.modules.eba_ingest.application.upload_service import enqueue_import
-    from app.modules.eba_processing.application.validation import enqueue_validation
+    from app.modules.eba_processing.application.validation import (
+        enqueue_validation,
+    )
     import_id = enqueue_import(edition_files(directory), get_storage_dir(), user_id=get_user_id(),
                                edition_label=label, schema=get_schema())
     worker.process_one()

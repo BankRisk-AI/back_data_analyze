@@ -9,7 +9,11 @@ from app.modules.auth.application import sessions, tokens, users
 from app.modules.auth.application.config import cookie_secure, get_settings
 from app.modules.auth.domain.exceptions import CsrfFailed, TokenInvalid
 from app.modules.auth.domain.models import AuthUser
-from app.modules.auth.presentation.dependencies import request_id_of, require_admin, require_user
+from app.modules.auth.presentation.dependencies import (
+    request_id_of,
+    require_admin,
+    require_user,
+)
 from app.modules.auth.presentation.middleware import origin_allowed
 from app.modules.auth.presentation.schemas import (
     AccessToken,

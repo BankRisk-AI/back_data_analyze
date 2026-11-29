@@ -8,7 +8,11 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from app.modules.auth.application.config import AuthSettings, get_settings, jwt_secret
+from app.modules.auth.application.config import (
+    AuthSettings,
+    get_settings,
+    jwt_secret,
+)
 from app.modules.auth.domain.exceptions import TokenExpired, TokenInvalid
 
 ALGORITHM = "HS256"
