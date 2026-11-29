@@ -70,6 +70,12 @@ def unit(row: dict):
     return row.get("unit", row["bank_id"])
 
 
+def unit_sort_key(key) -> tuple:
+    """Stable order for mixed units: plain banks (digits) by number first, then groups by name."""
+    text = str(key)
+    return (0, int(text), "") if text.isdigit() else (1, 0, text)
+
+
 def _forward_change(index: dict, row: dict, indicator: str, months: int = HORIZON):
     """x(t + months) - x(t) for the same economic bank, or None."""
     later = index.get((unit(row), _month_end(row["period"], months)))

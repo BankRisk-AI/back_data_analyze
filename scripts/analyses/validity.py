@@ -30,7 +30,7 @@ from scripts.analyses.draw_graph import (
     _month_end,
     winsorised_rows,
 )
-from scripts.analyses.events import E1_MINIMA, HORIZON, auc, episode_starts, period_medians, unit
+from scripts.analyses.events import E1_MINIMA, HORIZON, auc, episode_starts, period_medians, unit, unit_sort_key
 from scripts.analyses.feature_cards import (
     _auc,
     _bootstrap_ci,
@@ -43,6 +43,7 @@ from scripts.analyses.feature_cards import (
     print_cards,
 )
 from scripts.analyses.features import build_features
+from scripts.analyses.panel_data import get_panel
 
 # features kept by the rule on the original label; used to compare label variants (point 10)
 KEPT = ("cet1_ratio:rz", "tier1_ratio:vol", "npl_ratio:chg", "roe_annualised:raw")
@@ -90,8 +91,8 @@ LABEL_VARIANTS = (
 
 # ---------- helpers ----------
 
-def bank_info() -> dict[int, dict]:
-    """{bank_id: {name, country, finrep}} from the bank table (read-only)."""
+def bank_info() -> dict:
+    """{bank_id: {name, country, finrep, unit}} and {group_id: same, of the newest member} (read-only)."""
     import psycopg2
     url = os.environ.get("DATABASE_URL")
     if not url:
@@ -113,26 +114,31 @@ def bank_info() -> dict[int, dict]:
             for b, n, c, f, lei in cur.fetchall():
                 leis[b] = lei
                 info[b] = {"name": (n or "").strip(), "country": (c or "").strip(), "finrep": f}
-            # economic banks (CW-2): every bank_id knows its unit; a group has an entry of its own (its newest LEI)
+            # economic banks (CW-2): every bank_id knows its unit; a group has an entry of its own, the one of its
+            # member with the latest panel period (ties: the later one in the crosswalk file)
+            last: dict = {}
+            for row in get_panel(cur=cur):                       # the one panel reader: last period of every bank
+                last[row["bank_id"]] = max(row["period"], last.get(row["bank_id"], date.min))
             groups = approved_crosswalks()
             for b in list(info):
-                key = groups.get(leis[b]) or str(b)
-                info[b]["unit"] = key
+                info[b]["unit"] = groups.get(leis[b]) or str(b)
+            order = list(groups)                                   # LEIs in file order
             for group_id in set(groups.values()):
                 members = [b for b in leis if groups.get(leis[b]) == group_id]
                 if members:
-                    info[group_id] = dict(info[max(members, key=lambda m: _member_order(groups, leis, m))], unit=group_id)
+                    newest = max(members, key=lambda m: (last.get(m) or date.min, order.index(leis[m])))
+                    info[group_id] = dict(info[newest], unit=group_id)
             return info
     finally:
         conn.close()
 
 
-def _member_order(groups: dict, leis: dict, bank_id: int) -> int:
-    """Position of the bank's LEI in the crosswalk file: the last member is the newest LEI of its group."""
-    import yaml
-    order = [str(m["lei"]).strip() for g in yaml.safe_load(open("config/bank_crosswalk.yaml", encoding="utf-8"))["crosswalks"]
-             for m in g["members"]]
-    return order.index(leis[bank_id]) if leis[bank_id] in order else -1
+def unit_meta(info: dict, key) -> dict:
+    """Bank metadata (name, country, finrep) of an economic bank: a group's newest member, or the bank itself.
+    `key` is a unit (group id or str(bank_id)) or a bank_id."""
+    if key in info:
+        return info[key]
+    return info.get(int(key), {}) if str(key).isdigit() else {}
 
 
 def _bank_periods(rows: list[dict], key=unit) -> dict:
@@ -207,7 +213,7 @@ def print_censoring(rows: list[dict], items: list[dict], info: dict):
     print(f"banks: {len(periods)}; leaving before {last}: {len(exits)}")
     per_year = sorted(Counter(p.year for p in exits.values()).items())
     print("exits per year: " + ", ".join(f"{y}: {n}" for y, n in per_year))
-    per_country = Counter(info.get(b, {}).get("country", "?") for b in exits).most_common(8)
+    per_country = Counter(unit_meta(info, b).get("country") or "?" for b in exits).most_common(8)
     print("exits per country: " + ", ".join(f"{c}: {n}" for c, n in per_country))
     print(f"labels unknown although t+12m is inside the data: {len(unknown)}; "
           f"because the bank left the sample: {len(censored)}")
@@ -245,8 +251,8 @@ def print_censoring(rows: list[dict], items: list[dict], info: dict):
     print("\nleavers with the weakest capital at their last report")
     for b in ranked[:10]:
         r = row_at[(b, exits[b])]
-        d = info.get(b, {})
-        print(f"  {b:5d} {d.get('country', ''):2s} last={exits[b]} CET1={_fmt(r['cet1_ratio'])} "
+        d = unit_meta(info, b)
+        print(f"  {str(b):>5} {d.get('country', ''):2s} last={exits[b]} CET1={_fmt(r['cet1_ratio'])} "
               f"NPL={_fmt(r['npl_ratio'])} ROE={_fmt(r['roe_annualised'])} "
               f"recent event={'yes' if recent[b] else 'no '} {d.get('name', '')[:45]}")
     FINDINGS["1 leaving the sample"] = (
@@ -292,8 +298,10 @@ def print_publication_lag(rows: list[dict], items: list[dict], known: list[dict]
     for p in periods:
         by_edition[edition_year(p)].append(p)
     print("edition  published (approx.)  reference dates                      lag in months")
+    all_lags = []
     for year, refs in sorted(by_edition.items()):
         lags = [_months_between(p, published(p)) for p in refs]
+        all_lags += lags
         dates = ", ".join(str(p)[:7] for p in refs)
         print(f"{year}     {published(refs[0])}           {dates:36s} {min(lags)}-{max(lags)}")
     starts = episode_starts(items)
@@ -314,9 +322,10 @@ def print_publication_lag(rows: list[dict], items: list[dict], known: list[dict]
         print(f"  {case['case']:24s} first signal {case['first']}  "
               f"lead {from_reference:3d} months, after publication {from_publication:3d}")
     FINDINGS["2 publication lag"] = (
-        f"lag 5-17 months; median {np.median(useful):.0f} months of the event window left after "
-        f"publication; {none / max(len(starts), 1):.0%} of episodes with none; real lead of marked "
-        f"cases {min(leads) if leads else '-'}-{max(leads) if leads else '-'} months")
+        f"lag {min(all_lags)}-{max(all_lags)} months; median {np.median(useful):.0f} months of the "
+        f"event window left after publication; {none / max(len(starts), 1):.0%} of episodes with "
+        f"none; real lead of marked cases {min(leads) if leads else '-'}-"
+        f"{max(leads) if leads else '-'} months")
 
 
 # ---------- 3. known distress cases ----------
@@ -327,7 +336,7 @@ def known_case_results(rows: list[dict], items: list[dict], info: dict) -> list[
     by_bank = _items_by_bank(items)
     results = []
     for pattern, when, what in KNOWN_CASES:
-        banks = sorted({d.get("unit", b) for b, d in info.items() if pattern.lower() in d["name"].lower()}, key=str)
+        banks = sorted({d.get("unit", b) for b, d in info.items() if pattern.lower() in d["name"].lower()}, key=unit_sort_key)
         in_panel = [b for b in banks if b in periods]
         if not in_panel:
             verdict = "name not found" if not banks else "not in panel"
@@ -374,7 +383,7 @@ def print_known_cases(results: list[dict]) -> None:
             continue
         lead = "-" if r["first"] is None else str(_months_between(r["first"], r["when"]))
         span = f"{r['span'][0]}..{r['span'][1]}"
-        print(f"{r['case']:24s} {r['when']}  {r['bank']:4d}  {span}  {r['hits']:5d} {r['e1']:3d}  "
+        print(f"{r['case']:24s} {r['when']}  {str(r['bank']):>4}  {span}  {r['hits']:5d} {r['e1']:3d}  "
               f"{lead:>7s}  {r['verdict']} ({r['what']})")
     c = _case_counts(results)
     print(f"\ncases with history in the panel: {c['with_history']}; marked {c['marked']}, "
@@ -434,8 +443,8 @@ def print_event_banks(items: list[dict], info: dict, top: int = 15) -> None:
     counts = Counter(unit(i) for i in episode_starts(items))
     print("\nbanks with most episodes (economic banks: an approved group counts once)")
     for bank, n in counts.most_common(top):
-        d = info.get(bank, {})
-        print(f"  {bank:5d}  {n:2d} episodes  {d.get('country', ''):2s}  "
+        d = unit_meta(info, bank)
+        print(f"  {str(bank):>5}  {n:2d} episodes  {d.get('country', ''):2s}  "
               f"finrep={str(d.get('finrep')):5s}  {d.get('name', '')}")
 
 
@@ -464,8 +473,8 @@ def print_structural_changes(rows: list[dict], items: list[dict], info: dict,
     counts = Counter(unit(i) for i in events if flagged[id(i)])
     print("banks with most event windows that include a structural change:")
     for bank, n in counts.most_common(10):
-        d = info.get(bank, {})
-        print(f"  {bank:5d} {n:2d}  {d.get('country', ''):2s}  {d.get('name', '')[:60]}")
+        d = unit_meta(info, bank)
+        print(f"  {str(bank):>5} {n:2d}  {d.get('country', ''):2s}  {d.get('name', '')[:60]}")
     crosswalk = {r["bank_id"] for r in rows
                  if any("group_crosswalk" in v for v in (r.get("flags") or {}).values()
                         if isinstance(v, list))}
@@ -582,7 +591,7 @@ def print_country(rows: list[dict], items: list[dict], info: dict, features: dic
                   kept=FINAL):
     """Variance with a country component, events per country, country-cluster CI of features."""
     def country(bank):
-        return info.get(bank, {}).get("country") or "?"
+        return unit_meta(info, bank).get("country") or "?"
 
     clipped = winsorised_rows(rows)
     print("variance shares (values clipped to p1-p99)")
