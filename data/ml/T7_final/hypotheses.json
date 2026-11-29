@@ -1,0 +1,373 @@
+{
+  "design": "T-7 revised design (post-hoc)",
+  "H1a": {
+    "RF_vs_LR": {
+      "dPR": {
+        "estimate": 0.03520261688077683,
+        "ci95": [
+          -0.041923014840509296,
+          0.159435163880866
+        ],
+        "p_one_sided": 0.1889055472263868,
+        "p_holm": 0.3188405797101449
+      },
+      "dROC": {
+        "estimate": 0.03965068747677447,
+        "ci95": [
+          -0.007321441508959691,
+          0.09650475355148361
+        ],
+        "p_one_sided": 0.05247376311844078
+      },
+      "fold_wilcoxon": {
+        "p": 0.3125,
+        "n": 5,
+        "status": "exact"
+      }
+    },
+    "XGB_vs_LR": {
+      "dPR": {
+        "estimate": 0.0497371015738729,
+        "ci95": [
+          -0.035396158960038844,
+          0.16254449797676093
+        ],
+        "p_one_sided": 0.15942028985507245,
+        "p_holm": 0.3188405797101449
+      },
+      "dROC": {
+        "estimate": 0.006726124117428456,
+        "ci95": [
+          -0.05408140453016965,
+          0.0626196997044977
+        ],
+        "p_one_sided": 0.40379810094952523
+      },
+      "fold_wilcoxon": {
+        "p": 0.5,
+        "n": 5,
+        "status": "exact"
+      }
+    },
+    "n_rows": 1074,
+    "supported": false
+  },
+  "H3": {
+    "definition": "chapter 3: trend = quarterly/annual loan growth and change in the NPL ratio (Table 3.4); A = levels, B = levels + trend; same algorithm and hyperparameters; criterion ROC-AUC increase, Wilcoxon on CV folds p < 0.05",
+    "trend_features": [
+      "loan_growth_yoy:raw"
+    ],
+    "A_features": [
+      "total_capital_ratio:rz",
+      "npl_ratio:rank",
+      "npl_ratio:vol",
+      "roe_annualised:raw",
+      "roe_annualised:vol",
+      "sovereign_hhi:raw"
+    ],
+    "B_features": [
+      "total_capital_ratio:rz",
+      "npl_ratio:rank",
+      "npl_ratio:vol",
+      "roe_annualised:raw",
+      "roe_annualised:vol",
+      "sovereign_hhi:raw",
+      "loan_growth_yoy:raw"
+    ],
+    "selected_model": "XGB",
+    "n_cv_folds": 5,
+    "XGB": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.01,
+        "subsample": 0.9,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1
+      },
+      "per_fold_roc_auc": {
+        "A_levels": {
+          "2016": 0.9172008547008548,
+          "2017": 0.8565140845070423,
+          "2018": 0.5790498442367602,
+          "2019": 0.7529761904761905,
+          "2020": 0.7471491228070176
+        },
+        "B_levels_plus_trend": {
+          "2016": 0.9172008547008548,
+          "2017": 0.852699530516432,
+          "2018": 0.5782710280373832,
+          "2019": 0.7958333333333333,
+          "2020": 0.7489035087719298
+        },
+        "B_minus_A": {
+          "2016": 0.0,
+          "2017": -0.003814553990610259,
+          "2018": -0.0007788161993770304,
+          "2019": 0.042857142857142816,
+          "2020": 0.0017543859649121751
+        }
+      },
+      "mean_roc_auc": {
+        "A": 0.7705780193455731,
+        "B": 0.7785816510719866
+      },
+      "mean_dROC_auc_cv": 0.008003631726413541,
+      "wilcoxon_one_sided": {
+        "p": null,
+        "n": 4,
+        "status": "exploratory"
+      },
+      "cv_dPR_auc_pooled_oof": -0.002611868503697573,
+      "test_dROC_auc": {
+        "estimate": -0.01902887139107612,
+        "ci95": [
+          -0.11354996218356535,
+          0.046255007002800996
+        ],
+        "p_one_sided": 0.6696651674162919
+      },
+      "test_dPR_auc_secondary": {
+        "estimate": -0.003877689537810841,
+        "ci95": [
+          -0.04992786132325982,
+          0.025413552707818372
+        ],
+        "p_one_sided": 0.6816591704147926
+      },
+      "test_roc_auc": {
+        "A": 0.7719347581552306,
+        "B": 0.7529058867641545
+      },
+      "supported": false,
+      "wilcoxon_exact_p_on_nonzero_folds_informative": {
+        "n": 4,
+        "p": 0.4375,
+        "note": "T3 convention (min n=5) reports exploratory; this p is informative only, min possible p with n=4 is 0.0625"
+      }
+    },
+    "LR": {
+      "params": {
+        "penalty": "l1",
+        "solver": "liblinear",
+        "C": 0.1
+      },
+      "per_fold_roc_auc": {
+        "A_levels": {
+          "2016": 0.9412393162393162,
+          "2017": 0.7940140845070421,
+          "2018": 0.6292834890965732,
+          "2019": 0.705952380952381,
+          "2020": 0.7679824561403509
+        },
+        "B_levels_plus_trend": {
+          "2016": 0.9412393162393162,
+          "2017": 0.7940140845070421,
+          "2018": 0.6300623052959502,
+          "2019": 0.705952380952381,
+          "2020": 0.7666666666666667
+        },
+        "B_minus_A": {
+          "2016": 0.0,
+          "2017": 0.0,
+          "2018": 0.0007788161993770304,
+          "2019": 0.0,
+          "2020": -0.001315789473684159
+        }
+      },
+      "mean_roc_auc": {
+        "A": 0.7676943453871327,
+        "B": 0.7675869507322713
+      },
+      "mean_dROC_auc_cv": -0.00010739465486142574,
+      "wilcoxon_one_sided": {
+        "p": null,
+        "n": 2,
+        "status": "exploratory"
+      },
+      "cv_dPR_auc_pooled_oof": 0.00013836268795897055,
+      "test_dROC_auc": {
+        "estimate": 0.0037495313085863513,
+        "ci95": [
+          -0.0037530545437780534,
+          0.010880240383656604
+        ],
+        "p_one_sided": 0.1344327836081959
+      },
+      "test_dPR_auc_secondary": {
+        "estimate": -5.970556948436956e-05,
+        "ci95": [
+          -0.03406292936188114,
+          0.016076858655504206
+        ],
+        "p_one_sided": 0.34132933533233384
+      },
+      "test_roc_auc": {
+        "A": 0.7938695163104612,
+        "B": 0.7976190476190476
+      },
+      "supported": false
+    },
+    "supported": false,
+    "verdict": "not supported",
+    "verdict_basis": "XGB: Wilcoxon on 5 CV folds, p < 0.05 and mean dROC-AUC > 0",
+    "note": "with n=5 folds the smallest possible one-sided exact p is 1/32 = 0.031: p < 0.05 needs all five fold differences positive"
+  },
+  "H1b": {
+    "window": "final_test",
+    "n_rows": 529,
+    "n_positives": 21,
+    "r1_margin": 0.025,
+    "r1_f2_train": 0.30612244897959184,
+    "r1_alert_share_pct": 0.3780718336483932,
+    "r1_recall": 0.0,
+    "ml_recall": 0.0,
+    "recall_diff": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "supported": false
+  },
+  "H2": {
+    "n_breach_banks": 8,
+    "n_right_censored": 159,
+    "n_evaluated": 0,
+    "median_L_quarters": null,
+    "wilcoxon": {
+      "p": null,
+      "n": 0,
+      "status": "exploratory"
+    },
+    "operating_point_threshold": 0.17282040417194366,
+    "operating_point_f2": 0.3776435045317221,
+    "per_bank": [
+      {
+        "bank_id": "39",
+        "t_B": "2014-12-31",
+        "status": "no_pre_breach_predictions"
+      },
+      {
+        "bank_id": "43",
+        "t_B": "2014-12-31",
+        "status": "no_pre_breach_predictions"
+      },
+      {
+        "bank_id": "73",
+        "t_B": "2018-12-31",
+        "status": "no_alert_before_breach"
+      },
+      {
+        "bank_id": "81",
+        "t_B": "2016-12-31",
+        "status": "no_alert_before_breach"
+      },
+      {
+        "bank_id": "101",
+        "t_B": "2016-12-31",
+        "status": "censored_first_already_alerts",
+        "first_pred_period": "2016-06-30"
+      },
+      {
+        "bank_id": "hsh_hamburg_commercial_bank",
+        "t_B": "2016-12-31",
+        "status": "no_alert_before_breach"
+      },
+      {
+        "bank_id": "103",
+        "t_B": "2015-06-30",
+        "status": "no_pre_breach_predictions"
+      },
+      {
+        "bank_id": "107",
+        "t_B": "2015-12-31",
+        "status": "no_pre_breach_predictions"
+      }
+    ],
+    "status": "descriptive only",
+    "supported": false
+  },
+  "H4": {
+    "status": "not evaluated"
+  },
+  "H5": {
+    "status": "not evaluated in T-7 (outside the H1-H3 scope of this task)"
+  },
+  "settings": {
+    "seed": 20261121,
+    "replicates": 2000,
+    "min_wilcoxon_n": 5
+  },
+  "note": "labels and features of T3 and T-7 differ; the comparison with T3 is descriptive",
+  "H3_superseded_mapping_1_vol": {
+    "dPR": {
+      "estimate": -0.013220207834304026,
+      "ci95": [
+        -0.04950886893428086,
+        0.01489456435819558
+      ],
+      "p_one_sided": 0.7586206896551724
+    },
+    "fold_wilcoxon": {
+      "p": null,
+      "n": 4,
+      "status": "exploratory"
+    },
+    "level_params": {
+      "n_estimators": 300,
+      "max_depth": 4,
+      "learning_rate": 0.01,
+      "subsample": 0.9,
+      "colsample_bytree": 1.0,
+      "reg_lambda": 1
+    },
+    "level_features": [
+      "total_capital_ratio:rz",
+      "npl_ratio:rank",
+      "roe_annualised:raw",
+      "sovereign_hhi:raw",
+      "loan_growth_yoy:raw"
+    ],
+    "n_rows": 1074,
+    "supported": false
+  },
+  "H3_superseded_mapping_2_literal_T3_columns": {
+    "dPR": {
+      "estimate": 0.058689797806372235,
+      "ci95": [
+        -0.028593268167858683,
+        0.15092755353682033
+      ],
+      "p_one_sided": 0.10744627686156921
+    },
+    "fold_wilcoxon": {
+      "p": 0.21875,
+      "n": 5,
+      "status": "exact"
+    },
+    "level_params": {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.01,
+      "subsample": 0.8,
+      "colsample_bytree": 1.0,
+      "reg_lambda": 10
+    },
+    "level_features": [
+      "total_capital_ratio:rz",
+      "npl_ratio:vol",
+      "roe_annualised:raw",
+      "roe_annualised:vol",
+      "sovereign_hhi:raw",
+      "loan_growth_yoy:raw"
+    ],
+    "n_rows": 1074,
+    "supported": false,
+    "trend_features": [
+      "npl_ratio:rank"
+    ],
+    "definition": "literal T3 definition: trend = '_rank' and '_change12m' columns; levels-only = all other columns",
+    "main_cv_mean_pr_auc": 0.2211829250630994,
+    "levels_cv_mean_pr_auc": 0.1765392721513624
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "design": "T-7 revised design (post-hoc)",
+  "file": "dataset.csv",
+  "sha256": "8f87f538daeeee11032d9aaabf55989ee2f8d5f65e0180d86e81a78e9d536598",
+  "rows": 2099,
+  "columns": [
+    "bank_id",
+    "unit",
+    "country",
+    "period",
+    "split",
+    "cv_group",
+    "event",
+    "e2",
+    "e3",
+    "e4",
+    "total_capital_ratio:rz",
+    "npl_ratio:rank",
+    "npl_ratio:vol",
+    "roe_annualised:raw",
+    "roe_annualised:vol",
+    "sovereign_hhi:raw",
+    "loan_growth_yoy:raw",
+    "cet1_ratio:raw",
+    "tier1_ratio:raw",
+    "total_capital_ratio:raw",
+    "leverage_ratio:raw",
+    "npl_ratio:raw",
+    "stage2_share:raw",
+    "nace_hhi:raw",
+    "loan_growth_qoq:raw"
+  ],
+  "label": "weak_12m_e3weak_exits_noscope",
+  "label_spec": {
+    "kind": "weak",
+    "horizon": 12,
+    "tail": 0.05,
+    "e3": true,
+    "e3_kind": "weak",
+    "exits": true,
+    "drop_scope_changes": true
+  },
+  "cutoffs_from_training_periods": {
+    "cet1_fall": -0.025637905099999997,
+    "npl_rise": 0.005904929881355237
+  },
+  "split": {
+    "train": "<= 2020-12-31",
+    "embargo": "2021",
+    "test": "2022-01-01 .. 2024-12-31"
+  },
+  "counts": {
+    "labelled": 2099,
+    "event_rows": 88,
+    "episodes": 49,
+    "banks_with_episode": 37,
+    "e4_rows": 23,
+    "test_rows": 529,
+    "test_events": 21,
+    "train_rows": 1375,
+    "train_events": 64,
+    "cutoffs": {
+      "cet1_fall": -0.025637905099999997,
+      "npl_rise": 0.005904929881355237
+    },
+    "scope_dropped": 95,
+    "label": "weak_12m_e3weak_exits_noscope"
+  },
+  "provenance": {
+    "git_head": "fc4ab58c889eceb6a3ca7a7375bd3a221702f847",
+    "panel_hash": "71b718f15d65862e8565aac134421494950f8d3670429ddc6dfaedb121d09333",
+    "config_sha256": {
+      "config/panel.yaml": "0274504a536113154b668b1ab652825e1bf658d360cdb69a129406bb925da60c",
+      "config/bank_crosswalk.yaml": "41e884e1336ef0cf2c13fc0dbc3f177cc0aac0defefe72bf54728ad617d7f530",
+      "config/ml.yaml": "6760b2bb38a5bb387a740069af18c57c439e04fe025c5c19cae7ae2e80a0d8ff",
+      "app/modules/eba_rules/config/module.yaml": "c1078ae97919b070d1018f8cc43b5874436d9d81e62d343c2a08f52ce1810c11",
+      "app/modules/eba_rules/config/profiles/bnm.yaml": "bc4706fd5971c5904838cd52a4fe1502121ce7a9e85eed51bff69804f931c31b",
+      "app/modules/eba_rules/config/profiles/eu_eba_v1.1.yaml": "28a28fa0f89da8435abdb0d6042a69cb2bff421c456926374dd202e0089f7e40",
+      "app/modules/eba_rules/config/regulatory_levels.yaml": "85cdf01f5a0c8ae17ae2abbdc1b1f4e67a10b6ae50023b1afdb3b04cf90cf61e"
+    },
+    "config_sha256_combined": "24c2b883ab0c678fd0736a857217315d4a002805e7ce25829db18491a6ce11dd"
+  },
+  "note": "one row per economic bank and June/December period with a known label; empty = missing"
+}
