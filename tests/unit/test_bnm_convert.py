@@ -131,3 +131,34 @@ def test_profiles_and_levels_follow_the_decisions():
     levels = conv.load_yaml("regulatory_levels.yaml")
     assert levels["r0_levels"]["old"]["cet1"] == 0.0 and levels["r0_levels"]["old"]["tier1"] == 0.0
     assert levels["r1"]["margin"] == 0.025
+
+
+def test_descriptive_limits_equal_the_label_thresholds_and_units_are_percent():
+    from scripts.bnm import checks
+    for item in INDICATORS["descriptive"]:
+        if item["threshold"]:
+            assert checks.threshold_fraction(item["threshold"]) == item["limit"], item["id"]     # "(<= 30)" and "(<= 30%)" both 0.30
+        assert item["unit"] == "%"
+    assert checks.threshold_fraction("(≤30)") == checks.threshold_fraction("(≤30%)") == 0.30
+
+
+def test_older_definition_is_superseded_only_in_the_overlap_quarter():
+    from scripts.bnm import checks
+    items = INDICATORS["descriptive"]
+    assert checks.is_superseded("top_ten_old", "2019Q2", items) and not checks.is_superseded("top_ten_old", "2019Q1", items)
+    assert not checks.is_superseded("top_ten_new", "2019Q2", items)
+    assert not checks.is_superseded("lcr_old", "2025Q2", items)
+
+
+def test_npl_sensitivity_thresholds_are_read_from_the_frozen_profile():
+    from scripts.bnm import make_npl_sensitivity as npl
+    frozen, _ = npl.frozen_npl_rules()
+    for regime in ("old", "basel3"):
+        copied = {r["id"]: r for r in npl.build(regime)["rules"] if r.get("feature") == "npl_ratio"}
+        for rule in frozen:
+            if rule["id"] in copied:
+                assert copied[rule["id"]].get("threshold") == rule.get("threshold")
+                assert copied[rule["id"]].get("bands") == rule.get("bands")
+                assert "non-regulatory, EBA design thresholds" in copied[rule["id"]]["source"]
+    assert "npl_yoy_rise" not in {r["id"] for r in npl.build("old")["rules"]}
+    assert "npl_yoy_rise" in {r["id"] for r in npl.build("basel3")["rules"]}

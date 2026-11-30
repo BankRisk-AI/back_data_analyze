@@ -53,16 +53,56 @@ All three are red already in 2015Q1 and (except Unibank 2015Q2) in every quarter
 
 Primary file sha256 equals `config/bnm/sources.yaml` (15 files tracked). Computed ratios equal BNM's within 0.005 pp (max deviations: old total vs CNT/RWA 0.0048 pp; old Tier 1 vs T1/RWA 0.0050 pp; Basel III total vs own funds / total risk exposure 0.0050 pp; NPL from amounts vs row 2.9 0.0050 pp; a 1e-4 pp slack covers float rounding of the 2-decimal source). 489 bank-quarters converted, none dropped; 40 leverage values (2025Q1-Q4); AT1 = 0: own funds = CET1 + Tier 2 exact in 66 bank-quarters with Tier 2 reported; 8 quarters (ProCredit 2018Q3-2020Q2) have own funds above CET1 with no Tier 2 row. The file has 133 label rows, all keys (label, threshold) unique (the Phase A figure of 140 was an estimate). Zeros inside windows: only Tier 2 amounts (legitimate no-Tier-2), counted in `conversion_report.json`.
 
-## 5. Descriptive checks outside the engine (thresholds from the file labels)
+## 5. Descriptive checks outside the engine (thresholds from the file labels; checked in BNM-1c)
 
-| Group | Bank-quarters checked | Breaches | Banks with a breach | First breach |
+Full list: `data/bnm/H4_run/descriptive_breaches.csv` (group, bank, quarter, indicator, source Excel row, raw value, value, limit, threshold text, note); all checked cells: `descriptive_checks.csv`; unit check: `unit_check.json`.
+
+**Unit check.** Every descriptive row has unit `%` in the file and the raw values are percent points (medians 4-23, not 0.04-0.23): "(<= 30)", "(<= 20)", "(<= 15%)" and "(<= 30%)" all mean percent. The converter divides each value by 100 and the config limits are fractions; a unit test asserts that every config limit equals the label's threshold text read as percent (`(≤30)` and `(≤30%)` both 0.30). Continuity at the one definition change with both rows populated (2019Q2) supports the scale: top ten old vs new differ by at most 0.05 pp. **No breach is a unit artefact.**
+
+**Counting artefact found and fixed (118 -> 108).** In 2019Q2 two definitions of the same measure are both populated (rows 56/57 top ten, 2.21 own funds / eligible capital, 2.22/2.24 and 2.23/2.25). The same bank-quarter was counted twice. The older row is now marked `superseded_by_newer_definition` where the newer one has a value too, and is not counted (44 cells, 10 of them breaches; none is lost: each also breaches under the newer definition).
+
+| Group | Bank-quarters checked | Breaches before / after | Banks with a breach | First breach |
 |---|---|---|---|---|
-| LCR >= 100% (new LCR, 2025Q3-Q4; the old LCR has no threshold in its label) | 20 | 0 | none | |
-| Large exposure <= 15% | 436 | 27 | Comertbank, EuroCreditBank, Eximbank, FinComBank, maib, Moldindconbank, Victoriabank | 2016Q2, FinComBank |
-| Top ten <= 30% | 500 | 51 | Banca de Economii, Banca Sociala, BCR, EuroCreditBank, Eximbank, Victoriabank | 2015Q1, Banca de Economii |
-| Affiliated parties (< 10% single, <= 20% total/aggregate) | 936 | 40 | Banca de Economii, Energbank, Eximbank, FinComBank, maib, Moldindconbank, Victoriabank | 2015Q1, Banca de Economii |
+| LCR >= 100% (new LCR 2025Q3-Q4; old LCR has no threshold in its label) | 20 | 0 / 0 | none | |
+| Large exposure <= 15% | 425 | 27 / 23 | see below | 2016Q2, FinComBank |
+| Top ten <= 30% | 489 | 51 / 49 | see below | 2015Q1, Banca de Economii |
+| Affiliated parties (< 10% single, <= 20% total/aggregate) | 914 | 40 / 36 | see below | 2015Q1, Banca de Economii |
+| Total | | 118 / 108 | | |
 
-They do not enter the green/amber/red status.
+| Group | Bank | Breaches | Quarters | Indicators | Max value (quarter) | Limit |
+|---|---|---|---|---|---|---|
+| affiliated | Banca de Economii | 2 | 2015Q1-2015Q2 | total / Tier 1 | 56.9% (2015Q2) | 20% |
+| affiliated | Energbank | 1 | 2018Q2 | total / Tier 1 | 21.9% | 20% |
+| affiliated | Eximbank | 4 | 2019Q2-2019Q3 | single and aggregate / eligible capital | 44.2% (2019Q2) | 10% / 20% |
+| affiliated | FinComBank | 1 | 2018Q2 | total / Tier 1 | 30.1% | 20% |
+| affiliated | maib | 8 | 2018Q1-2019Q2 | single, total, aggregate | 45.1% (2018Q3) | 10% / 20% |
+| affiliated | Moldindconbank | 10 | 2018Q1-2019Q1 | single, total | 31.6% (2018Q1) | 10% / 20% |
+| affiliated | Victoriabank | 10 | 2018Q1-2019Q1 | single, total | 71.8% (2018Q2) | 10% / 20% |
+| large exposure | Comertbank | 1 | 2019Q2 | eligible capital | 35.0% | 15% |
+| large exposure | EuroCreditBank | 2 | 2019Q2, 2023Q1 | eligible capital | 38.5% (2019Q2) | 15% |
+| large exposure | Eximbank | 2 | 2019Q2-2019Q3 | eligible capital | 44.1% (2019Q2) | 15% |
+| large exposure | FinComBank | 2 | 2016Q2, 2019Q2 | CNT, eligible capital | 23.8% (2019Q2) | 15% |
+| large exposure | maib | 1 | 2018Q3 | own funds | 16.9% | 15% |
+| large exposure | Moldindconbank | 3 | 2016Q2-2016Q4 | CNT | 40.8% (2016Q2) | 15% |
+| large exposure | Victoriabank | 12 | 2016Q3-2019Q2 | CNT, own funds, eligible capital | 32.6% (2016Q4) | 15% |
+| top ten | Banca de Economii | 3 | 2015Q1-2015Q3 | old | 46.1% (2015Q2) | 30% |
+| top ten | Banca Sociala | 3 | 2015Q1-2015Q3 | old | 1408.3% (2015Q2), flagged `over_100_percent` | 30% |
+| top ten | BCR Chisinau | 23 | 2019Q2-2024Q4 | new | 56.4% (2024Q3) | 30% |
+| top ten | EuroCreditBank | 7 | 2015Q1-2016Q3 | old | 33.2% (2016Q1) | 30% |
+| top ten | Eximbank | 11 | 2015Q1-2020Q1 | old, new | 43.2% (2018Q1) | 30% |
+| top ten | Victoriabank | 2 | 2019Q2-2019Q3 | new | 33.9% (2019Q2) | 30% |
+
+The two values above 100% (Banca Sociala 2015Q1-Q2: 1321% and 1408%) are in the source (net-of-provisions denominator near zero); they are flagged, not corrected. The breaches that stay: no unit artefact, 2 source-extreme values.
+
+**The three failed banks, 2015Q1-Q3 (raw source values, percent).** The large-exposure rows and the single-affiliate rows (2.21, 2.22) start in 2016Q2, so they are `0.0` (outside the window, omitted) for all three banks in 2015; only the total affiliated exposure over Tier 1 (2.23 old, limit 20) and the top-ten row exist:
+
+| Bank | Large exposure / single affiliate (2.21, 2.22, 2.24) | Affiliated total / Tier 1 (2.23) Q1 / Q2 / Q3 | Top ten (2.20) Q1 / Q2 / Q3 |
+|---|---|---|---|
+| Banca de Economii | not reported in 2015 | 45.94 / 56.87 / -0.98 | 40.69 / 46.07 / 43.43 |
+| Banca Sociala | not reported in 2015 | 1.83 / 1.59 / -0.05 | 1321.35 / 1408.32 / 69.15 |
+| Unibank | not reported in 2015 | 8.34 / 6.88 / -1.58 | 16.27 / 14.34 / 8.47 |
+
+Negative values (2015Q3) come from negative Tier 1 capital: the ratio is not meaningful and is not counted as a breach (note `negative_value_not_a_breach`). Only Banca de Economii shows an affiliated-party breach (2015Q1-Q2).
 
 ## 6. Limitations
 
@@ -81,3 +121,34 @@ They do not enter the green/amber/red status.
 ## 7. Source deviation
 
 Chapter 3 names the PDF disclosures under BNM Regulation 158/2020. This study uses the BNM report DRSB1 ("Informatie privind activitatea economico-financiara a bancilor din RM", https://bnm.md/bdi/pages/reports/drsb/DRSB1.xhtml; "in dinamica", quarterly, 2015-2025, XLSX; downloaded 2026-11-30) instead: structured, every bank, same authority. BNM data are not used for ML training and no model was applied to them.
+
+## 8. NPL sensitivity (BNM-1c; separate run, not the H4 result)
+
+Config only, never replacing the H4 run: `config/profiles/bnm_v1_old_npl_eba.yaml` and `bnm_v1_basel3_npl_eba.yaml`, generated by `scripts/bnm/make_npl_sensitivity.py` from the BNM profiles plus the NPL rules of the frozen `eu_eba` v1.1 profile (`npl_high` 5%, `npl_dashboard_band` 3% / 8%, `npl_yoy_rise` 1 pp, `high_npl_persistence` 5%, `npl_worst_decile` P90). Thresholds are read from the frozen file (sha256 checked against `module.yaml`; a unit test compares them), and every copied rule is labelled **"non-regulatory, EBA design thresholds"**. The old copy leaves out `npl_yoy_rise` (the engine compares a 4-period trend with 2 periods before 2018-09, wrong for quarterly data). Output: `data/bnm/H4_run/sensitivity_npl_eba/`. The BNM NPL ratio (row 2.9) follows Regulation 231/2011, not the EBA NPE definition, so these thresholds are not calibrated to it.
+
+| Regime | Rows | Green | Amber | Red | Not evaluated |
+|---|---|---|---|---|---|
+| old | 163 | 22 | 133 | 8 | 0 |
+| Basel III | 326 | 119 | 177 | 30 | 0 |
+
+(H4 run for comparison: old 155 / 0 / 8, Basel III 326 / 0 / 0.) The Basel III reds are all "two families" (asset quality and dynamics): `npl_high`, `npl_dashboard_band` and `npl_yoy_rise` or `high_npl_persistence` together; none comes from a capital rule. Per bank (green / amber / red): maib 10/29/5, Comertbank 5/34/5, EuroCreditBank 10/27/7, Energbank 5/39/0, Eximbank 17/25/2, FinComBank 34/9/1, Moldindconbank 9/34/1, OTP 10/31/3, ProCredit 16/24/4, Victoriabank 9/34/1, BCR 16/23/1; Banca de Economii 0/0/3; Banca Sociala 0/0/3; Unibank 0/1/2. NPL rules would flag most banks most of the time: BNM NPL ratios are high relative to the EBA thresholds. NPL trend and persistence across 2020-06-30 are `not_evaluated` by the engine's EBA NPL break (config/panel.yaml); that break is not a BNM fact.
+
+Failed banks per quarter under the sensitivity profile:
+
+| Bank | 2015Q1 | 2015Q2 | 2015Q3 |
+|---|---|---|---|
+| Banca de Economii | red (capital + NPL rules) | red | red |
+| Banca Sociala | red | red | red |
+| Unibank | red | **amber** (NPL rules only: `npl_high`, `npl_dashboard_band`, `npl_worst_decile`; capital 16.10% is above 16%) | red |
+
+## 9. Why the buffer band is a "red" zone in the YAML, and the amber limit
+
+The engine derives a rule's severity from its id and band zone, not from the `severity` field of the YAML (`rule_evaluation.py:178-193`): ids ending `_regulatory_min` and `cet1_buffer_warning` give severity 3, a band rule gives 2 when the value falls in the zone named "red" and 1 otherwise, and the composite level is amber only when the summed family score is at least 2 (`alert_level.py:48-67`). A CET1 value between 5.5% and 8.0% must give amber, so `cet1_conservation_buffer_band` is written with the zone "red" below 8.0%: severity 2, family score 2, overall status **amber** (`family_score:capital`); below 5.5% `cet1_regulatory_min` (severity 3) makes it red. The id `cet1_buffer_warning` is not used because it would give red. The engine has **no explicit amber field**: this is an expressiveness limit of the engine, handled in configuration; no code was changed.
+
+## 10. Reading the result
+
+- H4 is supported on the strict reading: the BNM run needed only configuration and scripts, and `git diff` of `app/` and of the rule-engine paths is empty.
+- Every Basel III bank-quarter (326) is green because the capital ratios are far above the minima (CET1 5.5%, Tier 1 7.5%, total 10%, band up to 8.0%); R0 is 0 and no band triggered. The BNM minima give the engine nothing to flag in those years.
+- The risk dimensions that do breach in the data (affiliated parties, large-exposure and top-ten concentration, 108 breaches) are outside the engine's closed feature set; they are reported descriptively and do not enter the status.
+- Unibank is green in 2015Q2 under the H4 profile although its NPL ratio is 79.8% (total capital 16.10%, above the 16% minimum): the H4 profiles contain no NPL rule. Under the NPL sensitivity profile the same quarter is amber.
+- Portability is technical, not substantive: the engine runs on another framework's thresholds and data, but it detects only what its fixed features cover, and the BNM profiles carry only the sourced capital minima. The result says nothing about the predictive value of the rules on BNM banks (no BNM events, no ML).

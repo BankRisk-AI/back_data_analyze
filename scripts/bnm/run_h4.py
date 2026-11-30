@@ -19,12 +19,20 @@ from pathlib import Path
 
 import yaml
 
-from scripts.bnm import drsb1, guard
+from scripts.bnm import checks, drsb1, guard
 from scripts.bnm.convert_drsb1 import REPO, bind_indicators, check_banks, clean_cell, in_window, load_yaml
 
 BASELINE_COMMIT = "fd840f2f4ca44edfbd2685ae1584609a08f2b323"
 OLD_LAST = date(2018, 6, 30)
-PROFILES = {"old": "config/profiles/bnm_v1_old.yaml", "basel3": "config/profiles/bnm_v1_basel3.yaml"}
+FAILED_BANKS = ("banca_economii", "banca_sociala", "unibank")
+
+
+def profile_paths(variant: str = "") -> dict[str, str]:
+    """Profile files of the H4 run (variant "") or of a sensitivity run (e.g. "_npl_eba")."""
+    return {"old": f"config/profiles/bnm_v1_old{variant}.yaml", "basel3": f"config/profiles/bnm_v1_basel3{variant}.yaml"}
+
+
+PROFILES = profile_paths()
 CONFIG_FILES = ["config/bnm/indicators.yaml", "config/bnm/banks.yaml", "config/bnm/sources.yaml",
                 "config/bnm/regulatory_levels.yaml", "config/dimensions/BNM.yaml", *PROFILES.values()]
 LIMITATIONS = [
@@ -53,8 +61,8 @@ def quarter_label(period: date) -> str:
     return f"{period.year}Q{(period.month - 1) // 3 + 1}"
 
 
-def load_profiles() -> dict[str, dict]:
-    return {regime: yaml.safe_load((REPO / path).read_text(encoding="utf-8")) for regime, path in PROFILES.items()}
+def load_profiles(variant: str = "") -> dict[str, dict]:
+    return {regime: yaml.safe_load((REPO / path).read_text(encoding="utf-8")) for regime, path in profile_paths(variant).items()}
 
 
 def r0_r1_flags(row: dict, levels: dict, regime: str, margin: float) -> tuple[bool, bool]:
@@ -80,7 +88,11 @@ def evaluate(rows: list[dict], profiles: dict[str, dict]) -> list[dict]:
 
 
 def descriptive_checks(primary: drsb1.Primary, indicators_cfg: dict, registry: dict) -> list[dict]:
-    """Descriptive threshold checks from the source file (bank rows only)."""
+    """Descriptive threshold checks from the source file (bank rows only).
+
+    Raw source values are percent points ("(<= 30)" and "(<= 30%)" both mean 30 percent); values and limits are compared as
+    fractions. Where two definitions of one concept overlap (2019Q2) the older row is marked superseded and not counted.
+    """
     tokens = set(indicators_cfg["tokens_not_available"])
     items = indicators_cfg["descriptive"]
     bound = bind_indicators(primary, items)
@@ -99,9 +111,51 @@ def descriptive_checks(primary: drsb1.Primary, indicators_cfg: dict, registry: d
                 limit, kind = item["limit"], item["limit_kind"]
                 breach = None if limit is None else (cell.value > limit if kind == "max" else
                                                      cell.value >= limit if kind == "max_strict" else cell.value < limit)
-                out.append({"bank": bank_id, "period": period, "group": item["group"], "indicator": item["id"],
-                            "value": cell.value, "limit": limit, "limit_kind": kind, "breach": breach,
-                            "flag": cell.flag or "", "source": item["source"]})
+                superseded = False        # set below, once every definition has been read
+                note = ("over_100_percent" if cell.value > 1.0 and item["group"] != "lcr" else
+                        "negative_value_not_a_breach" if cell.value < 0 else "")
+                out.append({"bank": bank_id, "period": period, "group": item["group"], "concept": item["concept"],
+                            "indicator": item["id"], "excel_row": row.excel_row, "raw_value": row.values[position],
+                            "value": cell.value, "limit": limit, "limit_kind": kind, "threshold_text": item["threshold"],
+                            "breach": breach, "counted": not superseded, "flag": cell.flag or "", "note": note,
+                            "source": item["source"]})
+    present = {(c["bank"], c["period"], c["indicator"]) for c in out}
+    for c in out:        # an older definition is superseded only where a newer one of the same concept has a value too
+        if any(checks.is_superseded(c["indicator"], c["period"], items) and (c["bank"], c["period"], o["id"]) in present
+               for o in items if o["concept"] == c["concept"] and str(o["window"]["first"]) > str(next(
+                   i for i in items if i["id"] == c["indicator"])["window"]["first"])):
+            c["counted"], c["note"] = False, "superseded_by_newer_definition"
+    return out
+
+
+def unit_check(primary: drsb1.Primary, indicators_cfg: dict, registry: dict) -> list[dict]:
+    """Per descriptive row: raw scale, threshold text -> fraction == config limit, old vs new at the overlap quarter."""
+    items = indicators_cfg["descriptive"]
+    bound = bind_indicators(primary, items)
+    columns = check_banks(primary, registry)
+    positions = {(bank, primary.periods[p]): p for bank, ps in columns.items() for p in ps}
+    out = []
+    for item in items:
+        row = bound[item["id"]]
+        raw = [row.values[p] for (bank, period), p in positions.items()
+               if in_window(period, item["window"]) and isinstance(row.values[p], float) and row.values[p] != 0.0]
+        parsed = checks.threshold_fraction(item["threshold"]) if item["threshold"] else None
+        entry = {"indicator": item["id"], "excel_row": row.excel_row, "unit": row.unit, "threshold_text": item["threshold"],
+                 "threshold_as_fraction": parsed, "config_limit": item["limit"],
+                 "limit_matches_label": parsed == item["limit"] if item["threshold"] else None,
+                 "n_nonzero": len(raw), **checks.scale_summary(raw)}
+        newer = [o for o in items if o["concept"] == item["concept"] and str(o["window"]["first"]) > str(item["window"]["first"])]
+        if newer:
+            other = bound[newer[0]["id"]]
+            overlap = [period for (bank, period) in positions if in_window(period, item["window"]) and in_window(period, newer[0]["window"])]
+            diffs = [abs(row.values[positions[(b, q)]] - other.values[positions[(b, q)]])
+                     for (b, q) in positions if q in set(overlap)
+                     if isinstance(row.values[positions[(b, q)]], float) and isinstance(other.values[positions[(b, q)]], float)
+                     and row.values[positions[(b, q)]] != 0.0 and other.values[positions[(b, q)]] != 0.0]
+            entry["overlap_with"] = newer[0]["id"]
+            entry["overlap_quarters"] = sorted(set(overlap))
+            entry["overlap_max_abs_diff_pp"] = max(diffs) if diffs else None
+        out.append(entry)
     return out
 
 
@@ -115,8 +169,10 @@ def write_csv(path: Path, header: list[str], rows: list[list]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H4 run on the BNM panel")
     parser.add_argument("--storage", required=True)
-    parser.add_argument("--out", default="data/bnm/H4_run")
+    parser.add_argument("--out", default=None)
+    parser.add_argument("--variant", default="", help='profile suffix of a sensitivity run, e.g. "_npl_eba" (separate output)')
     args = parser.parse_args(argv)
+    out_name = args.out or ("data/bnm/H4_run" if not args.variant else f"data/bnm/H4_run/sensitivity{args.variant}")
     guard.select_bnm_database(str(Path(args.storage).resolve()))
     sources = load_yaml("sources.yaml")
     actual = {f["path"]: drsb1.sha256_of(REPO / f["path"]) for f in sources["files"]}
@@ -137,15 +193,16 @@ def main(argv: list[str] | None = None) -> int:
     registry, levels_cfg, indicators_cfg = load_yaml("banks.yaml"), load_yaml("regulatory_levels.yaml"), load_yaml("indicators.yaml")
     bank_of = {b["lei"]: b for b in registry["banks"]}
     name = {bank_id: bank_of[lei]["id"] for bank_id, lei in lei_of.items()}
-    results = evaluate(rows, load_profiles())
+    results = evaluate(rows, load_profiles(args.variant))
     margin, sensitivity = levels_cfg["r1"]["margin"], levels_cfg["r1"]["margin_sensitivity"]
 
-    out = REPO / args.out
+    out = REPO / out_name
     out.mkdir(parents=True, exist_ok=True)
     status_rows, detail_rows = [], []
     counts: dict = defaultdict(Counter)
     r_counts: dict = defaultdict(Counter)
     first_non_green: dict = {}
+    failed_by_quarter: dict = defaultdict(dict)
     r0_vs_red = Counter()
     for result in sorted(results, key=lambda r: (name[r["row"]["bank_id"]], r["row"]["period"])):
         row, regime = result["row"], result["regime"]
@@ -164,6 +221,9 @@ def main(argv: list[str] | None = None) -> int:
         if status in ("amber", "red") and bank not in first_non_green:
             first_non_green[bank] = {"period": quarter, "status": status, "reason": result["reason"],
                                      "rules": [r["rule_id"] for r in triggered]}
+        if bank in FAILED_BANKS:
+            failed_by_quarter[bank][quarter] = {"status": status, "reason": result["reason"],
+                                                "rules": [r["rule_id"] for r in triggered]}
         status_rows.append([bank, quarter, regime, status, result["reason"], result["score"],
                             row.get("cet1_ratio"), row.get("tier1_ratio"), row.get("total_capital_ratio"),
                             row.get("leverage_ratio"), int(r0), int(r1), int(r1_sens), ";".join(r["rule_id"] for r in triggered)])
@@ -177,16 +237,25 @@ def main(argv: list[str] | None = None) -> int:
     write_csv(out / "non_green_details.csv",
               ["bank", "quarter", "status", "reason", "rule_id", "input_value", "threshold", "severity", "family"], detail_rows)
 
-    primary = drsb1.read_primary(REPO / "bnm_data/drsb1_all_banks_2015Q1_2025Q4.xlsx")
-    checks = descriptive_checks(primary, indicators_cfg, registry)
-    write_csv(out / "descriptive_checks.csv", ["bank", "quarter", "group", "indicator", "value", "limit", "limit_kind", "breach", "flag", "source"],
-              [[c["bank"], c["period"], c["group"], c["indicator"], c["value"], c["limit"], c["limit_kind"], c["breach"], c["flag"], c["source"]] for c in checks])
-    descriptive = {}
-    for group in sorted({c["group"] for c in checks}):
-        subset = [c for c in checks if c["group"] == group and c["breach"] is not None]
-        descriptive[group] = {"bank_quarters_checked": len(subset), "breaches": sum(c["breach"] for c in subset),
-                              "banks_with_a_breach": sorted({c["bank"] for c in subset if c["breach"]}),
-                              "first_breach": min(((c["period"], c["bank"]) for c in subset if c["breach"]), default=None)}
+    descriptive, unit_rows = {}, []
+    if not args.variant:
+        primary = drsb1.read_primary(REPO / "bnm_data/drsb1_all_banks_2015Q1_2025Q4.xlsx")
+        checks_rows = descriptive_checks(primary, indicators_cfg, registry)
+        columns = ["bank", "period", "group", "concept", "indicator", "excel_row", "raw_value", "value", "limit", "limit_kind",
+                   "threshold_text", "breach", "counted", "flag", "note", "source"]
+        write_csv(out / "descriptive_checks.csv", columns, [[c[k] for k in columns] for c in checks_rows])
+        breaches = [c for c in checks_rows if c["breach"] and c["counted"]]
+        write_csv(out / "descriptive_breaches.csv", columns, [[c[k] for k in columns] for c in sorted(
+            breaches, key=lambda c: (c["group"], c["bank"], c["period"], c["indicator"]))])
+        for group in sorted({c["group"] for c in checks_rows}):
+            subset = [c for c in checks_rows if c["group"] == group and c["breach"] is not None and c["counted"]]
+            raw_subset = [c for c in checks_rows if c["group"] == group and c["breach"] is not None]
+            descriptive[group] = {"bank_quarters_checked": len(subset), "breaches": sum(c["breach"] for c in subset),
+                                  "breaches_before_overlap_resolution": sum(c["breach"] for c in raw_subset),
+                                  "banks_with_a_breach": sorted({c["bank"] for c in subset if c["breach"]}),
+                                  "first_breach": min(((c["period"], c["bank"]) for c in subset if c["breach"]), default=None)}
+        unit_rows = unit_check(primary, indicators_cfg, registry)
+        (out / "unit_check.json").write_text(json.dumps(unit_rows, indent=2, ensure_ascii=False), encoding="utf-8")
 
     diffs = {"git diff BASE -- app/": git("diff", BASELINE_COMMIT, "--", "app/"),
              "git diff BASE -- app/modules/eba_rules app/core/panel_reader.py": git("diff", BASELINE_COMMIT, "--", "app/modules/eba_rules", "app/core/panel_reader.py"),
@@ -197,9 +266,10 @@ def main(argv: list[str] | None = None) -> int:
         "status_counts": {f"{k[0]}:{k[1]}": dict(v) for k, v in counts.items()},
         "r0_r1": {regime: dict(c) for regime, c in r_counts.items()}, "r1_margin": margin, "r1_margin_sensitivity": sensitivity,
         "r0_vs_engine_red": {f"{k[0]}|R0={k[1]}|red={k[2]}": v for k, v in r0_vs_red.items()},
-        "first_non_green": first_non_green, "descriptive": descriptive,
+        "variant": args.variant or "h4", "first_non_green": first_non_green, "failed_banks_by_quarter": failed_by_quarter,
+        "descriptive": descriptive,
         "diffs_empty": {k: v.strip() == "" for k, v in diffs.items()},
-        "sha256": {"sources": actual, "configs": {p: drsb1.sha256_of(REPO / p) for p in CONFIG_FILES}},
+        "sha256": {"sources": actual, "configs": {p: drsb1.sha256_of(REPO / p) for p in [*CONFIG_FILES[:5], *profile_paths(args.variant).values()]}},
         "limitations": LIMITATIONS,
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=str), encoding="utf-8")

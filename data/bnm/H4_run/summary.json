@@ -1,6 +1,6 @@
 {
   "baseline_commit": "fd840f2f4ca44edfbd2685ae1584609a08f2b323",
-  "head_commit": "72d043ab0b4895eae61de78c6dcda946abc1b253",
+  "head_commit": "24325c41b599d74a1db0dd70556d12e40166abf6",
   "database": "eba_bnm",
   "panel_rows": 489,
   "status_counts": {
@@ -76,6 +76,7 @@
     "old|R0=False|red=False": 155,
     "basel3|R0=False|red=False": 326
   },
+  "variant": "h4",
   "first_non_green": {
     "banca_economii": {
       "period": "2015Q1",
@@ -102,10 +103,80 @@
       ]
     }
   },
+  "failed_banks_by_quarter": {
+    "banca_economii": {
+      "2015Q1": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q2": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q3": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      }
+    },
+    "banca_sociala": {
+      "2015Q1": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q2": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q3": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      }
+    },
+    "unibank": {
+      "2015Q1": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q2": {
+        "status": "green",
+        "reason": "no_material_family_trigger",
+        "rules": []
+      },
+      "2015Q3": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      }
+    }
+  },
   "descriptive": {
     "affiliated": {
-      "bank_quarters_checked": 936,
-      "breaches": 40,
+      "bank_quarters_checked": 914,
+      "breaches": 36,
+      "breaches_before_overlap_resolution": 40,
       "banks_with_a_breach": [
         "banca_economii",
         "energbank",
@@ -121,8 +192,9 @@
       ]
     },
     "large_exposure": {
-      "bank_quarters_checked": 436,
-      "breaches": 27,
+      "bank_quarters_checked": 425,
+      "breaches": 23,
+      "breaches_before_overlap_resolution": 27,
       "banks_with_a_breach": [
         "comertbank",
         "eurocreditbank",
@@ -140,12 +212,14 @@
     "lcr": {
       "bank_quarters_checked": 20,
       "breaches": 0,
+      "breaches_before_overlap_resolution": 0,
       "banks_with_a_breach": [],
       "first_breach": null
     },
     "top_ten": {
-      "bank_quarters_checked": 500,
-      "breaches": 51,
+      "bank_quarters_checked": 489,
+      "breaches": 49,
+      "breaches_before_overlap_resolution": 51,
       "banks_with_a_breach": [
         "banca_economii",
         "banca_sociala",
@@ -184,7 +258,7 @@
       "bnm_data/per_bank/victoria.xlsx": "7933859cc95f3708921f37cc3ee7769fc1d1f12b241a9c59181a0abe9741eb07"
     },
     "configs": {
-      "config/bnm/indicators.yaml": "636c9a8dc630dffe27db41c31712796ed28292927a624e496cb3c4ae729eba15",
+      "config/bnm/indicators.yaml": "39066c7f430200183b951ccc2bb4f9d5c6145bbe77defc50a3a77b84626ecc37",
       "config/bnm/banks.yaml": "91e92fbbf8a31efb1956716d43516ec058621428461f6d7455276058a69cf781",
       "config/bnm/sources.yaml": "2b0d0154099cdc0a2f6ebc1a4f65c8c7f0e4155df564e77f81a25501ef14995e",
       "config/bnm/regulatory_levels.yaml": "60d04575b7d10c05291d3869da6e80726201995f65fc75d40ae5a722487125f3",
