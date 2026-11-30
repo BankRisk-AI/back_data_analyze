@@ -1,13 +1,10 @@
 """Registration of the final T-7 model (data/ml/T7_final, read only) in the eba_ml registry."""
 from __future__ import annotations
 
-import csv
 import hashlib
 import json
 import platform
 from pathlib import Path
-
-import numpy as np
 
 from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
 
@@ -15,6 +12,8 @@ MODEL_NAME = "thesis-T7-final-xgb"
 FEATURE_SET = "t7_final"
 GRID = "semiannual"
 TOP_SHARE = 0.10
+OPERATING_NAME = "operating_point_validation_f2"   # fixed-threshold mode (F2-optimal on the out-of-fold validation predictions)
+DEFAULT_MODE = "top_10pct_per_period"
 DESIGN = "T-7 final"
 
 
@@ -38,46 +37,74 @@ def verify_bundle(directory: Path) -> tuple[dict, dict, dict]:
     return card, results, manifest
 
 
-def operating_threshold(model, card: dict, directory: Path, results: dict) -> dict:
-    """Cut-off of the top 10% of scores on the pooled test rows, checked against recall/precision in results.json."""
-    rows = [r for r in csv.DictReader((directory / "dataset.csv").open(encoding="utf-8")) if r["split"] == "test"]
-    names = card["features"]
-    x = np.array([[float(r[f]) if r[f] != "" else np.nan for f in names] for r in rows])
-    y = np.array([int(r["event"]) for r in rows])
-    scores = model.predict_proba(x)[:, 1]
-    k = max(1, int(np.ceil(TOP_SHARE * len(y))))
-    cut = float(np.sort(scores)[::-1][k - 1])
-    alerts = scores >= cut
-    expected = results["candidates"][card["model"]]
-    got = {"alerts": int(alerts.sum()), "caught": int(y[alerts].sum()),
-           "precision": float(y[alerts].sum() / alerts.sum()), "recall": float(y[alerts].sum() / y.sum())}
-    if (got["alerts"] != k or abs(got["precision"] - expected["precision_top10"]) > 1e-9
-            or abs(got["recall"] - expected["recall_top10"]) > 1e-9):
-        raise RuntimeError(f"top-10% threshold does not reproduce results.json: {got}")
-    return {"threshold": cut, "test_rows": len(y), "test_events": int(y.sum()), **got}
+def load_validation_threshold(path: Path, card: dict) -> dict:
+    """The validation operating point written by `scripts.ml.t7.oof_rerun` (file under data/ml/current/T7), after its own checks.
+
+    The threshold is the F2-optimal cut on the out-of-fold validation predictions 2016-2020; the test rows play no part in it.
+    The file must say that the two OOF runs were identical and that the refit equals the stored model."""
+    path = Path(path)
+    raw = path.read_bytes()
+    value = json.loads(raw)
+    checks = value["checks"]
+    if value["design"] != card["design"] or value["hyperparameters"] != card["hyperparameters"]:
+        raise RuntimeError("validation_threshold.json belongs to another model design or hyperparameters")
+    if not (checks["oof_runs_identical"] and checks["refit_equals_stored_model"]):
+        raise RuntimeError("validation_threshold.json: the deterministic re-run did not reproduce the stored model")
+    if not 0.0 < float(value["threshold"]) < 1.0:
+        raise RuntimeError("validation threshold out of range")
+    return {"name": OPERATING_NAME, "threshold": float(value["threshold"]), "f2_oof": value["f2_oof"], "oof_rows": value["oof_rows"],
+            "oof_events": value["oof_events"], "source": value["source"], "source_file": path.name,
+            "source_sha256": hashlib.sha256(raw).hexdigest(), "test": value["test"]}
 
 
-def import_t7_final(conn, directory: str | Path = "data/ml/T7_final") -> int:
-    """Register the T-7 final model (status 'validated', protected). Idempotent: returns the model_id."""
-    import joblib
-    directory = Path(directory)
-    card, results, manifest = verify_bundle(directory)
-    payload = (directory / card["model_file"]).read_bytes()
-    model = joblib.load(directory / card["model_file"])
-    op = operating_threshold(model, card, directory, results)
-    label = card["label_spec"]["name"]
-    model_card = {
+def _model_card(card: dict, manifest: dict, directory: Path, operating: dict) -> dict:
+    return {
         "design": DESIGN, "design_full": card["design"], "format": "joblib", "algorithm": card["model"],
-        "feature_set": FEATURE_SET, "features": card["features"], "label": label, "label_spec": card["label_spec"],
+        "feature_set": FEATURE_SET, "features": card["features"], "label": card["label_spec"]["name"], "label_spec": card["label_spec"],
         "grid": GRID, "hyperparameters": card["hyperparameters"], "seeds": card["seeds"],
         "cv_scores": card["cv_scores"], "test_metrics": card["test_metrics_with_ci"],
         "training": card["training"], "model_sha256": card["model_sha256"], "dataset_sha256": manifest["sha256"],
+        "dataset_file_sha256": manifest["file_sha256"],
         "panel_hash": card["panel_hash"], "git_head": card["git_head"], "config_sha256": card["config_sha256"],
-        "operating_point": op["threshold"], "operating_point_rule": "top 10% of the pooled test scores (2022-2024)",
-        "operating_point_check": op, "top_alert_share": TOP_SHARE, "source": str(directory),
+        "default_alert_mode": DEFAULT_MODE, "top_alert_share": TOP_SHARE,
+        "operating_point": operating["threshold"], "operating_point_name": operating["name"],
+        "operating_point_source": operating["source"], "operating_point_source_file": operating["source_file"],
+        "operating_point_source_sha256": operating["source_sha256"],
+        "operating_point_validation": {"f2_oof": operating["f2_oof"], "oof_rows": operating["oof_rows"], "oof_events": operating["oof_events"]},
+        "operating_point_test": operating["test"], "source": str(directory),
         "note": "post-hoc design; the pre-specified result stays T3 (thesis-T3-primary-lr)",
         "python": platform.python_version(),
     }
+
+
+def refresh_t7_card(conn, directory: str | Path, validation_file: str | Path) -> int:
+    """Rewrite the model card of the registered T-7 model (database row and artifact folder); the model itself is not touched."""
+    directory = Path(directory)
+    card, _, manifest = verify_bundle(directory)
+    operating = load_validation_threshold(Path(validation_file), card)
+    model_card = _model_card(card, manifest, directory, operating)
+    with conn.cursor() as cur:
+        cur.execute("SELECT model_id, artifact_sha256 FROM ml_model WHERE name=%s FOR UPDATE", (MODEL_NAME,))
+        row = cur.fetchone()
+        if not row:
+            raise RuntimeError(f"{MODEL_NAME} is not registered")
+        model_id, sha = row
+        ArtifactStore().update_card(sha, model_card)
+        cur.execute("UPDATE ml_model SET model_card=%s WHERE model_id=%s", (json.dumps(model_card), model_id))
+        cur.execute("INSERT INTO audit_log(action,entity,entity_id,detail) VALUES ('update','ml_model',%s,%s)",
+                    (str(model_id), json.dumps({"model_card": "operating point replaced by the validation F2 threshold",
+                                                "operating_point": operating["threshold"], "source_sha256": operating["source_sha256"]})))
+    return model_id
+
+
+def import_t7_final(conn, directory: str | Path, validation_file: str | Path) -> int:
+    """Register the T-7 final model (status 'validated', protected). Idempotent: returns the model_id."""
+    directory = Path(directory)
+    card, _, manifest = verify_bundle(directory)
+    payload = (directory / card["model_file"]).read_bytes()
+    operating = load_validation_threshold(Path(validation_file), card)
+    label = card["label_spec"]["name"]
+    model_card = _model_card(card, manifest, directory, operating)
     store = ArtifactStore()
     with conn.cursor() as cur:
         cur.execute("SELECT model_id FROM ml_model WHERE name=%s", (MODEL_NAME,))

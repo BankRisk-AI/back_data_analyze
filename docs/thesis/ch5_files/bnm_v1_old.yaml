@@ -1,0 +1,36 @@
+# BNM alert profile, old regime (periods <= 2018Q2). Applied by scripts/bnm/run_h4.py to rows of that regime only.
+# No trend rules: the engine compares a 4-period trend with 2 periods before 2018-09 (semi-annual assumption), BNM data are quarterly.
+# Fractions of risk-weighted assets. Rule ids follow the engine severity convention (rule_evaluation.py:178-193).
+profile: bnm_old
+version: "1"
+frozen: false
+description: BNM old-regime profile; only the sourced total capital minimum. No NPL, ROE, CET1 or Tier 1 rule (no sourced threshold).
+defaults:
+  composite_logic: family_max
+  weights: unused
+  null_input: not_evaluated
+  specialist_institution:
+    relative_rules: exclude
+    composite_score: exclude
+  series_break:
+    trend: not_evaluated_if_comparison_touches_break
+    threshold_scaling: false
+  sources:
+    old_total_capital: BNM DRSB1 label of indicator 1.5 "Suficienta capitalului ponderat la risc (>= 16%)"
+rules:
+  - id: total_capital_regulatory_min
+    type: level
+    feature: total_capital_ratio
+    condition: below
+    threshold: 0.16
+    severity: red
+    weight: 5
+    source: DRSB1 label "(>= 16%)", indicator 1.5 (old regime, up to 2018Q2)
+    status: verified
+  - id: composite_alert
+    type: composite_score
+    condition: weighted_sum
+    severity: alert_level
+    weights_from: rules
+    source: engine family_max logic (cutoffs are not used by the engine)
+    status: to_verify

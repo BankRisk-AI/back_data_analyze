@@ -200,6 +200,10 @@ def list_predictions(page: int, page_size: int, champion_only: bool,
     if threshold_setting:
         clauses.append("p.threshold_setting=%s")
         params.append(threshold_setting)
+    else:       # a model card may name its default alert mode (T-7: top_10pct_per_period); r0_breach rows are always kept
+        clauses.append("""(p.threshold_setting='r0_breach' OR NOT EXISTS (
+            SELECT 1 FROM ml_model m WHERE m.model_id=p.model_id AND m.model_card ? 'default_alert_mode'
+              AND m.model_card->>'default_alert_mode' <> p.threshold_setting))""")
     where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
     with connect(get_schema()) as conn, conn.cursor() as cur:
         cur.execute(

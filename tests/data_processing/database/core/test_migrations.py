@@ -43,6 +43,7 @@ def test_a_new_database_gets_every_migration_once(schema):
         "core/015_bank_metadata_edition",
         "core/016_auth",
         "core/017_audit_log_no_truncate",
+        "core/018_ml_validation_threshold",
     ]
     assert migrate(schema) == expected
     assert migrate(schema) == []                                                              # idempotent
@@ -81,6 +82,7 @@ def test_a_database_created_before_migrations_existed_is_adopted_not_recreated(s
         "core/015_bank_metadata_edition",
         "core/016_auth",
         "core/017_audit_log_no_truncate",
+        "core/018_ml_validation_threshold",
     ]  # 001 is recorded, not run again
     assert query(schema, "SELECT count(*) FROM import_batch") == [(1,)]                               # data kept
 
