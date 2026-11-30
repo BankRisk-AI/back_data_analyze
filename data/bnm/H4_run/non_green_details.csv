@@ -1,0 +1,9 @@
+bank,quarter,status,reason,rule_id,input_value,threshold,severity,family
+banca_economii,2015Q1,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.026600000000000002,0.16,3,capital
+banca_economii,2015Q2,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.022099999999999998,0.16,3,capital
+banca_economii,2015Q3,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,-16.6199,0.16,3,capital
+banca_sociala,2015Q1,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.0315,0.16,3,capital
+banca_sociala,2015Q2,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.0322,0.16,3,capital
+banca_sociala,2015Q3,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,-0.9373999999999999,0.16,3,capital
+unibank,2015Q1,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.1371,0.16,3,capital
+unibank,2015Q3,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,-1.9142,0.16,3,capital
