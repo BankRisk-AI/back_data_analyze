@@ -404,6 +404,8 @@ def run(args: argparse.Namespace) -> int:
         print_split(rows, args.semiannual)
     event_figures = event_analyses(rows, args)
     if args.out:
+        from app.core.protected import assert_writable
+        assert_writable(args.out)
         write_csv(rows, args.out)
         print(f"written {args.out}")
     if args.per_bank and args.bank is None:

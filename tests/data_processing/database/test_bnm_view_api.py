@@ -6,7 +6,6 @@ from app.modules.bnm_view.infrastructure.files import H4Files
 from app.modules.bnm_view.infrastructure.panel_source import PanelSource
 from app.modules.bnm_view.presentation.router import get_view
 from fastapi.testclient import TestClient
-
 from tests.bnm_fixture import LEI_A, LEI_F, build_run
 
 ROWS = [(LEI_A, "Bank A S.A.", 2018, 2, "2018-06-30", 0.2, 0.2, 0.25, 0.05),
@@ -26,7 +25,6 @@ def bnm_db(db):
             banks[lei] = cur.fetchone()[0]
         cur.execute("""INSERT INTO dataset_version(year, quarter, period_end, import_id, version_no, is_active)
                        VALUES (%s, %s, %s, %s, 1, true) ON CONFLICT DO NOTHING RETURNING version_id""", (year, quarter, end, import_id))
-        got = cur.fetchone()
         cur.execute("SELECT version_id FROM dataset_version WHERE year=%s AND quarter=%s AND is_active", (year, quarter))
         version = cur.fetchone()[0]
         cur.execute("""INSERT INTO panel_row(version_id, bank_id, cet1_ratio, tier1_ratio, total_capital_ratio, npl_ratio, flags)

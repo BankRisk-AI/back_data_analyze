@@ -86,6 +86,43 @@ def test_a_dead_job_without_recent_heartbeat_is_requeued_and_claimed_again(db):
     assert w.process_one() is True and seen == [jid]
 
 
+def _orphan(db, created_ago: str = "1 hour", attempts: int = 0):
+    """A 'processing' job that no worker ever claimed: no heartbeat, no start (the shape of job 37 in eba_archive_t3)."""
+    _, jid = new_job(db)
+    db.cur.execute("UPDATE job SET status = 'processing', started_at = NULL, heartbeat_at = NULL, attempts = %s, "
+                   "created_at = now() - %s::interval WHERE job_id = %s", (attempts, created_ago, jid))
+    return jid
+
+
+def test_a_processing_job_without_heartbeat_and_start_is_recovered_by_created_at(db):
+    jid = _orphan(db)
+    seen = []
+    reg = JobHandlerRegistry()
+    reg.register("demo", lambda job, progress: seen.append(job.job_id))
+    w = Worker(reg, schema=db.schema, poll_interval=0, stale_after=60)
+    assert w.recover_stale_jobs() == 1
+    assert row(db, jid, "status, message")[:] == ("pending", "requeued: processing without heartbeat or start")
+    assert w.process_one() is True and seen == [jid]
+
+
+def test_the_orphan_timeout_is_configurable_and_a_young_orphan_is_left_alone(db):
+    jid = _orphan(db, created_ago="1 hour")
+    reg = JobHandlerRegistry()
+    assert Worker(reg, schema=db.schema, stale_after=60, orphan_after=7200).recover_stale_jobs() == 0      # not old enough yet
+    assert row(db, jid, "status")[0] == "processing"
+    assert Worker(reg, schema=db.schema, stale_after=60, orphan_after=1800).recover_stale_jobs() == 1
+    young = _orphan(db, created_ago="5 seconds")
+    assert Worker(reg, schema=db.schema, stale_after=60).recover_stale_jobs() == 0 and row(db, young, "status")[0] == "processing"
+
+
+def test_an_orphan_that_used_all_its_attempts_is_failed_with_a_clear_message(db):
+    jid = _orphan(db, attempts=3)
+    w = Worker(JobHandlerRegistry(), schema=db.schema, stale_after=60, max_attempts=3)
+    assert w.recover_stale_jobs() == 1
+    status, error = row(db, jid, "status, error")
+    assert status == "failed" and "no heartbeat or start" in error
+
+
 def test_two_workers_never_take_the_same_job(db):
     for _ in range(6):
         new_job(db)

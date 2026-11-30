@@ -1,6 +1,5 @@
 """The BNM scripts must refuse every database except eba_bnm."""
 import pytest
-
 from scripts.bnm import guard
 
 

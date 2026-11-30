@@ -9,17 +9,25 @@ EDITIONS = ("2015", "2016", "2017", "2018", "2019", "2020S", "2020A",
             "2021", "2022", "2023", "2024", "2025")
 
 
-def select_target(target: str) -> tuple[str, str]:
-    """Point DATABASE_URL at the test or prod database; abort when it is not configured."""
-    from app.core.config import get_database_url
+def select_target(target: str, owner: bool = False) -> tuple[str, str]:
+    """Point DATABASE_URL (the application role) and MIGRATION_DATABASE_URL (the owner role) at the test or prod database.
+
+    owner=True is for scripts that need DDL or TRUNCATE (init_db, reset_data, rebuild_all, smoke): every connection then uses the owner
+    role. Other scripts run as the application role and only the migrator uses the owner. Abort when the URL is not configured."""
+    from app.core.config import get_database_url, get_migration_database_url
     if target == "test":
         url = os.getenv("TEST_DATABASE_URL")
+        migration = os.getenv("TEST_MIGRATION_DATABASE_URL") or url
         os.environ["EBA_STORAGE"] = os.getenv("EBA_TEST_STORAGE", "storage_test")
     else:
         url = get_database_url()
+        migration = get_migration_database_url()
     if not url:
         raise SystemExit(f"{target}: database URL is not configured")
+    if owner:
+        url = migration
     os.environ["DATABASE_URL"] = url
+    os.environ["MIGRATION_DATABASE_URL"] = migration
     return target, url
 
 

@@ -1,6 +1,5 @@
 """BNM DRSB1 reader: label normalisation, the LCR key, forward-filled periods."""
 import pytest
-
 from scripts.bnm import drsb1
 
 

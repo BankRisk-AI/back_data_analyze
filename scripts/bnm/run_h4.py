@@ -24,7 +24,7 @@ from scripts.bnm.convert_drsb1 import REPO, bind_indicators, check_banks, clean_
 
 BASELINE_COMMIT = "fd840f2f4ca44edfbd2685ae1584609a08f2b323"
 DEFAULT_OUT = "data/bnm/current"      # operational runs; data/bnm/H4_run is the frozen thesis record
-RECORD_DIR = "data/bnm/H4_run"
+RECORD_DIR = "data/bnm/H4_run"      # protected in app/core/protected.py
 OLD_LAST = date(2018, 6, 30)
 FAILED_BANKS = ("banca_economii", "banca_sociala", "unibank")
 
@@ -174,10 +174,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", default=DEFAULT_OUT, help=f"run directory (default {DEFAULT_OUT}); data/bnm/H4_run is the frozen thesis record and is refused")
     parser.add_argument("--variant", default="", help='profile suffix of a sensitivity run, e.g. "_npl_eba" (separate output)')
     args = parser.parse_args(argv)
+    from app.core.protected import ProtectedPathError, assert_writable
     base = (REPO / args.out).resolve()
-    record = (REPO / RECORD_DIR).resolve()
-    if base == record or record in base.parents:
-        raise SystemExit(f"refused: {RECORD_DIR} is the frozen H4 record (tag h4-result); write operational runs to {DEFAULT_OUT}")
+    try:
+        assert_writable(base)                    # data/bnm/H4_run is the frozen H4 record (symlinks and .. are resolved)
+    except ProtectedPathError as exc:
+        raise SystemExit(f"refused: {exc}; operational runs go to {DEFAULT_OUT}") from exc
     out_name = str(base if not args.variant else base / f"sensitivity{args.variant}")
     guard.select_bnm_database(str(Path(args.storage).resolve()))
     sources = load_yaml("sources.yaml")

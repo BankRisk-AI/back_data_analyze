@@ -243,7 +243,7 @@ def main(argv: list[str] | None = None) -> int:
     missing = [e for e in EDITIONS if not (raw / e).is_dir()]
     if missing:
         raise SystemExit(f"missing edition folders in {raw}: {', '.join(missing)}")
-    target, _ = select_target(a.target)
+    target, _ = select_target(a.target, owner=True)          # DDL / TRUNCATE: the owner role
     database = check_target(a.confirm_prod, a.resume)
     config_before = _tree_hashes(CONFIG)
     started_at = time.perf_counter()

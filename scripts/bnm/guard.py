@@ -35,8 +35,19 @@ def check_database_name(name: str, other_urls: tuple[str, ...] = ()) -> str:
     return name
 
 
-def select_bnm_database(scratch_storage: str) -> str:
-    """Load .env, check BNM_DATABASE_URL, and point DATABASE_URL / schema / storage at it. Prints no secret."""
+def owner_url(bnm_url: str, migration_url: str | None) -> str:
+    """The owner role's URL of the BNM database: MIGRATION_DATABASE_URL (eba_owner) with the database name of BNM_DATABASE_URL."""
+    if not migration_url:
+        raise ForbiddenDatabase("MIGRATION_DATABASE_URL (the owner role) is not configured; the BNM load scripts need it")
+    parts = urlparse(migration_url)
+    return parts._replace(path="/" + database_name(bnm_url)).geturl()
+
+
+def select_bnm_database(scratch_storage: str, owner: bool = False) -> str:
+    """Load .env, check BNM_DATABASE_URL, and point DATABASE_URL / schema / storage at it. Prints no secret.
+
+    owner=False (run_h4): DATABASE_URL = BNM_DATABASE_URL, the read-only role (eba_bnm_ro) that only reads the panel.
+    owner=True (the BNM load): DATABASE_URL and MIGRATION_DATABASE_URL = the owner role on the BNM database (DDL, staging, load)."""
     from dotenv import dotenv_values
     values = dotenv_values(REPO / ".env")
     url = os.environ.get("BNM_DATABASE_URL") or values.get("BNM_DATABASE_URL")
@@ -45,8 +56,12 @@ def select_bnm_database(scratch_storage: str) -> str:
     others = tuple(filter(None, (values.get("DATABASE_URL"), values.get("TEST_DATABASE_URL"),
                                  os.environ.get("DATABASE_URL"), os.environ.get("TEST_DATABASE_URL"))))
     name = check_database_name(database_name(url), tuple(u for u in others if database_name(u) != BNM_DATABASE))
+    if owner:
+        url = owner_url(url, os.environ.get("MIGRATION_DATABASE_URL") or values.get("MIGRATION_DATABASE_URL"))
+        os.environ["MIGRATION_DATABASE_URL"] = url
     os.environ["DATABASE_URL"] = url
     os.environ["EBA_SCHEMA"] = "public"
+    os.environ["EBA_JURISDICTION"] = "bnm"           # the importer then accepts only BNM editions here (DAT-01)
     os.environ["EBA_STORAGE"] = scratch_storage
     return name
 

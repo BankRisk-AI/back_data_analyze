@@ -8,6 +8,7 @@ from psycopg2.extras import Json
 
 from app.core.config import get_schema
 from app.core.database import connect
+from app.modules.eba_ingest.application.edition_guard import check_load
 from app.modules.eba_ingest.application.load_executor import _load, _metadata  # noqa: F401 (_metadata re-exported for callers)
 from app.modules.eba_ingest.config import LOAD_KIND
 from app.modules.eba_ingest.domain.bank_identity import AmbiguousBankIdentity
@@ -64,10 +65,12 @@ def enqueue_load(import_id: int, schema: str | None = None) -> dict:
     conn = connect(schema or get_schema())
     try:
         with conn, conn.cursor() as cur:
-            cur.execute("SELECT status FROM import_batch WHERE import_id=%s", (import_id,))
+            cur.execute("SELECT status, edition_label FROM import_batch WHERE import_id=%s", (import_id,))
             row = cur.fetchone()
             if row and row[0] == "loaded":
                 raise LoadError(f"import {import_id} is already loaded")
+            if row:
+                check_load(row[1])                                # DAT-01: unknown edition / other jurisdiction: refused before the job exists
             _check_load_status(cur, import_id)
             cur.execute("SELECT job_id,status FROM job WHERE import_id=%s AND kind=%s AND status IN ('pending','processing') ORDER BY job_id DESC LIMIT 1", (import_id, LOAD_KIND))
             active = cur.fetchone()
@@ -85,12 +88,13 @@ def run_load(import_id: int, schema: str | None = None, emit=None) -> None:
     conn = connect(schema)
     try:
         with conn.cursor() as cur:
-            cur.execute("SELECT status FROM import_batch WHERE import_id=%s FOR UPDATE", (import_id,))
+            cur.execute("SELECT status, edition_label FROM import_batch WHERE import_id=%s FOR UPDATE", (import_id,))
             current = cur.fetchone()
             if not current:
                 raise LoadError(f"import {import_id} does not exist")
             if current[0] == "loaded":
                 raise LoadError(f"import {import_id} is already loaded")
+            check_load(current[1])                                # DAT-01: before the status changes or any fact is written
             _check_load_status(cur, import_id)
             cur.execute("UPDATE import_batch SET status='loading' WHERE import_id=%s", (import_id,))
             versions, timings = _load(cur, import_id, emit)

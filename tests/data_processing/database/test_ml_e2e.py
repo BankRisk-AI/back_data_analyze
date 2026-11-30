@@ -13,7 +13,7 @@ from ml_synthetic import clear_panel, seed_panel
 def seeded(db):
     seed_panel(db.cur)
     yield db
-    clear_panel(db.cur)
+    clear_panel(db.cur, db.admin)
 
 
 @pytest.mark.slow

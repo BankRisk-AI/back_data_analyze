@@ -66,7 +66,7 @@ def test_same_input_in_any_row_order_gives_identical_facts(db):
         report = _import(db, {"tr_cre.csv": CRE_HEADER + "\n".join(shuffled) + "\n"})
         run_load(report.import_id, db.schema)
         runs.append(_facts(db, "fact_cre"))
-        db.cur.execute("TRUNCATE fact_cre, dataset_version, import_batch, source_file, decision_log, job CASCADE")
+        db.admin.execute("TRUNCATE fact_cre, dataset_version, import_batch, source_file, decision_log, job CASCADE")
     assert runs[0] == runs[1] == runs[2] and len(runs[0]) == 2          # equal-amount copies collapse to one
 
 

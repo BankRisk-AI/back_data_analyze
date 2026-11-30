@@ -31,6 +31,8 @@ def write_json(path: Path, data: object) -> None:
 
     Prevents a partial file if the process is interrupted mid-write.
     """
+    from app.core.protected import assert_writable
+    assert_writable(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp_")
     try:

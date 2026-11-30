@@ -48,3 +48,27 @@ class LoadError(AppError):
     kind = "load-error"
     status = 409
     title = "Import could not be loaded"
+
+
+class UnknownEdition(IngestError):
+    """The edition label is missing where one is required, or is not in the allowlist (config/editions.yaml)."""
+
+    kind = "unknown-edition"
+    status = 422
+    title = "Unknown edition"
+
+
+class JurisdictionMismatch(IngestError):
+    """The edition belongs to another jurisdiction than the database (EBA_JURISDICTION): EBA files into a BNM database or the reverse."""
+
+    kind = "jurisdiction-mismatch"
+    status = 409
+    title = "Edition does not belong to this database"
+
+
+class ForeignVersionSupersede(LoadError):
+    """A load would deactivate an active version of the same quarter that came from another jurisdiction (or an unknown edition)."""
+
+    kind = "foreign-version-supersede"
+    status = 409
+    title = "Load would replace data of another jurisdiction"

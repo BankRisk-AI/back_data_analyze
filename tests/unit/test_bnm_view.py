@@ -8,7 +8,6 @@ from app.modules.bnm_view.domain.model import BnmUnavailable
 from app.modules.bnm_view.infrastructure import panel_source
 from app.modules.bnm_view.infrastructure.files import H4Files
 from fastapi.testclient import TestClient
-
 from tests.bnm_fixture import FakePanel, build_run
 
 
@@ -189,6 +188,6 @@ def test_operational_runs_cannot_write_into_the_frozen_record():
     import pytest as _pytest
     from scripts.bnm import run_h4
     for target in ("data/bnm/H4_run", "data/bnm/H4_run/sensitivity_npl_eba", "data/bnm/../bnm/H4_run"):
-        with _pytest.raises(SystemExit, match="frozen H4 record"):
+        with _pytest.raises(SystemExit, match="frozen thesis artefact"):
             run_h4.main(["--storage", "/tmp/none", "--out", target])
     assert run_h4.DEFAULT_OUT == "data/bnm/current"

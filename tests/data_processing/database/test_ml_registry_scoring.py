@@ -62,8 +62,8 @@ def registry(db, monkeypatch):
     db.add = lambda name, status, protected: _insert_model(
         db.cur, db.experiment_id, name, status, protected, sha, card)
     yield db
-    db.cur.execute("TRUNCATE ml_prediction, ml_model, ml_experiment, ml_dataset CASCADE")
-    clear_panel(db.cur)
+    db.admin.execute("TRUNCATE ml_prediction, ml_model, ml_experiment, ml_dataset CASCADE")
+    clear_panel(db.cur, db.admin)
 
 
 def _status(db, model_id: int) -> str:

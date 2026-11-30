@@ -89,7 +89,7 @@ def _state(db):
 
 
 def _reset(db):
-    db.cur.execute("TRUNCATE fact_oth, fact_cre, fact_mrk, fact_sov, dataset_version, import_batch, source_file, "
+    db.admin.execute("TRUNCATE fact_oth, fact_cre, fact_mrk, fact_sov, dataset_version, import_batch, source_file, "
                    "decision_log, job, bank, indicator_code_map, indicator RESTART IDENTITY CASCADE")
 
 

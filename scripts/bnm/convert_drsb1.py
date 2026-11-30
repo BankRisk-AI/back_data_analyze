@@ -261,6 +261,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", required=True, help="scratch directory OUTSIDE the repository")
     args = parser.parse_args(argv)
     out = Path(args.out).resolve()
+    from app.core.protected import assert_writable
+    assert_writable(out)
     if REPO in out.parents or out == REPO:
         raise SystemExit("the output directory must be outside the repository")
     sources = load_yaml("sources.yaml")

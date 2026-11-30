@@ -1,6 +1,6 @@
 """T-7 revised design (post-hoc): one final model on the rebuilt eba. Read-only on the database.
 
-    python -m scripts.ml.t7.run --scratch DIR [--out data/ml/T7_final] [--stage checkpoint|all]
+    python -m scripts.ml.t7.run --scratch DIR [--out data/ml/current/T7] [--stage checkpoint|all]
 
 Writes only under --out (model, model card, dataset + manifest, results.json, hypotheses.json, README.md);
 caches the CV searches in --scratch (outside the repository).
@@ -187,11 +187,13 @@ def known_cases(data: Data, scores: dict, info: dict, alerts_cache: set) -> list
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="data/ml/T7_final")
+    ap.add_argument("--out", default="data/ml/current/T7")
     ap.add_argument("--scratch", required=True)
     ap.add_argument("--stage", default="all", choices=("checkpoint", "all"))
     ap.add_argument("--jobs", type=int, default=3)
     args = ap.parse_args(argv)
+    from app.core.protected import assert_writable
+    assert_writable(ROOT / args.out)                 # data/ml/T7_final is frozen
     scratch, out = Path(args.scratch), (ROOT / args.out)
     scratch.mkdir(parents=True, exist_ok=True)
 

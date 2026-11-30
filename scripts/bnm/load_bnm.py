@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--storage", required=True, help="scratch storage directory for the importer")
     parser.add_argument("--recreate", action="store_true", help="drop and recreate the public schema of eba_bnm first")
     args = parser.parse_args(argv)
-    name = guard.select_bnm_database(str(Path(args.storage).resolve()))
+    name = guard.select_bnm_database(str(Path(args.storage).resolve()), owner=True)      # DDL, staging and the load: the owner role
     from app.core.database import connect
     from scripts.common import init_all_modules, make_import_worker
     from scripts.data.import_data import import_edition

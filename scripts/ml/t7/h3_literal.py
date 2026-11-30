@@ -31,8 +31,10 @@ TREND_SUFFIXES = (":rank", ":chg")           # T3: "_rank", "_change12m"
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--scratch", required=True)
-    ap.add_argument("--out", default="data/ml/T7_final")
+    ap.add_argument("--out", default="data/ml/current/T7")
     args = ap.parse_args(argv)
+    from app.core.protected import assert_writable
+    assert_writable(args.out)                        # data/ml/T7_final is frozen
     scratch, out = Path(args.scratch), Path(args.out)
     hy = json.loads((out / "hypotheses.json").read_text())
     selected = json.loads((out / "results.json").read_text())["selected_model"]

@@ -38,9 +38,9 @@ Run every script from the repository root as a module (`python -m scripts....`).
 
 | Command | Purpose / when | Example |
 |---|---|---|
-| `scripts.ml.train_thesis` | Primary thesis run (§3.5): search, OOF, final test, SMOTE comparison. Hours; run with nohup. | `python -m scripts.ml.train_thesis --out data/ml/T7_final` (the T3 primary run is `data/ml/reference`) |
+| `scripts.ml.train_thesis` | Primary thesis run (§3.5): search, OOF, final test, SMOTE comparison. Hours; run with nohup. | `python -m scripts.ml.train_thesis --out data/ml/current/<run>` (`data/ml/reference` and `data/ml/T7_final` are frozen results: every `--out` into or below them is refused) |
 | `scripts.ml.sensitivity` | Sensitivity runs: label E3, or tail quantile 0.975. | `python -m scripts.ml.sensitivity --which q975 --out data/ml/<run>` (the T3 sensitivity runs are in the ML archive, see `data/ml/README.md`) |
-| `scripts.ml.t7.run` | T-7 revised design (post-hoc): checkpoint, CV search, selected model, baselines, sensitivities, hypotheses; writes `data/ml/T7_final` only. About 25 min. | `python -m scripts.ml.t7.run --scratch <dir outside the repo> [--stage checkpoint]` |
+| `scripts.ml.t7.run` | T-7 revised design (post-hoc): checkpoint, CV search, selected model, baselines, sensitivities, hypotheses; writes `--out` (default `data/ml/current/T7`; `data/ml/T7_final` is the frozen result and is refused). About 25 min. | `python -m scripts.ml.t7.run --scratch <dir outside the repo> [--stage checkpoint]` |
 | `scripts.ml.compare_runs` | Golden check: two run directories identical (results + hypotheses), exit 1 otherwise. | `python -m scripts.ml.compare_runs data/ml/reference <other run>` (the R1 golden run is in the ML archive) |
 | `scripts.ml.r1_margin_grid` | R1 margin diagnostic grid on the final test of a run. | `python -m scripts.ml.r1_margin_grid --run data/ml/reference` |
 | `scripts.ml.update_model_cards` | One-off, WRITES to the DB: register T3_primary and add SHAP model cards. | `python -m scripts.ml.update_model_cards --target test --register` |
@@ -75,3 +75,15 @@ Writes `hypotheses.json` and `hypotheses.md` (`hypotheses_quick.*` with `--quick
 ## Docs tooling
 
 `python scripts/validate_memory.py` checks `docs/memory/` (run by a unit test).
+
+## Frozen thesis artefacts and the importer guard (FIX-A)
+
+- Protected paths (`app/core/protected.py`): `data/ml/reference`, `data/ml/T7_final`, `data/bnm/H4_run`, the frozen v1.1 profile, `eba_data`, `eba_prepared`. Every `--out` of a script and the ML writers refuse to write into or below them (also via `..` and symbolic links); defaults are `data/ml/current/...` and `data/bnm/current`.
+- Thesis regression (read-only, deselected by default): `make thesis-check` with `THESIS_DATABASE_URL` (eba_archive_t3: T3) and `THESIS_T7_DATABASE_URL` (eba: T-7 checkpoint counts and the stored model's test metrics).
+- Importer: edition labels come from `config/editions.yaml` (eu: the 12 EBA editions, bnm: BNM). `EBA_JURISDICTION` (default `eu`) says which kind of data a database holds; the scripts of `scripts/bnm` set `bnm`. A server or worker on `eba_bnm` needs `EBA_JURISDICTION=bnm`.
+- Worker: `python -m app worker --orphan-after <s>` requeues a `processing` job that has no heartbeat and no start by its `created_at`.
+
+## Database roles (FIX-B, `docs/ops/db_roles.md`)
+
+`scripts/db/roles.sql` (roles + grants, idempotent, psql, run as superuser per database), `grants.sql` (plain SQL: object privileges, also run by the test setup), `transfer_ownership.sql` / `rollback_ownership.sql` (explicit `ALTER ... OWNER`, never `REASSIGN OWNED`). `DATABASE_URL` is the application role (`eba_app`), `MIGRATION_DATABASE_URL` the owner (`eba_owner`): `init_db`, `reset_data`, `rebuild_all`, `smoke` and the BNM load run as the owner, everything else as the application role.
+

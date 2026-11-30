@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from app.core.config import get_max_upload_bytes
 from app.core.database import connect
+from app.modules.eba_ingest.application.edition_guard import check_upload
 from app.modules.eba_ingest.config import DEFAULT_MAX_BYTES  # noqa: F401 (re-exported for callers)
 from app.modules.eba_ingest.domain import DuplicateFile, IngestError
 from app.modules.eba_ingest.domain.services.file_detector import classify_name
@@ -113,6 +114,7 @@ def enqueue_import(paths, storage_dir: str, user_id: int | None = None, edition_
                    max_bytes: int | None = None, schema: str = "public", reload: Reload | None = None) -> int:
     """Stores the files, registers an import and queues a 'stage' job. The worker does the reading (see staging_service)."""
     max_bytes = max_bytes or get_max_upload_bytes()
+    check_upload(edition_label)                                   # DAT-01: before any file is stored
     stored, created_now = store_files(paths, storage_dir, max_bytes)
     conn = None
     try:

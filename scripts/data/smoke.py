@@ -30,7 +30,7 @@ def _truncate_test_tables() -> None:
     from app.core.config import get_schema
     from app.core.database import connect
     from psycopg2 import sql
-    with connect(get_schema()) as conn, conn.cursor() as cur:
+    with connect(get_schema(), owner=True, allow_audit_truncate=True) as conn, conn.cursor() as cur:        # the test target only
         cur.execute("""SELECT tablename FROM pg_tables
                        WHERE schemaname=current_schema() AND tablename <> 'schema_migrations'""")
         tables = [row[0] for row in cur.fetchall()]
@@ -84,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--target", choices=("test", "prod"), required=True)
     p.add_argument("--rebuild-sample", action="store_true")
     a = p.parse_args(argv)
-    target, _ = select_target(a.target)
+    target, _ = select_target(a.target, owner=True)          # DDL / TRUNCATE: the owner role
     if target != "test":
         raise SystemExit("smoke is restricted to --target test")
     from app.core.config import get_schema

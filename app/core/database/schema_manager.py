@@ -17,7 +17,7 @@ def init_database(schema: str = "public", modules: dict[str, Path] | None = None
     from app.shared.staging import STAGING_SCHEMA
 
     applied = migrate(schema, modules)
-    conn = connect(schema)
+    conn = connect(schema, owner=True)
     try:
         with conn, conn.cursor() as cur:
             cur.execute(f'CREATE SCHEMA IF NOT EXISTS "{STAGING_SCHEMA}"')

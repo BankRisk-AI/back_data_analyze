@@ -1,4 +1,4 @@
-.PHONY: dev start worker initdb openapi test
+.PHONY: dev start worker initdb openapi test thesis-check
 
 PYTHON := .venv/bin/python
 TARGET ?= test
@@ -20,3 +20,6 @@ openapi:    ## regenerate docs/openapi.yaml (a test fails when the file is out o
 
 test:
 	$(PYTHON) -m pytest -q
+
+thesis-check:  ## read-only thesis regression: T3 (THESIS_DATABASE_URL=eba_archive_t3) and T-7 (THESIS_T7_DATABASE_URL=eba); deselected by default
+	$(PYTHON) -m pytest -m thesis tests/data_processing/database/test_thesis_hypotheses.py tests/data_processing/database/test_thesis_t7.py -v

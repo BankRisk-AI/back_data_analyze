@@ -1,0 +1,13 @@
+# Allowlist of edition labels the importer accepts, per jurisdiction (BACKEND-AUDIT-1 DAT-01).
+#   eu  : the EBA EU-wide transparency exercise (the database `eba`, EBA_JURISDICTION=eu, the default)
+#   bnm : the BNM DRSB1 export of the Moldovan banks (the database `eba_bnm`, EBA_JURISDICTION=bnm)
+# An unknown label is refused (422 unknown-edition); a label of the other jurisdiction is refused (409 jurisdiction-mismatch);
+# a load never deactivates a version that came from the other jurisdiction (409 foreign-version-supersede). A new EBA edition
+# is added here, in a reviewed commit, before it can be loaded. Tests extend the list through EBA_EDITIONS_FILE.
+jurisdictions:
+  eu:
+    description: EBA EU-wide transparency exercise
+    editions: ["2015", "2016", "2017", "2018", "2019", "2020S", "2020A", "2021", "2022", "2023", "2024", "2025"]
+  bnm:
+    description: BNM DRSB1 (Moldovan banks, H4)
+    editions: ["BNM"]

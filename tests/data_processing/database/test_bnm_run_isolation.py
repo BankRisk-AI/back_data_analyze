@@ -59,5 +59,5 @@ def test_a_current_run_leaves_the_h4_record_byte_identical(tmp_path):
 def test_a_run_aimed_at_the_record_is_refused_and_changes_nothing(tmp_path):
     before = _tree(RECORD)
     result = _run(RECORD, tmp_path / "storage")
-    assert result.returncode != 0 and "frozen H4 record" in (result.stderr + result.stdout)
+    assert result.returncode != 0 and "frozen thesis artefact" in (result.stderr + result.stdout)
     assert _tree(RECORD) == before

@@ -17,6 +17,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--lang", choices=("en", "ro"), default="en")
     p.add_argument("--only", help="comma-separated figure IDs, for example F1,F3")
     a = p.parse_args(argv)
+    from app.core.protected import assert_writable
+    assert_writable(a.out)
     target, _ = select_target(a.target)
     only = [i.strip().upper() for i in a.only.split(",") if i.strip()] if a.only else None
     try:

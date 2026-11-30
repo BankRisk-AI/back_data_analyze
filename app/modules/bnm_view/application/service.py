@@ -6,9 +6,9 @@ from typing import Any
 
 from app.core.exceptions import NotFoundError
 from app.modules.bnm_view.domain.model import (
+    H4_RECORD,
     NOTES,
     PROFILES,
-    H4_RECORD,
     bank_status,
     check_period,
     check_profile,

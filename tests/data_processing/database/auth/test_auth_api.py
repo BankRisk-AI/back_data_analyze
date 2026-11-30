@@ -412,11 +412,19 @@ def test_admin_actions_are_audited_with_user_request_and_outcome(client, db):
 
 
 def test_audit_log_is_append_only(db):
+    """Three layers (SEC-02): the application role has no UPDATE/DELETE/TRUNCATE privilege; for the owner the row triggers refuse UPDATE and
+    DELETE; the statement trigger of migration 017 refuses TRUNCATE unless the owner session sets eba.allow_audit_truncate."""
     db.cur.execute("INSERT INTO audit_log(action) VALUES ('probe')")
-    with pytest.raises(psycopg2.Error, match="append-only"):
-        db.cur.execute("UPDATE audit_log SET action = 'changed'")
-    with pytest.raises(psycopg2.Error, match="append-only"):
-        db.cur.execute("DELETE FROM audit_log")
+    for statement in ("UPDATE audit_log SET action = 'changed'", "DELETE FROM audit_log", "TRUNCATE audit_log"):
+        with pytest.raises(psycopg2.Error, match="permission denied|append-only"):          # privilege (role mode) or trigger (single-role mode)
+            db.cur.execute(statement)
+    db.admin.execute("RESET eba.allow_audit_truncate")                                   # an owner session without the switch
+    for statement in ("UPDATE audit_log SET action = 'changed'", "DELETE FROM audit_log", "TRUNCATE audit_log"):
+        with pytest.raises(psycopg2.Error, match="append-only"):
+            db.admin.execute(statement)
+    db.admin.execute("SET eba.allow_audit_truncate = 'on'")
+    db.admin.execute("TRUNCATE audit_log")                                               # the one explicit way (test cleanup)
+    db.admin.execute("INSERT INTO app_user(username, password_hash, role) VALUES ('admin', 'x', 'admin') ON CONFLICT DO NOTHING")
 
 
 # ---- request id and log context --------------------------------------------------------------------------------------

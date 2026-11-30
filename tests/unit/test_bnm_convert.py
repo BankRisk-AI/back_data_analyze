@@ -3,7 +3,6 @@ import re
 
 import pytest
 import yaml
-
 from scripts.bnm import convert_drsb1 as conv
 from scripts.bnm import drsb1
 
