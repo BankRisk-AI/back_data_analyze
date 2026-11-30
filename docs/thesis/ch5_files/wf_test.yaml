@@ -1,0 +1,55 @@
+
+on:
+  workflow_call:
+
+jobs:
+  tests:
+    name: Run tests
+    runs-on: ubuntu-latest
+
+    # A throw-away PostgreSQL for the database tests (about 40% of the suite: authentication API, importer, load, panel, rules, ML registry,
+    # BNM view). `trust` is fine for a container that lives only inside this job; the application roles get generated passwords below.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Create the test database and the roles
+        # eba_test, eba_owner / eba_app / eba_bnm_ro (scripts/db/roles.sql); passwords are generated here, masked and kept only in this job
+        run: |
+          command -v psql > /dev/null || { sudo apt-get update && sudo apt-get install -y postgresql-client; }
+          bash scripts/ci/setup_test_db.sh
+
+      - name: Migrate the test database as the owner
+        run: python -m scripts.data.init_db --target test
+
+      - name: Run the tests (unit, integration and database tests; the application role)
+        # The real-file and thesis tests stay out: they need the EBA files and the thesis databases (and are deselected by pytest.ini).
+        run: python -m pytest tests -ra --ignore=tests/data_processing/real_files -p no:cacheprovider

@@ -22,6 +22,12 @@ N_GROUPS = 5
 ALGORITHMS = ("LR", "RF", "XGB")
 
 
+def canonical_key(item) -> tuple:
+    """Row order of every training matrix: (period, bank_id), the order of the panel. XGBoost row sampling (subsample < 1) depends on the
+    row order, so a refit reproduces the stored model only when the rows come in this order (T7-FIX; `dataset.csv` is sorted differently)."""
+    return item["period"], int(item["bank_id"])
+
+
 @dataclass
 class Design:
     """Training matrix of one variant: rows are the labelled training items."""

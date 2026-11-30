@@ -67,6 +67,14 @@ class ArtifactStore:
             return joblib.load(io.BytesIO(payload))
         raise ValueError(f"unsupported model artifact format: {format_name}")
 
+    def update_card(self, sha256: str, model_card: dict) -> None:
+        """Rewrite the model card stored next to an artifact (the artifact itself is content addressed and never changes)."""
+        self.load(sha256)
+        target = self._directory(sha256) / "model_card.json"
+        temporary = target.with_suffix(".tmp")
+        temporary.write_text(json.dumps(model_card, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        os.replace(temporary, target)
+
     def remove(self, sha256: str) -> None:
         from app.core.protected import assert_deletable
         assert_deletable(self._directory(sha256))

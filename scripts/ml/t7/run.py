@@ -210,7 +210,7 @@ def main(argv=None) -> int:
         return 0
 
     info = bank_info()
-    train, test = data.train(), data.test()
+    train, test = (sorted(g, key=mdl.canonical_key) for g in (data.train(), data.test()))    # canonical row order: see models.canonical_key
     units = {i["unit"] for i in data.labelled()}
     groups = cv_groups(units, mdl.N_GROUPS, SEED)
 
