@@ -1,0 +1,56 @@
+{
+  "design": "T-7 revised design (post-hoc)",
+  "source": "F2-optimal threshold (beta=2) on the pooled out-of-fold validation predictions 2016-2020 (compute_f2_threshold); the test rows play no part in it",
+  "threshold": 0.17282040417194366,
+  "f2_oof": 0.3776435045317221,
+  "oof_rows": 1074,
+  "oof_events": 39,
+  "top10pct_of_oof_threshold": 0.4424622356891632,
+  "test": {
+    "rows": 529,
+    "events": 21,
+    "alerts": 37,
+    "caught": 4,
+    "precision": 0.10810810810810811,
+    "recall": 0.19047619047619047
+  },
+  "checks": {
+    "oof_runs_identical": true,
+    "refit_equals_stored_model": true,
+    "pr_auc_by_year_equals_card": {
+      "2016": [
+        0.3991498956058666,
+        0.3991498956058666
+      ],
+      "2017": [
+        0.38298977142260726,
+        0.38298977142260726
+      ],
+      "2018": [
+        0.04897815852160762,
+        0.04897815852160762
+      ],
+      "2019": [
+        0.13309487237835174,
+        0.13309487237835174
+      ],
+      "2020": [
+        0.14170192738706378,
+        0.14170192738706378
+      ]
+    },
+    "mean_pr_auc": [
+      0.2211829250630994,
+      0.2211829250630994
+    ]
+  },
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 4,
+    "learning_rate": 0.01,
+    "subsample": 0.9,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1
+  },
+  "row_order": "(period, bank_id)"
+}
