@@ -152,3 +152,7 @@ The engine derives a rule's severity from its id and band zone, not from the `se
 - The risk dimensions that do breach in the data (affiliated parties, large-exposure and top-ten concentration, 108 breaches) are outside the engine's closed feature set; they are reported descriptively and do not enter the status.
 - Unibank is green in 2015Q2 under the H4 profile although its NPL ratio is 79.8% (total capital 16.10%, above the 16% minimum): the H4 profiles contain no NPL rule. Under the NPL sensitivity profile the same quarter is amber.
 - Portability is technical, not substantive: the engine runs on another framework's thresholds and data, but it detects only what its fixed features cover, and the BNM profiles carry only the sourced capital minima. The result says nothing about the predictive value of the rules on BNM banks (no BNM events, no ML).
+
+## 11. Note after the record (BNM-UI-1b)
+
+`data/bnm/H4_run/` is the frozen H4 record and is never written again (`scripts.bnm.run_h4` refuses it; operational runs go to `data/bnm/current/`, a test checks that the record stays byte-identical). After the run, the descriptive `status` field of `config/bnm/banks.yaml` was replaced by a recorded `licence_withdrawal` (with its source) for the three failed banks; the run does not read that field, so no result changes, but the sha256 of `banks.yaml` listed in the record's `summary.json` no longer matches the file; the recorded hash is of the file as run (git history, tag `h4-result`).

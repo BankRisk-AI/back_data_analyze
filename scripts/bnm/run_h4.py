@@ -1,6 +1,6 @@
 """H4 run: evaluate the BNM panel with the BNM profile of each row's regime through the public eba_rules API.
 
-    python -m scripts.bnm.run_h4 --storage /scratch/bnm_storage [--out data/bnm/H4_run]
+    python -m scripts.bnm.run_h4 --storage /scratch/bnm_storage [--out data/bnm/current]  (data/bnm/H4_run is the frozen record: refused)
 
 Reads the panel of eba_bnm (never another database), evaluates every row with bnm_v1_old (<= 2018Q2) or bnm_v1_basel3
 (>= 2018Q3) through eba_rules.public.evaluate_rows, adds R0/R1 (public r0_alert / r1_alert, levels from
@@ -14,7 +14,7 @@ import csv
 import json
 import subprocess
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -23,6 +23,8 @@ from scripts.bnm import checks, drsb1, guard
 from scripts.bnm.convert_drsb1 import REPO, bind_indicators, check_banks, clean_cell, in_window, load_yaml
 
 BASELINE_COMMIT = "fd840f2f4ca44edfbd2685ae1584609a08f2b323"
+DEFAULT_OUT = "data/bnm/current"      # operational runs; data/bnm/H4_run is the frozen thesis record
+RECORD_DIR = "data/bnm/H4_run"
 OLD_LAST = date(2018, 6, 30)
 FAILED_BANKS = ("banca_economii", "banca_sociala", "unibank")
 
@@ -169,10 +171,14 @@ def write_csv(path: Path, header: list[str], rows: list[list]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H4 run on the BNM panel")
     parser.add_argument("--storage", required=True)
-    parser.add_argument("--out", default=None)
+    parser.add_argument("--out", default=DEFAULT_OUT, help=f"run directory (default {DEFAULT_OUT}); data/bnm/H4_run is the frozen thesis record and is refused")
     parser.add_argument("--variant", default="", help='profile suffix of a sensitivity run, e.g. "_npl_eba" (separate output)')
     args = parser.parse_args(argv)
-    out_name = args.out or ("data/bnm/H4_run" if not args.variant else f"data/bnm/H4_run/sensitivity{args.variant}")
+    base = (REPO / args.out).resolve()
+    record = (REPO / RECORD_DIR).resolve()
+    if base == record or record in base.parents:
+        raise SystemExit(f"refused: {RECORD_DIR} is the frozen H4 record (tag h4-result); write operational runs to {DEFAULT_OUT}")
+    out_name = str(base if not args.variant else base / f"sensitivity{args.variant}")
     guard.select_bnm_database(str(Path(args.storage).resolve()))
     sources = load_yaml("sources.yaml")
     actual = {f["path"]: drsb1.sha256_of(REPO / f["path"]) for f in sources["files"]}
@@ -261,6 +267,7 @@ def main(argv: list[str] | None = None) -> int:
              "git diff BASE -- app/modules/eba_rules app/core/panel_reader.py": git("diff", BASELINE_COMMIT, "--", "app/modules/eba_rules", "app/core/panel_reader.py"),
              "git status --short -- app/": git("status", "--short", "--", "app/")}
     summary = {
+        "run_date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "baseline_commit": BASELINE_COMMIT, "head_commit": git("rev-parse", "HEAD").strip(),
         "database": "eba_bnm", "panel_rows": len(rows),
         "status_counts": {f"{k[0]}:{k[1]}": dict(v) for k, v in counts.items()},

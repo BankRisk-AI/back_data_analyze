@@ -2815,6 +2815,160 @@ paths:
               schema: *id001
       security:
       - HTTPBearer: []
+  /api/bnm/banks:
+    get:
+      tags:
+      - bnm
+      summary: List the BNM banks and the sector benchmark
+      operationId: list_bnm_banks
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BanksResponse'
+        '503':
+          description: Service unavailable
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
+  /api/bnm/status:
+    get:
+      tags:
+      - bnm
+      summary: Status of every bank in a quarter
+      operationId: get_bnm_status
+      parameters:
+      - name: profile
+        in: query
+        required: false
+        schema:
+          type: string
+          description: legal (BNM regulatory) or npl_eba (sensitivity, non-regulatory)
+          default: legal
+          title: Profile
+        description: legal (BNM regulatory) or npl_eba (sensitivity, non-regulatory)
+      - name: period
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            pattern: ^\d{4}Q[1-4]$
+          - type: 'null'
+          description: 'Quarter YYYYQn; default: the latest quarter'
+          title: Period
+        description: 'Quarter YYYYQn; default: the latest quarter'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusResponse'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+        '503':
+          description: Service unavailable
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
+  /api/bnm/banks/{bank_id}/series:
+    get:
+      tags:
+      - bnm
+      summary: Indicators and status per quarter of one bank
+      operationId: get_bnm_bank_series
+      parameters:
+      - name: bank_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Bank Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeriesResponse'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema: *id001
+        '503':
+          description: Service unavailable
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
+  /api/bnm/banks/{bank_id}/quarters/{period}:
+    get:
+      tags:
+      - bnm
+      summary: Rules and descriptive checks behind one bank-quarter
+      operationId: get_bnm_bank_quarter
+      parameters:
+      - name: bank_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Bank Id
+      - name: period
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d{4}Q[1-4]$
+          description: Quarter, e.g. 2015Q1
+          title: Period
+        description: Quarter, e.g. 2015Q1
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuarterResponse'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+        '503':
+          description: Service unavailable
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
 components:
   schemas:
     AccessToken:
@@ -3178,6 +3332,48 @@ components:
       - bank_id
       - rows
       title: BankAlerts
+    BankInfo:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          type: string
+          title: Name
+        status:
+          type: string
+          title: Status
+        first_quarter:
+          type: string
+          title: First Quarter
+        last_quarter:
+          type: string
+          title: Last Quarter
+        last_reported_quarter:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Last Reported Quarter
+        licence_withdrawal:
+          anyOf:
+          - $ref: '#/components/schemas/LicenceWithdrawal'
+          - type: 'null'
+        historical_names:
+          items:
+            type: string
+          type: array
+          title: Historical Names
+      type: object
+      required:
+      - id
+      - name
+      - status
+      - first_quarter
+      - last_quarter
+      - last_reported_quarter
+      - licence_withdrawal
+      - historical_names
+      title: BankInfo
     BankList:
       properties:
         rows:
@@ -3201,6 +3397,23 @@ components:
       - page
       - page_size
       title: BankList
+    BankRef:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          type: string
+          title: Name
+        status:
+          type: string
+          title: Status
+      type: object
+      required:
+      - id
+      - name
+      - status
+      title: BankRef
     BankSummary:
       properties:
         bank_id:
@@ -3246,6 +3459,45 @@ components:
       - periods
       - specialist_institution
       title: BankSummary
+    BanksResponse:
+      properties:
+        run:
+          $ref: '#/components/schemas/RunInfo'
+        source:
+          $ref: '#/components/schemas/Source'
+        notes:
+          items:
+            type: string
+          type: array
+          title: Notes
+        banks:
+          items:
+            $ref: '#/components/schemas/BankInfo'
+          type: array
+          title: Banks
+        benchmark:
+          $ref: '#/components/schemas/Benchmark'
+      type: object
+      required:
+      - run
+      - source
+      - notes
+      - banks
+      - benchmark
+      title: BanksResponse
+    Benchmark:
+      properties:
+        name:
+          type: string
+          title: Name
+        role:
+          type: string
+          title: Role
+      type: object
+      required:
+      - name
+      - role
+      title: Benchmark
     Body_compare_ml_models:
       properties:
         model_ids:
@@ -3466,6 +3718,65 @@ components:
       required:
       - model_name
       title: DeleteRequest
+    DescriptiveCheck:
+      properties:
+        group:
+          type: string
+          title: Group
+        indicator:
+          type: string
+          title: Indicator
+        source_row:
+          type: integer
+          title: Source Row
+        value:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Value
+        limit:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Limit
+        limit_kind:
+          type: string
+          title: Limit Kind
+        threshold_text:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Threshold Text
+        breach:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Breach
+        counted:
+          type: boolean
+          title: Counted
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+        limit_source:
+          type: string
+          title: Limit Source
+      type: object
+      required:
+      - group
+      - indicator
+      - source_row
+      - value
+      - limit
+      - limit_kind
+      - threshold_text
+      - breach
+      - counted
+      - note
+      - limit_source
+      title: DescriptiveCheck
     DroppedStaging:
       properties:
         dropped:
@@ -4084,6 +4395,53 @@ components:
       - bank_id
       - rows
       title: IndicatorSeries
+    Indicators:
+      properties:
+        total_capital_ratio:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Total Capital Ratio
+        tier1_ratio:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Tier1 Ratio
+        cet1_ratio:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Cet1 Ratio
+        npl_ratio:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Npl Ratio
+        leverage_ratio:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Leverage Ratio
+        lcr:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Lcr
+        lcr_definition:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Lcr Definition
+      type: object
+      required:
+      - total_capital_ratio
+      - tier1_ratio
+      - cet1_ratio
+      - npl_ratio
+      - leverage_ratio
+      - lcr
+      - lcr_definition
+      title: Indicators
     IngestConfig:
       properties:
         max_upload_mb:
@@ -4282,6 +4640,23 @@ components:
       - attempts
       - created_at
       title: JobInfo
+    LicenceWithdrawal:
+      properties:
+        year:
+          type: integer
+          title: Year
+        note:
+          type: string
+          title: Note
+        source:
+          type: string
+          title: Source
+      type: object
+      required:
+      - year
+      - note
+      - source
+      title: LicenceWithdrawal
     LoadQueued:
       properties:
         job_id:
@@ -5067,6 +5442,77 @@ components:
       - columns
       - amount
       title: Profile
+    ProfileInfo:
+      properties:
+        key:
+          type: string
+          title: Key
+        label:
+          type: string
+          title: Label
+        regulatory:
+          type: boolean
+          title: Regulatory
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+      type: object
+      required:
+      - key
+      - label
+      - regulatory
+      title: ProfileInfo
+    ProfileQuarter:
+      properties:
+        key:
+          type: string
+          title: Key
+        label:
+          type: string
+          title: Label
+        regulatory:
+          type: boolean
+          title: Regulatory
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
+        r0_alert:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: R0 Alert
+        r1_alert:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: R1 Alert
+        rules:
+          items:
+            $ref: '#/components/schemas/RuleDetail'
+          type: array
+          title: Rules
+      type: object
+      required:
+      - key
+      - label
+      - regulatory
+      - status
+      - rules
+      title: ProfileQuarter
     ProfileResponse:
       properties:
         file_id:
@@ -5146,6 +5592,49 @@ components:
       - rows_mrk
       - rows_sov
       title: PublicPeriod
+    QuarterResponse:
+      properties:
+        run:
+          $ref: '#/components/schemas/RunInfo'
+        source:
+          $ref: '#/components/schemas/Source'
+        notes:
+          items:
+            type: string
+          type: array
+          title: Notes
+        bank:
+          $ref: '#/components/schemas/BankRef'
+        period:
+          type: string
+          title: Period
+        regime:
+          type: string
+          title: Regime
+        indicators:
+          $ref: '#/components/schemas/Indicators'
+        profiles:
+          additionalProperties:
+            $ref: '#/components/schemas/ProfileQuarter'
+          type: object
+          title: Profiles
+        descriptive_checks:
+          items:
+            $ref: '#/components/schemas/DescriptiveCheck'
+          type: array
+          title: Descriptive Checks
+      type: object
+      required:
+      - run
+      - source
+      - notes
+      - bank
+      - period
+      - regime
+      - indicators
+      - profiles
+      - descriptive_checks
+      title: QuarterResponse
     QueueState:
       properties:
         pending:
@@ -5214,6 +5703,48 @@ components:
       required:
       - year
       title: ReportYear
+    RuleDetail:
+      properties:
+        rule_id:
+          type: string
+          title: Rule Id
+        family:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Family
+        severity:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Severity
+        value:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Value
+        threshold:
+          title: Threshold
+        threshold_source:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Threshold Source
+        threshold_status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Threshold Status
+      type: object
+      required:
+      - rule_id
+      - family
+      - severity
+      - value
+      - threshold
+      - threshold_source
+      - threshold_status
+      title: RuleDetail
     RuleInfo:
       properties:
         id:
@@ -5235,6 +5766,38 @@ components:
       - severity
       - description
       title: RuleInfo
+    RunInfo:
+      properties:
+        kind:
+          type: string
+          title: Kind
+        label:
+          type: string
+          title: Label
+        directory:
+          type: string
+          title: Directory
+        run_date:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Run Date
+        source_sha256:
+          type: string
+          title: Source Sha256
+        head_commit:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Head Commit
+      type: object
+      required:
+      - kind
+      - label
+      - directory
+      - run_date
+      - source_sha256
+      title: RunInfo
     Scatter:
       properties:
         version_id:
@@ -5368,6 +5931,62 @@ components:
           title: Spearman
       type: object
       title: ScatterStats
+    SeriesPoint:
+      properties:
+        period:
+          type: string
+          title: Period
+        regime:
+          type: string
+          title: Regime
+        indicators:
+          $ref: '#/components/schemas/Indicators'
+        status:
+          additionalProperties:
+            anyOf:
+            - $ref: '#/components/schemas/StatusCell'
+            - type: 'null'
+          type: object
+          title: Status
+      type: object
+      required:
+      - period
+      - regime
+      - indicators
+      - status
+      title: SeriesPoint
+    SeriesResponse:
+      properties:
+        run:
+          $ref: '#/components/schemas/RunInfo'
+        source:
+          $ref: '#/components/schemas/Source'
+        notes:
+          items:
+            type: string
+          type: array
+          title: Notes
+        bank:
+          $ref: '#/components/schemas/BankRef'
+        profiles:
+          items:
+            $ref: '#/components/schemas/ProfileInfo'
+          type: array
+          title: Profiles
+        series:
+          items:
+            $ref: '#/components/schemas/SeriesPoint'
+          type: array
+          title: Series
+      type: object
+      required:
+      - run
+      - source
+      - notes
+      - bank
+      - profiles
+      - series
+      title: SeriesResponse
     SessionOut:
       properties:
         user:
@@ -5387,6 +6006,145 @@ components:
       title: SessionOut
       description: 'Cookie login: the tokens are in HttpOnly cookies; `csrf_token`
         goes into the X-CSRF-Token header of every POST/PUT/PATCH/DELETE.'
+    Source:
+      properties:
+        name:
+          type: string
+          title: Name
+        report:
+          type: string
+          title: Report
+        url:
+          type: string
+          title: Url
+        export:
+          additionalProperties: true
+          type: object
+          title: Export
+        download_date:
+          type: string
+          title: Download Date
+        file:
+          type: string
+          title: File
+        sha256:
+          type: string
+          title: Sha256
+        h4_run_baseline_commit:
+          type: string
+          title: H4 Run Baseline Commit
+      type: object
+      required:
+      - name
+      - report
+      - url
+      - export
+      - download_date
+      - file
+      - sha256
+      - h4_run_baseline_commit
+      title: Source
+    StatusBank:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          type: string
+          title: Name
+        status:
+          type: string
+          title: Status
+        reason:
+          type: string
+          title: Reason
+        r0_alert:
+          type: boolean
+          title: R0 Alert
+        r1_alert:
+          type: boolean
+          title: R1 Alert
+        triggered_rules:
+          items:
+            type: string
+          type: array
+          title: Triggered Rules
+      type: object
+      required:
+      - id
+      - name
+      - status
+      - reason
+      - r0_alert
+      - r1_alert
+      - triggered_rules
+      title: StatusBank
+    StatusCell:
+      properties:
+        status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
+        r0_alert:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: R0 Alert
+        r1_alert:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: R1 Alert
+      type: object
+      required:
+      - status
+      title: StatusCell
+    StatusResponse:
+      properties:
+        run:
+          $ref: '#/components/schemas/RunInfo'
+        source:
+          $ref: '#/components/schemas/Source'
+        notes:
+          items:
+            type: string
+          type: array
+          title: Notes
+        profile:
+          $ref: '#/components/schemas/ProfileInfo'
+        period:
+          type: string
+          title: Period
+        regime:
+          type: string
+          title: Regime
+        counts:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Counts
+        banks:
+          items:
+            $ref: '#/components/schemas/StatusBank'
+          type: array
+          title: Banks
+      type: object
+      required:
+      - run
+      - source
+      - notes
+      - profile
+      - period
+      - regime
+      - counts
+      - banks
+      title: StatusResponse
     TopValue:
       properties:
         value:
@@ -5597,3 +6355,6 @@ tags:
   description: Analysis and chart-ready data from public facts and mirror views.
 - name: ml
   description: Machine-learning datasets, experiments, models and predictions.
+- name: bnm
+  description: 'Moldovan banks (BNM DRSB1): status per quarter, series and the rules
+    behind a status. Read-only, from BNM_DATABASE_URL and the recorded H4 run.'

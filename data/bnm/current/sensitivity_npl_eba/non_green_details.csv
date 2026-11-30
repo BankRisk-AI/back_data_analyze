@@ -1,0 +1,1129 @@
+bank,quarter,status,reason,rule_id,input_value,threshold,severity,family
+banca_economii,2015Q1,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.026600000000000002,0.16,3,capital
+banca_economii,2015Q1,red,regulatory_breach:total_capital_regulatory_min,npl_high,0.7722525751365819,0.05,1,asset_quality
+banca_economii,2015Q1,red,regulatory_breach:total_capital_regulatory_min,npl_dashboard_band,0.7722525751365819,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+banca_economii,2015Q1,red,regulatory_breach:total_capital_regulatory_min,npl_worst_decile,0.7722525751365819,0.3136806074695091,1,asset_quality
+banca_economii,2015Q2,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.022099999999999998,0.16,3,capital
+banca_economii,2015Q2,red,regulatory_breach:total_capital_regulatory_min,npl_high,0.7967529253355446,0.05,1,asset_quality
+banca_economii,2015Q2,red,regulatory_breach:total_capital_regulatory_min,npl_dashboard_band,0.7967529253355446,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+banca_economii,2015Q2,red,regulatory_breach:total_capital_regulatory_min,npl_worst_decile,0.7967529253355446,0.3760664798822744,1,asset_quality
+banca_economii,2015Q3,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,-16.6199,0.16,3,capital
+banca_economii,2015Q3,red,regulatory_breach:total_capital_regulatory_min,npl_high,0.8004890738509873,0.05,1,asset_quality
+banca_economii,2015Q3,red,regulatory_breach:total_capital_regulatory_min,npl_dashboard_band,0.8004890738509873,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+banca_economii,2015Q3,red,regulatory_breach:total_capital_regulatory_min,high_npl_persistence,0.8004890738509873,0.05,2,asset_quality
+banca_economii,2015Q3,red,regulatory_breach:total_capital_regulatory_min,npl_worst_decile,0.8004890738509873,0.8004890738509873,1,asset_quality
+banca_sociala,2015Q1,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.0315,0.16,3,capital
+banca_sociala,2015Q1,red,regulatory_breach:total_capital_regulatory_min,npl_high,0.3641329867790433,0.05,1,asset_quality
+banca_sociala,2015Q1,red,regulatory_breach:total_capital_regulatory_min,npl_dashboard_band,0.3641329867790433,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+banca_sociala,2015Q1,red,regulatory_breach:total_capital_regulatory_min,npl_worst_decile,0.3641329867790433,0.3136806074695091,1,asset_quality
+banca_sociala,2015Q2,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.0322,0.16,3,capital
+banca_sociala,2015Q2,red,regulatory_breach:total_capital_regulatory_min,npl_high,0.3760664798822744,0.05,1,asset_quality
+banca_sociala,2015Q2,red,regulatory_breach:total_capital_regulatory_min,npl_dashboard_band,0.3760664798822744,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+banca_sociala,2015Q2,red,regulatory_breach:total_capital_regulatory_min,npl_worst_decile,0.3760664798822744,0.3760664798822744,1,asset_quality
+banca_sociala,2015Q3,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,-0.9373999999999999,0.16,3,capital
+banca_sociala,2015Q3,red,regulatory_breach:total_capital_regulatory_min,npl_high,0.8109123586562905,0.05,1,asset_quality
+banca_sociala,2015Q3,red,regulatory_breach:total_capital_regulatory_min,npl_dashboard_band,0.8109123586562905,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+banca_sociala,2015Q3,red,regulatory_breach:total_capital_regulatory_min,high_npl_persistence,0.8109123586562905,0.05,2,asset_quality
+banca_sociala,2015Q3,red,regulatory_breach:total_capital_regulatory_min,npl_worst_decile,0.8109123586562905,0.8004890738509873,1,asset_quality
+bcr,2015Q1,amber,family_score:asset_quality,npl_high,0.3136806074695091,0.05,1,asset_quality
+bcr,2015Q1,amber,family_score:asset_quality,npl_dashboard_band,0.3136806074695091,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2015Q1,amber,family_score:asset_quality,npl_worst_decile,0.3136806074695091,0.3136806074695091,1,asset_quality
+bcr,2015Q2,amber,family_score:asset_quality,npl_high,0.31644728928827554,0.05,1,asset_quality
+bcr,2015Q2,amber,family_score:asset_quality,npl_dashboard_band,0.31644728928827554,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2015Q3,amber,family_score:asset_quality,npl_high,0.2618144051672132,0.05,1,asset_quality
+bcr,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.2618144051672132,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.2618144051672132,0.05,2,asset_quality
+bcr,2015Q4,amber,family_score:asset_quality,npl_high,0.2663760900865368,0.05,1,asset_quality
+bcr,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.2663760900865368,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.2663760900865368,0.05,2,asset_quality
+bcr,2015Q4,amber,family_score:asset_quality,npl_worst_decile,0.2663760900865368,0.2486491923740697,1,asset_quality
+bcr,2016Q1,amber,family_score:asset_quality,npl_high,0.27893540235978603,0.05,1,asset_quality
+bcr,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.27893540235978603,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.27893540235978603,0.05,2,asset_quality
+bcr,2016Q1,amber,family_score:asset_quality,npl_worst_decile,0.27893540235978603,0.23722039757209265,1,asset_quality
+bcr,2016Q2,amber,family_score:asset_quality,npl_high,0.27442198213899943,0.05,1,asset_quality
+bcr,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.27442198213899943,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.27442198213899943,0.05,2,asset_quality
+bcr,2016Q2,amber,family_score:asset_quality,npl_worst_decile,0.27442198213899943,0.27442198213899943,1,asset_quality
+bcr,2016Q3,amber,family_score:asset_quality,npl_high,0.2643951951633262,0.05,1,asset_quality
+bcr,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.2643951951633262,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.2643951951633262,0.05,2,asset_quality
+bcr,2016Q4,amber,family_score:asset_quality,npl_high,0.2648514522619848,0.05,1,asset_quality
+bcr,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.2648514522619848,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.2648514522619848,0.05,2,asset_quality
+bcr,2017Q1,amber,family_score:asset_quality,npl_high,0.22318872768698464,0.05,1,asset_quality
+bcr,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.22318872768698464,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.22318872768698464,0.05,2,asset_quality
+bcr,2017Q2,amber,family_score:asset_quality,npl_high,0.20588781299629422,0.05,1,asset_quality
+bcr,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.20588781299629422,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.20588781299629422,0.05,2,asset_quality
+bcr,2017Q3,amber,family_score:asset_quality,npl_high,0.17467646537637127,0.05,1,asset_quality
+bcr,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.17467646537637127,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.17467646537637127,0.05,2,asset_quality
+bcr,2017Q4,amber,family_score:asset_quality,npl_high,0.1460892121760061,0.05,1,asset_quality
+bcr,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.1460892121760061,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.1460892121760061,0.05,2,asset_quality
+bcr,2018Q1,amber,family_score:asset_quality,npl_high,0.13473457662690913,0.05,1,asset_quality
+bcr,2018Q1,amber,family_score:asset_quality,npl_dashboard_band,0.13473457662690913,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2018Q1,amber,family_score:asset_quality,high_npl_persistence,0.13473457662690913,0.05,2,asset_quality
+bcr,2018Q2,amber,family_score:asset_quality,npl_high,0.12000271717586034,0.05,1,asset_quality
+bcr,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.12000271717586034,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.12000271717586034,0.05,2,asset_quality
+bcr,2018Q3,amber,family_score:asset_quality,npl_high,0.1146943785875992,0.05,1,asset_quality
+bcr,2018Q3,amber,family_score:asset_quality,npl_dashboard_band,0.1146943785875992,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2018Q3,amber,family_score:asset_quality,high_npl_persistence,0.1146943785875992,0.05,2,asset_quality
+bcr,2018Q4,amber,family_score:asset_quality,npl_high,0.08055659342748303,0.05,1,asset_quality
+bcr,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.08055659342748303,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.08055659342748303,0.05,2,asset_quality
+bcr,2019Q1,amber,family_score:asset_quality,npl_high,0.07328696134527478,0.05,1,asset_quality
+bcr,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.07328696134527478,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+bcr,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.07328696134527478,0.05,2,asset_quality
+bcr,2019Q2,amber,family_score:asset_quality,npl_high,0.060593602271853626,0.05,1,asset_quality
+bcr,2019Q2,amber,family_score:asset_quality,npl_dashboard_band,0.060593602271853626,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+bcr,2019Q2,amber,family_score:asset_quality,high_npl_persistence,0.060593602271853626,0.05,2,asset_quality
+bcr,2019Q3,amber,family_score:asset_quality,npl_high,0.05325712640140577,0.05,1,asset_quality
+bcr,2019Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05325712640140577,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+bcr,2019Q3,amber,family_score:asset_quality,high_npl_persistence,0.05325712640140577,0.05,2,asset_quality
+bcr,2019Q4,amber,family_score:asset_quality,npl_high,0.05024842642244178,0.05,1,asset_quality
+bcr,2019Q4,amber,family_score:asset_quality,npl_dashboard_band,0.05024842642244178,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+bcr,2019Q4,amber,family_score:asset_quality,high_npl_persistence,0.05024842642244178,0.05,2,asset_quality
+bcr,2024Q1,amber,family_score:dynamics,npl_yoy_rise,0.023141805471271575,0.01,2,dynamics
+bcr,2024Q2,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.03908137954279724,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+bcr,2024Q2,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.03815014884306821,0.01,2,dynamics
+bcr,2024Q3,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.04822250212955938,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+bcr,2024Q3,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.023853629025934683,0.01,2,dynamics
+bcr,2024Q4,red,"two_families:asset_quality,dynamics",npl_high,0.10791360191577526,0.05,1,asset_quality
+bcr,2024Q4,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.10791360191577526,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+bcr,2024Q4,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.08346101347497155,0.01,2,dynamics
+bcr,2024Q4,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.10791360191577526,0.06584447490087222,1,asset_quality
+comertbank,2015Q1,amber,family_score:asset_quality,npl_high,0.12183129057105396,0.05,1,asset_quality
+comertbank,2015Q1,amber,family_score:asset_quality,npl_dashboard_band,0.12183129057105396,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2015Q3,amber,family_score:asset_quality,npl_high,0.1006060067154975,0.05,1,asset_quality
+comertbank,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.1006060067154975,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.1006060067154975,0.05,2,asset_quality
+comertbank,2015Q4,amber,family_score:asset_quality,npl_high,0.10990240380262198,0.05,1,asset_quality
+comertbank,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.10990240380262198,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.10990240380262198,0.05,2,asset_quality
+comertbank,2016Q1,amber,family_score:asset_quality,npl_high,0.12324113721714106,0.05,1,asset_quality
+comertbank,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.12324113721714106,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.12324113721714106,0.05,2,asset_quality
+comertbank,2016Q2,amber,family_score:asset_quality,npl_high,0.16032644818081399,0.05,1,asset_quality
+comertbank,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.16032644818081399,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.16032644818081399,0.05,2,asset_quality
+comertbank,2016Q3,amber,family_score:asset_quality,npl_high,0.178629607806738,0.05,1,asset_quality
+comertbank,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.178629607806738,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.178629607806738,0.05,2,asset_quality
+comertbank,2016Q4,amber,family_score:asset_quality,npl_high,0.16101680257393838,0.05,1,asset_quality
+comertbank,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.16101680257393838,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.16101680257393838,0.05,2,asset_quality
+comertbank,2017Q1,amber,family_score:asset_quality,npl_high,0.14052309476697733,0.05,1,asset_quality
+comertbank,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.14052309476697733,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.14052309476697733,0.05,2,asset_quality
+comertbank,2017Q2,amber,family_score:asset_quality,npl_high,0.12228927828906085,0.05,1,asset_quality
+comertbank,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.12228927828906085,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.12228927828906085,0.05,2,asset_quality
+comertbank,2017Q3,amber,family_score:asset_quality,npl_high,0.12490300838115324,0.05,1,asset_quality
+comertbank,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.12490300838115324,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.12490300838115324,0.05,2,asset_quality
+comertbank,2017Q4,amber,family_score:asset_quality,npl_high,0.2035660086407252,0.05,1,asset_quality
+comertbank,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.2035660086407252,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.2035660086407252,0.05,2,asset_quality
+comertbank,2018Q1,amber,family_score:asset_quality,npl_high,0.1530728853807176,0.05,1,asset_quality
+comertbank,2018Q1,amber,family_score:asset_quality,npl_dashboard_band,0.1530728853807176,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2018Q1,amber,family_score:asset_quality,high_npl_persistence,0.1530728853807176,0.05,2,asset_quality
+comertbank,2018Q2,amber,family_score:asset_quality,npl_high,0.14351299620467733,0.05,1,asset_quality
+comertbank,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.14351299620467733,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.14351299620467733,0.05,2,asset_quality
+comertbank,2018Q3,red,"two_families:asset_quality,dynamics",npl_high,0.14677374691220696,0.05,1,asset_quality
+comertbank,2018Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.14677374691220696,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2018Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.021870738531053716,0.01,2,dynamics
+comertbank,2018Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.14677374691220696,0.05,2,asset_quality
+comertbank,2018Q4,amber,family_score:asset_quality,npl_high,0.1146576099887848,0.05,1,asset_quality
+comertbank,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.1146576099887848,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.1146576099887848,0.05,2,asset_quality
+comertbank,2019Q1,amber,family_score:asset_quality,npl_high,0.11559492980173842,0.05,1,asset_quality
+comertbank,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.11559492980173842,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.11559492980173842,0.05,2,asset_quality
+comertbank,2019Q2,amber,family_score:asset_quality,npl_high,0.09903401665965453,0.05,1,asset_quality
+comertbank,2019Q2,amber,family_score:asset_quality,npl_dashboard_band,0.09903401665965453,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2019Q2,amber,family_score:asset_quality,high_npl_persistence,0.09903401665965453,0.05,2,asset_quality
+comertbank,2019Q3,amber,family_score:asset_quality,npl_high,0.08611714099377249,0.05,1,asset_quality
+comertbank,2019Q3,amber,family_score:asset_quality,npl_dashboard_band,0.08611714099377249,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2019Q3,amber,family_score:asset_quality,high_npl_persistence,0.08611714099377249,0.05,2,asset_quality
+comertbank,2019Q4,amber,family_score:asset_quality,npl_high,0.07665638561234549,0.05,1,asset_quality
+comertbank,2019Q4,amber,family_score:asset_quality,npl_dashboard_band,0.07665638561234549,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2019Q4,amber,family_score:asset_quality,high_npl_persistence,0.07665638561234549,0.05,2,asset_quality
+comertbank,2020Q1,amber,family_score:asset_quality,npl_high,0.07920509749732972,0.05,1,asset_quality
+comertbank,2020Q1,amber,family_score:asset_quality,npl_dashboard_band,0.07920509749732972,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2020Q1,amber,family_score:asset_quality,high_npl_persistence,0.07920509749732972,0.05,2,asset_quality
+comertbank,2020Q2,amber,family_score:asset_quality,npl_high,0.10302620850934605,0.05,1,asset_quality
+comertbank,2020Q2,amber,family_score:asset_quality,npl_dashboard_band,0.10302620850934605,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2020Q3,amber,family_score:asset_quality,npl_high,0.08885655080725896,0.05,1,asset_quality
+comertbank,2020Q3,amber,family_score:asset_quality,npl_dashboard_band,0.08885655080725896,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2020Q4,amber,family_score:asset_quality,npl_high,0.08234471326157457,0.05,1,asset_quality
+comertbank,2020Q4,amber,family_score:asset_quality,npl_dashboard_band,0.08234471326157457,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2020Q4,amber,family_score:asset_quality,high_npl_persistence,0.08234471326157457,0.05,2,asset_quality
+comertbank,2021Q1,amber,family_score:asset_quality,npl_high,0.07056641718091675,0.05,1,asset_quality
+comertbank,2021Q1,amber,family_score:asset_quality,npl_dashboard_band,0.07056641718091675,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2021Q1,amber,family_score:asset_quality,high_npl_persistence,0.07056641718091675,0.05,2,asset_quality
+comertbank,2021Q2,amber,family_score:asset_quality,npl_high,0.0584617723120438,0.05,1,asset_quality
+comertbank,2021Q2,amber,family_score:asset_quality,npl_dashboard_band,0.0584617723120438,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2021Q2,amber,family_score:asset_quality,high_npl_persistence,0.0584617723120438,0.05,2,asset_quality
+comertbank,2021Q3,amber,family_score:asset_quality,npl_high,0.06839858657423353,0.05,1,asset_quality
+comertbank,2021Q3,amber,family_score:asset_quality,npl_dashboard_band,0.06839858657423353,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2021Q3,amber,family_score:asset_quality,high_npl_persistence,0.06839858657423353,0.05,2,asset_quality
+comertbank,2021Q4,amber,family_score:asset_quality,npl_high,0.06068793589017869,0.05,1,asset_quality
+comertbank,2021Q4,amber,family_score:asset_quality,npl_dashboard_band,0.06068793589017869,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2021Q4,amber,family_score:asset_quality,high_npl_persistence,0.06068793589017869,0.05,2,asset_quality
+comertbank,2022Q1,amber,family_score:asset_quality,npl_high,0.06769768231226228,0.05,1,asset_quality
+comertbank,2022Q1,amber,family_score:asset_quality,npl_dashboard_band,0.06769768231226228,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2022Q1,amber,family_score:asset_quality,high_npl_persistence,0.06769768231226228,0.05,2,asset_quality
+comertbank,2022Q2,red,"two_families:asset_quality,dynamics",npl_high,0.09152098343648704,0.05,1,asset_quality
+comertbank,2022Q2,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.09152098343648704,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2022Q2,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.03305921112444324,0.01,2,dynamics
+comertbank,2022Q2,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.09152098343648704,0.05,2,asset_quality
+comertbank,2022Q3,red,"two_families:asset_quality,dynamics",npl_high,0.09599279678869752,0.05,1,asset_quality
+comertbank,2022Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.09599279678869752,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2022Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.027594210214463982,0.01,2,dynamics
+comertbank,2022Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.09599279678869752,0.05,2,asset_quality
+comertbank,2022Q3,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.09599279678869752,0.09599279678869752,1,asset_quality
+comertbank,2022Q4,amber,family_score:asset_quality,npl_high,0.07052404877009547,0.05,1,asset_quality
+comertbank,2022Q4,amber,family_score:asset_quality,npl_dashboard_band,0.07052404877009547,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2022Q4,amber,family_score:asset_quality,high_npl_persistence,0.07052404877009547,0.05,2,asset_quality
+comertbank,2023Q1,amber,family_score:asset_quality,npl_high,0.062051342818277316,0.05,1,asset_quality
+comertbank,2023Q1,amber,family_score:asset_quality,npl_dashboard_band,0.062051342818277316,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2023Q1,amber,family_score:asset_quality,high_npl_persistence,0.062051342818277316,0.05,2,asset_quality
+comertbank,2023Q2,amber,family_score:asset_quality,npl_high,0.08569828807229488,0.05,1,asset_quality
+comertbank,2023Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08569828807229488,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+comertbank,2023Q2,amber,family_score:asset_quality,high_npl_persistence,0.08569828807229488,0.05,2,asset_quality
+comertbank,2023Q3,amber,family_score:asset_quality,npl_high,0.07963965966814276,0.05,1,asset_quality
+comertbank,2023Q3,amber,family_score:asset_quality,npl_dashboard_band,0.07963965966814276,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2023Q3,amber,family_score:asset_quality,high_npl_persistence,0.07963965966814276,0.05,2,asset_quality
+comertbank,2023Q3,amber,family_score:asset_quality,npl_worst_decile,0.07963965966814276,0.07741136765432516,1,asset_quality
+comertbank,2023Q4,amber,family_score:asset_quality,npl_high,0.07239183621437154,0.05,1,asset_quality
+comertbank,2023Q4,amber,family_score:asset_quality,npl_dashboard_band,0.07239183621437154,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2023Q4,amber,family_score:asset_quality,high_npl_persistence,0.07239183621437154,0.05,2,asset_quality
+comertbank,2023Q4,amber,family_score:asset_quality,npl_worst_decile,0.07239183621437154,0.06504868932632375,1,asset_quality
+comertbank,2024Q1,amber,family_score:asset_quality,npl_high,0.054868451919159913,0.05,1,asset_quality
+comertbank,2024Q1,amber,family_score:asset_quality,npl_dashboard_band,0.054868451919159913,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2024Q1,amber,family_score:asset_quality,high_npl_persistence,0.054868451919159913,0.05,2,asset_quality
+comertbank,2024Q2,amber,family_score:asset_quality,npl_high,0.057783741332486344,0.05,1,asset_quality
+comertbank,2024Q2,amber,family_score:asset_quality,npl_dashboard_band,0.057783741332486344,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2024Q2,amber,family_score:asset_quality,high_npl_persistence,0.057783741332486344,0.05,2,asset_quality
+comertbank,2025Q3,red,"two_families:asset_quality,dynamics",npl_high,0.060948396919690596,0.05,1,asset_quality
+comertbank,2025Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.060948396919690596,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2025Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.011667629428457366,0.01,2,dynamics
+comertbank,2025Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.060948396919690596,0.05,2,asset_quality
+comertbank,2025Q3,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.060948396919690596,0.060948396919690596,1,asset_quality
+comertbank,2025Q4,red,"two_families:asset_quality,dynamics",npl_high,0.06373815927842523,0.05,1,asset_quality
+comertbank,2025Q4,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.06373815927842523,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+comertbank,2025Q4,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.016684196814359974,0.01,2,dynamics
+comertbank,2025Q4,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.06373815927842523,0.05,2,asset_quality
+energbank,2015Q1,amber,family_score:asset_quality,npl_high,0.1344112982257634,0.05,1,asset_quality
+energbank,2015Q1,amber,family_score:asset_quality,npl_dashboard_band,0.1344112982257634,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2015Q2,amber,family_score:asset_quality,npl_high,0.1333222878532279,0.05,1,asset_quality
+energbank,2015Q2,amber,family_score:asset_quality,npl_dashboard_band,0.1333222878532279,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2015Q3,amber,family_score:asset_quality,npl_high,0.17008995905450033,0.05,1,asset_quality
+energbank,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.17008995905450033,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.17008995905450033,0.05,2,asset_quality
+energbank,2015Q4,amber,family_score:asset_quality,npl_high,0.15953351199237667,0.05,1,asset_quality
+energbank,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.15953351199237667,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.15953351199237667,0.05,2,asset_quality
+energbank,2016Q1,amber,family_score:asset_quality,npl_high,0.15741633759906087,0.05,1,asset_quality
+energbank,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.15741633759906087,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.15741633759906087,0.05,2,asset_quality
+energbank,2016Q2,amber,family_score:asset_quality,npl_high,0.14975004003734516,0.05,1,asset_quality
+energbank,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.14975004003734516,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.14975004003734516,0.05,2,asset_quality
+energbank,2016Q3,amber,family_score:asset_quality,npl_high,0.14207282875152397,0.05,1,asset_quality
+energbank,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.14207282875152397,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.14207282875152397,0.05,2,asset_quality
+energbank,2016Q4,amber,family_score:asset_quality,npl_high,0.18545655933271094,0.05,1,asset_quality
+energbank,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.18545655933271094,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.18545655933271094,0.05,2,asset_quality
+energbank,2017Q1,amber,family_score:asset_quality,npl_high,0.17207666220076268,0.05,1,asset_quality
+energbank,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.17207666220076268,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.17207666220076268,0.05,2,asset_quality
+energbank,2017Q2,amber,family_score:asset_quality,npl_high,0.1761620215701103,0.05,1,asset_quality
+energbank,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.1761620215701103,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.1761620215701103,0.05,2,asset_quality
+energbank,2017Q3,amber,family_score:asset_quality,npl_high,0.20228292172337295,0.05,1,asset_quality
+energbank,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.20228292172337295,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.20228292172337295,0.05,2,asset_quality
+energbank,2017Q4,amber,family_score:asset_quality,npl_high,0.1923271282873046,0.05,1,asset_quality
+energbank,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.1923271282873046,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.1923271282873046,0.05,2,asset_quality
+energbank,2018Q1,amber,family_score:asset_quality,npl_high,0.19666042489424482,0.05,1,asset_quality
+energbank,2018Q1,amber,family_score:asset_quality,npl_dashboard_band,0.19666042489424482,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2018Q1,amber,family_score:asset_quality,high_npl_persistence,0.19666042489424482,0.05,2,asset_quality
+energbank,2018Q2,amber,family_score:asset_quality,npl_high,0.16605317355170626,0.05,1,asset_quality
+energbank,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.16605317355170626,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.16605317355170626,0.05,2,asset_quality
+energbank,2018Q3,amber,family_score:asset_quality,npl_high,0.17829350745999578,0.05,1,asset_quality
+energbank,2018Q3,amber,family_score:asset_quality,npl_dashboard_band,0.17829350745999578,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2018Q3,amber,family_score:asset_quality,high_npl_persistence,0.17829350745999578,0.05,2,asset_quality
+energbank,2018Q4,amber,family_score:asset_quality,npl_high,0.1731089340879788,0.05,1,asset_quality
+energbank,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.1731089340879788,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.1731089340879788,0.05,2,asset_quality
+energbank,2019Q1,amber,family_score:asset_quality,npl_high,0.1580871282875743,0.05,1,asset_quality
+energbank,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.1580871282875743,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.1580871282875743,0.05,2,asset_quality
+energbank,2019Q2,amber,family_score:asset_quality,npl_high,0.15162305813018875,0.05,1,asset_quality
+energbank,2019Q2,amber,family_score:asset_quality,npl_dashboard_band,0.15162305813018875,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2019Q2,amber,family_score:asset_quality,high_npl_persistence,0.15162305813018875,0.05,2,asset_quality
+energbank,2019Q3,amber,family_score:asset_quality,npl_high,0.14084225178676643,0.05,1,asset_quality
+energbank,2019Q3,amber,family_score:asset_quality,npl_dashboard_band,0.14084225178676643,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2019Q3,amber,family_score:asset_quality,high_npl_persistence,0.14084225178676643,0.05,2,asset_quality
+energbank,2019Q4,amber,family_score:asset_quality,npl_high,0.14004436320692443,0.05,1,asset_quality
+energbank,2019Q4,amber,family_score:asset_quality,npl_dashboard_band,0.14004436320692443,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2019Q4,amber,family_score:asset_quality,high_npl_persistence,0.14004436320692443,0.05,2,asset_quality
+energbank,2019Q4,amber,family_score:asset_quality,npl_worst_decile,0.14004436320692443,0.14004436320692443,1,asset_quality
+energbank,2020Q1,amber,family_score:asset_quality,npl_high,0.1454648888408344,0.05,1,asset_quality
+energbank,2020Q1,amber,family_score:asset_quality,npl_dashboard_band,0.1454648888408344,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2020Q1,amber,family_score:asset_quality,high_npl_persistence,0.1454648888408344,0.05,2,asset_quality
+energbank,2020Q1,amber,family_score:asset_quality,npl_worst_decile,0.1454648888408344,0.1454648888408344,1,asset_quality
+energbank,2020Q2,amber,family_score:asset_quality,npl_high,0.15930736228114895,0.05,1,asset_quality
+energbank,2020Q2,amber,family_score:asset_quality,npl_dashboard_band,0.15930736228114895,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2020Q2,amber,family_score:asset_quality,npl_worst_decile,0.15930736228114895,0.15930736228114895,1,asset_quality
+energbank,2020Q3,amber,family_score:asset_quality,npl_high,0.16334012608504195,0.05,1,asset_quality
+energbank,2020Q3,amber,family_score:asset_quality,npl_dashboard_band,0.16334012608504195,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2020Q3,amber,family_score:asset_quality,npl_worst_decile,0.16334012608504195,0.16334012608504195,1,asset_quality
+energbank,2020Q4,amber,family_score:asset_quality,npl_high,0.16631077921871049,0.05,1,asset_quality
+energbank,2020Q4,amber,family_score:asset_quality,npl_dashboard_band,0.16631077921871049,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2020Q4,amber,family_score:asset_quality,high_npl_persistence,0.16631077921871049,0.05,2,asset_quality
+energbank,2020Q4,amber,family_score:asset_quality,npl_worst_decile,0.16631077921871049,0.14953402913122604,1,asset_quality
+energbank,2021Q1,amber,family_score:asset_quality,npl_high,0.1501574166844288,0.05,1,asset_quality
+energbank,2021Q1,amber,family_score:asset_quality,npl_dashboard_band,0.1501574166844288,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2021Q1,amber,family_score:asset_quality,high_npl_persistence,0.1501574166844288,0.05,2,asset_quality
+energbank,2021Q1,amber,family_score:asset_quality,npl_worst_decile,0.1501574166844288,0.1434030511176853,1,asset_quality
+energbank,2021Q2,amber,family_score:asset_quality,npl_high,0.12581251181034828,0.05,1,asset_quality
+energbank,2021Q2,amber,family_score:asset_quality,npl_dashboard_band,0.12581251181034828,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2021Q2,amber,family_score:asset_quality,high_npl_persistence,0.12581251181034828,0.05,2,asset_quality
+energbank,2021Q2,amber,family_score:asset_quality,npl_worst_decile,0.12581251181034828,0.12581251181034828,1,asset_quality
+energbank,2021Q3,amber,family_score:asset_quality,npl_high,0.11252836783317666,0.05,1,asset_quality
+energbank,2021Q3,amber,family_score:asset_quality,npl_dashboard_band,0.11252836783317666,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2021Q3,amber,family_score:asset_quality,high_npl_persistence,0.11252836783317666,0.05,2,asset_quality
+energbank,2021Q3,amber,family_score:asset_quality,npl_worst_decile,0.11252836783317666,0.11252836783317666,1,asset_quality
+energbank,2021Q4,amber,family_score:asset_quality,npl_high,0.10864064704499354,0.05,1,asset_quality
+energbank,2021Q4,amber,family_score:asset_quality,npl_dashboard_band,0.10864064704499354,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2021Q4,amber,family_score:asset_quality,high_npl_persistence,0.10864064704499354,0.05,2,asset_quality
+energbank,2021Q4,amber,family_score:asset_quality,npl_worst_decile,0.10864064704499354,0.10864064704499354,1,asset_quality
+energbank,2022Q1,amber,family_score:asset_quality,npl_high,0.11078709418417632,0.05,1,asset_quality
+energbank,2022Q1,amber,family_score:asset_quality,npl_dashboard_band,0.11078709418417632,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2022Q1,amber,family_score:asset_quality,high_npl_persistence,0.11078709418417632,0.05,2,asset_quality
+energbank,2022Q1,amber,family_score:asset_quality,npl_worst_decile,0.11078709418417632,0.10732108944591867,1,asset_quality
+energbank,2022Q2,amber,family_score:asset_quality,npl_high,0.10693309223942267,0.05,1,asset_quality
+energbank,2022Q2,amber,family_score:asset_quality,npl_dashboard_band,0.10693309223942267,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2022Q2,amber,family_score:asset_quality,high_npl_persistence,0.10693309223942267,0.05,2,asset_quality
+energbank,2022Q2,amber,family_score:asset_quality,npl_worst_decile,0.10693309223942267,0.10221852315586649,1,asset_quality
+energbank,2022Q3,amber,family_score:asset_quality,npl_high,0.0991508364619092,0.05,1,asset_quality
+energbank,2022Q3,amber,family_score:asset_quality,npl_dashboard_band,0.0991508364619092,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2022Q3,amber,family_score:asset_quality,high_npl_persistence,0.0991508364619092,0.05,2,asset_quality
+energbank,2022Q3,amber,family_score:asset_quality,npl_worst_decile,0.0991508364619092,0.09599279678869752,1,asset_quality
+energbank,2022Q4,amber,family_score:asset_quality,npl_high,0.08550176732876413,0.05,1,asset_quality
+energbank,2022Q4,amber,family_score:asset_quality,npl_dashboard_band,0.08550176732876413,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2022Q4,amber,family_score:asset_quality,high_npl_persistence,0.08550176732876413,0.05,2,asset_quality
+energbank,2022Q4,amber,family_score:asset_quality,npl_worst_decile,0.08550176732876413,0.08550176732876413,1,asset_quality
+energbank,2023Q1,amber,family_score:asset_quality,npl_high,0.08781203771806534,0.05,1,asset_quality
+energbank,2023Q1,amber,family_score:asset_quality,npl_dashboard_band,0.08781203771806534,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2023Q1,amber,family_score:asset_quality,high_npl_persistence,0.08781203771806534,0.05,2,asset_quality
+energbank,2023Q1,amber,family_score:asset_quality,npl_worst_decile,0.08781203771806534,0.08593728071615961,1,asset_quality
+energbank,2023Q2,amber,family_score:asset_quality,npl_high,0.08875375438305036,0.05,1,asset_quality
+energbank,2023Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08875375438305036,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+energbank,2023Q2,amber,family_score:asset_quality,high_npl_persistence,0.08875375438305036,0.05,2,asset_quality
+energbank,2023Q2,amber,family_score:asset_quality,npl_worst_decile,0.08875375438305036,0.0868347460264363,1,asset_quality
+energbank,2023Q3,amber,family_score:asset_quality,npl_high,0.07504865630223924,0.05,1,asset_quality
+energbank,2023Q3,amber,family_score:asset_quality,npl_dashboard_band,0.07504865630223924,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+energbank,2023Q3,amber,family_score:asset_quality,high_npl_persistence,0.07504865630223924,0.05,2,asset_quality
+energbank,2023Q4,amber,family_score:asset_quality,npl_high,0.058150913266405264,0.05,1,asset_quality
+energbank,2023Q4,amber,family_score:asset_quality,npl_dashboard_band,0.058150913266405264,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+energbank,2023Q4,amber,family_score:asset_quality,high_npl_persistence,0.058150913266405264,0.05,2,asset_quality
+energbank,2024Q1,amber,family_score:asset_quality,npl_high,0.055207107415304685,0.05,1,asset_quality
+energbank,2024Q1,amber,family_score:asset_quality,npl_dashboard_band,0.055207107415304685,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+energbank,2024Q1,amber,family_score:asset_quality,high_npl_persistence,0.055207107415304685,0.05,2,asset_quality
+energbank,2024Q3,amber,family_score:asset_quality,npl_high,0.051104548855058586,0.05,1,asset_quality
+energbank,2024Q3,amber,family_score:asset_quality,npl_dashboard_band,0.051104548855058586,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+energbank,2024Q3,amber,family_score:asset_quality,high_npl_persistence,0.051104548855058586,0.05,2,asset_quality
+energbank,2025Q4,amber,"family_score:asset_quality,dynamics",npl_high,0.0706836640125429,0.05,1,asset_quality
+energbank,2025Q4,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.0706836640125429,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+energbank,2025Q4,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.024160389295566326,0.01,2,dynamics
+energbank,2025Q4,amber,"family_score:asset_quality,dynamics",npl_worst_decile,0.0706836640125429,0.0706836640125429,1,asset_quality
+eurocreditbank,2015Q1,amber,family_score:asset_quality,npl_high,0.14184913823098735,0.05,1,asset_quality
+eurocreditbank,2015Q1,amber,family_score:asset_quality,npl_dashboard_band,0.14184913823098735,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2015Q2,amber,family_score:asset_quality,npl_high,0.0973762941096968,0.05,1,asset_quality
+eurocreditbank,2015Q2,amber,family_score:asset_quality,npl_dashboard_band,0.0973762941096968,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2015Q3,amber,family_score:asset_quality,npl_high,0.09180339090354142,0.05,1,asset_quality
+eurocreditbank,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.09180339090354142,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.09180339090354142,0.05,2,asset_quality
+eurocreditbank,2015Q4,amber,family_score:asset_quality,npl_high,0.07686117013416899,0.05,1,asset_quality
+eurocreditbank,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.07686117013416899,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.07686117013416899,0.05,2,asset_quality
+eurocreditbank,2016Q1,amber,family_score:asset_quality,npl_high,0.07247822481112222,0.05,1,asset_quality
+eurocreditbank,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.07247822481112222,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.07247822481112222,0.05,2,asset_quality
+eurocreditbank,2016Q2,amber,family_score:asset_quality,npl_high,0.07722613053574033,0.05,1,asset_quality
+eurocreditbank,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.07722613053574033,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.07722613053574033,0.05,2,asset_quality
+eurocreditbank,2016Q3,amber,family_score:asset_quality,npl_high,0.07809320975191417,0.05,1,asset_quality
+eurocreditbank,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.07809320975191417,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.07809320975191417,0.05,2,asset_quality
+eurocreditbank,2016Q4,amber,family_score:asset_quality,npl_high,0.08820286128773866,0.05,1,asset_quality
+eurocreditbank,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.08820286128773866,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.08820286128773866,0.05,2,asset_quality
+eurocreditbank,2017Q1,amber,family_score:asset_quality,npl_high,0.06022868445902164,0.05,1,asset_quality
+eurocreditbank,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.06022868445902164,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.06022868445902164,0.05,2,asset_quality
+eurocreditbank,2017Q2,amber,family_score:asset_quality,npl_high,0.06973998699711183,0.05,1,asset_quality
+eurocreditbank,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.06973998699711183,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.06973998699711183,0.05,2,asset_quality
+eurocreditbank,2017Q3,amber,family_score:asset_quality,npl_high,0.06373662445095025,0.05,1,asset_quality
+eurocreditbank,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.06373662445095025,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.06373662445095025,0.05,2,asset_quality
+eurocreditbank,2017Q4,amber,family_score:asset_quality,npl_high,0.06659042491396083,0.05,1,asset_quality
+eurocreditbank,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.06659042491396083,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.06659042491396083,0.05,2,asset_quality
+eurocreditbank,2018Q1,amber,family_score:asset_quality,npl_high,0.05481020916894426,0.05,1,asset_quality
+eurocreditbank,2018Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05481020916894426,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2018Q1,amber,family_score:asset_quality,high_npl_persistence,0.05481020916894426,0.05,2,asset_quality
+eurocreditbank,2018Q2,amber,family_score:asset_quality,npl_high,0.057924434021742736,0.05,1,asset_quality
+eurocreditbank,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.057924434021742736,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.057924434021742736,0.05,2,asset_quality
+eurocreditbank,2018Q3,amber,family_score:asset_quality,npl_high,0.05124346317495979,0.05,1,asset_quality
+eurocreditbank,2018Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05124346317495979,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2018Q3,amber,family_score:asset_quality,high_npl_persistence,0.05124346317495979,0.05,2,asset_quality
+eurocreditbank,2019Q1,amber,family_score:asset_quality,npl_high,0.05278287614281239,0.05,1,asset_quality
+eurocreditbank,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05278287614281239,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.05278287614281239,0.05,2,asset_quality
+eurocreditbank,2020Q1,amber,"family_score:asset_quality,dynamics",npl_high,0.07279826345608358,0.05,1,asset_quality
+eurocreditbank,2020Q1,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.07279826345608358,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2020Q1,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.020015387313271182,0.01,2,dynamics
+eurocreditbank,2020Q2,amber,family_score:asset_quality,npl_high,0.08580734941332416,0.05,1,asset_quality
+eurocreditbank,2020Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08580734941332416,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2020Q3,amber,family_score:asset_quality,npl_high,0.11061737805794729,0.05,1,asset_quality
+eurocreditbank,2020Q3,amber,family_score:asset_quality,npl_dashboard_band,0.11061737805794729,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2020Q4,amber,family_score:asset_quality,npl_high,0.10302959054438621,0.05,1,asset_quality
+eurocreditbank,2020Q4,amber,family_score:asset_quality,npl_dashboard_band,0.10302959054438621,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2020Q4,amber,family_score:asset_quality,high_npl_persistence,0.10302959054438621,0.05,2,asset_quality
+eurocreditbank,2021Q1,amber,family_score:asset_quality,npl_high,0.10462975280502025,0.05,1,asset_quality
+eurocreditbank,2021Q1,amber,family_score:asset_quality,npl_dashboard_band,0.10462975280502025,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2021Q1,amber,family_score:asset_quality,high_npl_persistence,0.10462975280502025,0.05,2,asset_quality
+eurocreditbank,2021Q2,amber,family_score:asset_quality,npl_high,0.08233560911679864,0.05,1,asset_quality
+eurocreditbank,2021Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08233560911679864,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2021Q2,amber,family_score:asset_quality,high_npl_persistence,0.08233560911679864,0.05,2,asset_quality
+eurocreditbank,2021Q3,amber,family_score:asset_quality,npl_high,0.07438134134724445,0.05,1,asset_quality
+eurocreditbank,2021Q3,amber,family_score:asset_quality,npl_dashboard_band,0.07438134134724445,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2021Q3,amber,family_score:asset_quality,high_npl_persistence,0.07438134134724445,0.05,2,asset_quality
+eurocreditbank,2021Q4,amber,family_score:asset_quality,npl_high,0.059324343285409135,0.05,1,asset_quality
+eurocreditbank,2021Q4,amber,family_score:asset_quality,npl_dashboard_band,0.059324343285409135,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2021Q4,amber,family_score:asset_quality,high_npl_persistence,0.059324343285409135,0.05,2,asset_quality
+eurocreditbank,2022Q1,amber,family_score:asset_quality,npl_high,0.05758192045897458,0.05,1,asset_quality
+eurocreditbank,2022Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05758192045897458,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2022Q1,amber,family_score:asset_quality,high_npl_persistence,0.05758192045897458,0.05,2,asset_quality
+eurocreditbank,2022Q3,amber,family_score:asset_quality,npl_high,0.0786853228561489,0.05,1,asset_quality
+eurocreditbank,2022Q3,amber,family_score:asset_quality,npl_dashboard_band,0.0786853228561489,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2022Q3,amber,family_score:asset_quality,high_npl_persistence,0.0786853228561489,0.05,2,asset_quality
+eurocreditbank,2022Q4,red,"two_families:asset_quality,dynamics",npl_high,0.09244563818941849,0.05,1,asset_quality
+eurocreditbank,2022Q4,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.09244563818941849,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2022Q4,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.033121294904009356,0.01,2,dynamics
+eurocreditbank,2022Q4,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.09244563818941849,0.08550176732876413,1,asset_quality
+eurocreditbank,2024Q1,amber,"family_score:asset_quality,dynamics",npl_high,0.05652332947840129,0.05,1,asset_quality
+eurocreditbank,2024Q1,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.05652332947840129,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2024Q1,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.010676265086344422,0.01,2,dynamics
+eurocreditbank,2024Q3,red,"two_families:asset_quality,dynamics",npl_high,0.061388202136908716,0.05,1,asset_quality
+eurocreditbank,2024Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.061388202136908716,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2024Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.01766403610773528,0.01,2,dynamics
+eurocreditbank,2024Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.061388202136908716,0.05,2,asset_quality
+eurocreditbank,2024Q3,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.061388202136908716,0.061388202136908716,1,asset_quality
+eurocreditbank,2024Q4,red,"two_families:asset_quality,dynamics",npl_high,0.06584447490087222,0.05,1,asset_quality
+eurocreditbank,2024Q4,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.06584447490087222,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2024Q4,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.018599375892869592,0.01,2,dynamics
+eurocreditbank,2024Q4,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.06584447490087222,0.05,2,asset_quality
+eurocreditbank,2024Q4,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.06584447490087222,0.06584447490087222,1,asset_quality
+eurocreditbank,2025Q1,red,"two_families:asset_quality,dynamics",npl_high,0.08132251253981446,0.05,1,asset_quality
+eurocreditbank,2025Q1,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.08132251253981446,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2025Q1,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.02479918306141317,0.01,2,dynamics
+eurocreditbank,2025Q1,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.08132251253981446,0.05,2,asset_quality
+eurocreditbank,2025Q1,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.08132251253981446,0.05978842308382767,1,asset_quality
+eurocreditbank,2025Q2,red,"two_families:asset_quality,dynamics",npl_high,0.07408389604780664,0.05,1,asset_quality
+eurocreditbank,2025Q2,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.07408389604780664,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2025Q2,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.020567253286891955,0.01,2,dynamics
+eurocreditbank,2025Q2,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.07408389604780664,0.05,2,asset_quality
+eurocreditbank,2025Q2,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.07408389604780664,0.05970832257466942,1,asset_quality
+eurocreditbank,2025Q3,red,"two_families:asset_quality,dynamics",npl_high,0.07421845025467703,0.05,1,asset_quality
+eurocreditbank,2025Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.07421845025467703,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eurocreditbank,2025Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.012830248117768318,0.01,2,dynamics
+eurocreditbank,2025Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.07421845025467703,0.05,2,asset_quality
+eurocreditbank,2025Q3,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.07421845025467703,0.060948396919690596,1,asset_quality
+eurocreditbank,2025Q4,red,"two_families:asset_quality,dynamics",npl_high,0.08460760151920996,0.05,1,asset_quality
+eurocreditbank,2025Q4,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.08460760151920996,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eurocreditbank,2025Q4,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.018763126618337733,0.01,2,dynamics
+eurocreditbank,2025Q4,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.08460760151920996,0.05,2,asset_quality
+eurocreditbank,2025Q4,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.08460760151920996,0.0706836640125429,1,asset_quality
+eximbank,2015Q1,amber,family_score:asset_quality,npl_high,0.20929373261666095,0.05,1,asset_quality
+eximbank,2015Q1,amber,family_score:asset_quality,npl_dashboard_band,0.20929373261666095,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2015Q2,amber,family_score:asset_quality,npl_high,0.21254969763369502,0.05,1,asset_quality
+eximbank,2015Q2,amber,family_score:asset_quality,npl_dashboard_band,0.21254969763369502,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2015Q3,amber,family_score:asset_quality,npl_high,0.22315413348279528,0.05,1,asset_quality
+eximbank,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.22315413348279528,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.22315413348279528,0.05,2,asset_quality
+eximbank,2015Q4,amber,family_score:asset_quality,npl_high,0.2486491923740697,0.05,1,asset_quality
+eximbank,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.2486491923740697,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.2486491923740697,0.05,2,asset_quality
+eximbank,2015Q4,amber,family_score:asset_quality,npl_worst_decile,0.2486491923740697,0.2486491923740697,1,asset_quality
+eximbank,2016Q1,amber,family_score:asset_quality,npl_high,0.23722039757209265,0.05,1,asset_quality
+eximbank,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.23722039757209265,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.23722039757209265,0.05,2,asset_quality
+eximbank,2016Q1,amber,family_score:asset_quality,npl_worst_decile,0.23722039757209265,0.23722039757209265,1,asset_quality
+eximbank,2016Q2,amber,family_score:asset_quality,npl_high,0.23281205655465542,0.05,1,asset_quality
+eximbank,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.23281205655465542,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.23281205655465542,0.05,2,asset_quality
+eximbank,2016Q3,amber,family_score:asset_quality,npl_high,0.26653551614203225,0.05,1,asset_quality
+eximbank,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.26653551614203225,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.26653551614203225,0.05,2,asset_quality
+eximbank,2016Q3,amber,family_score:asset_quality,npl_worst_decile,0.26653551614203225,0.26653551614203225,1,asset_quality
+eximbank,2016Q4,amber,family_score:asset_quality,npl_high,0.28092692555198323,0.05,1,asset_quality
+eximbank,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.28092692555198323,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.28092692555198323,0.05,2,asset_quality
+eximbank,2016Q4,amber,family_score:asset_quality,npl_worst_decile,0.28092692555198323,0.28092692555198323,1,asset_quality
+eximbank,2017Q1,amber,family_score:asset_quality,npl_high,0.313251154601264,0.05,1,asset_quality
+eximbank,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.313251154601264,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.313251154601264,0.05,2,asset_quality
+eximbank,2017Q1,amber,family_score:asset_quality,npl_worst_decile,0.313251154601264,0.29694896271242394,1,asset_quality
+eximbank,2017Q2,amber,family_score:asset_quality,npl_high,0.32542139020322347,0.05,1,asset_quality
+eximbank,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.32542139020322347,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.32542139020322347,0.05,2,asset_quality
+eximbank,2017Q2,amber,family_score:asset_quality,npl_worst_decile,0.32542139020322347,0.2930270409351519,1,asset_quality
+eximbank,2017Q3,amber,family_score:asset_quality,npl_high,0.33714204677511994,0.05,1,asset_quality
+eximbank,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.33714204677511994,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.33714204677511994,0.05,2,asset_quality
+eximbank,2017Q3,amber,family_score:asset_quality,npl_worst_decile,0.33714204677511994,0.30114741805247097,1,asset_quality
+eximbank,2017Q4,amber,family_score:asset_quality,npl_high,0.3405424018418913,0.05,1,asset_quality
+eximbank,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.3405424018418913,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.3405424018418913,0.05,2,asset_quality
+eximbank,2017Q4,amber,family_score:asset_quality,npl_worst_decile,0.3405424018418913,0.3302936593987839,1,asset_quality
+eximbank,2018Q2,amber,family_score:asset_quality,npl_high,0.08380576993556274,0.05,1,asset_quality
+eximbank,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08380576993556274,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.08380576993556274,0.05,2,asset_quality
+eximbank,2018Q3,amber,family_score:asset_quality,npl_high,0.11019153666427726,0.05,1,asset_quality
+eximbank,2018Q3,amber,family_score:asset_quality,npl_dashboard_band,0.11019153666427726,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2018Q4,amber,family_score:asset_quality,npl_high,0.1305110744452256,0.05,1,asset_quality
+eximbank,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.1305110744452256,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.1305110744452256,0.05,2,asset_quality
+eximbank,2019Q1,red,"two_families:asset_quality,dynamics",npl_high,0.12364562310818764,0.05,1,asset_quality
+eximbank,2019Q1,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.12364562310818764,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2019Q1,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.08588813648310836,0.01,2,dynamics
+eximbank,2019Q1,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.12364562310818764,0.05,2,asset_quality
+eximbank,2019Q2,red,"two_families:asset_quality,dynamics",npl_high,0.18928150085717863,0.05,1,asset_quality
+eximbank,2019Q2,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.18928150085717863,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2019Q2,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.10547573092161588,0.01,2,dynamics
+eximbank,2019Q2,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.18928150085717863,0.05,2,asset_quality
+eximbank,2019Q2,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.18928150085717863,0.18928150085717863,1,asset_quality
+eximbank,2019Q3,amber,family_score:asset_quality,npl_high,0.11955994359385673,0.05,1,asset_quality
+eximbank,2019Q3,amber,family_score:asset_quality,npl_dashboard_band,0.11955994359385673,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2019Q3,amber,family_score:asset_quality,high_npl_persistence,0.11955994359385673,0.05,2,asset_quality
+eximbank,2019Q4,amber,family_score:asset_quality,npl_high,0.093557201503035,0.05,1,asset_quality
+eximbank,2019Q4,amber,family_score:asset_quality,npl_dashboard_band,0.093557201503035,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2019Q4,amber,family_score:asset_quality,high_npl_persistence,0.093557201503035,0.05,2,asset_quality
+eximbank,2020Q1,amber,family_score:asset_quality,npl_high,0.07086972378552217,0.05,1,asset_quality
+eximbank,2020Q1,amber,family_score:asset_quality,npl_dashboard_band,0.07086972378552217,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eximbank,2020Q1,amber,family_score:asset_quality,high_npl_persistence,0.07086972378552217,0.05,2,asset_quality
+eximbank,2020Q3,amber,family_score:asset_quality,npl_high,0.08173102849263679,0.05,1,asset_quality
+eximbank,2020Q3,amber,family_score:asset_quality,npl_dashboard_band,0.08173102849263679,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+eximbank,2020Q4,amber,family_score:asset_quality,npl_high,0.05040560391469819,0.05,1,asset_quality
+eximbank,2020Q4,amber,family_score:asset_quality,npl_dashboard_band,0.05040560391469819,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eximbank,2020Q4,amber,family_score:asset_quality,high_npl_persistence,0.05040560391469819,0.05,2,asset_quality
+eximbank,2021Q2,amber,family_score:asset_quality,npl_high,0.06015184778563127,0.05,1,asset_quality
+eximbank,2021Q2,amber,family_score:asset_quality,npl_dashboard_band,0.06015184778563127,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eximbank,2021Q2,amber,family_score:asset_quality,high_npl_persistence,0.06015184778563127,0.05,2,asset_quality
+eximbank,2023Q1,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.04712681514741097,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eximbank,2023Q1,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.015706364376646617,0.01,2,dynamics
+eximbank,2023Q2,amber,"family_score:asset_quality,dynamics",npl_high,0.06862575736693356,0.05,1,asset_quality
+eximbank,2023Q2,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.06862575736693356,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eximbank,2023Q2,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.027633104188346663,0.01,2,dynamics
+eximbank,2023Q3,amber,"family_score:asset_quality,dynamics",npl_high,0.05310528914729968,0.05,1,asset_quality
+eximbank,2023Q3,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.05310528914729968,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eximbank,2023Q3,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.019294114448942586,0.01,2,dynamics
+eximbank,2025Q3,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.04022995865917762,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+eximbank,2025Q3,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.012873743652366276,0.01,2,dynamics
+fincombank,2018Q2,amber,family_score:asset_quality,npl_high,0.05698861404118413,0.05,1,asset_quality
+fincombank,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.05698861404118413,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.05698861404118413,0.05,2,asset_quality
+fincombank,2018Q3,red,"two_families:asset_quality,dynamics",npl_high,0.0615267516784628,0.05,1,asset_quality
+fincombank,2018Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.0615267516784628,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2018Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.03469155489900114,0.01,2,dynamics
+fincombank,2018Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.0615267516784628,0.05,2,asset_quality
+fincombank,2018Q4,amber,family_score:asset_quality,npl_high,0.05631779907472103,0.05,1,asset_quality
+fincombank,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.05631779907472103,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.05631779907472103,0.05,2,asset_quality
+fincombank,2019Q1,amber,family_score:asset_quality,npl_high,0.05278221358364982,0.05,1,asset_quality
+fincombank,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05278221358364982,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.05278221358364982,0.05,2,asset_quality
+fincombank,2019Q2,amber,family_score:asset_quality,npl_high,0.0504878148255076,0.05,1,asset_quality
+fincombank,2019Q2,amber,family_score:asset_quality,npl_dashboard_band,0.0504878148255076,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2019Q2,amber,family_score:asset_quality,high_npl_persistence,0.0504878148255076,0.05,2,asset_quality
+fincombank,2020Q4,amber,family_score:asset_quality,npl_high,0.07238001482791886,0.05,1,asset_quality
+fincombank,2020Q4,amber,family_score:asset_quality,npl_dashboard_band,0.07238001482791886,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2020Q4,amber,family_score:asset_quality,high_npl_persistence,0.07238001482791886,0.05,2,asset_quality
+fincombank,2021Q1,amber,family_score:asset_quality,npl_high,0.06707499220452318,0.05,1,asset_quality
+fincombank,2021Q1,amber,family_score:asset_quality,npl_dashboard_band,0.06707499220452318,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2021Q1,amber,family_score:asset_quality,high_npl_persistence,0.06707499220452318,0.05,2,asset_quality
+fincombank,2021Q2,amber,family_score:asset_quality,npl_high,0.060129960954479915,0.05,1,asset_quality
+fincombank,2021Q2,amber,family_score:asset_quality,npl_dashboard_band,0.060129960954479915,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2021Q2,amber,family_score:asset_quality,high_npl_persistence,0.060129960954479915,0.05,2,asset_quality
+fincombank,2021Q3,amber,family_score:asset_quality,npl_high,0.05919229650938187,0.05,1,asset_quality
+fincombank,2021Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05919229650938187,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2021Q3,amber,family_score:asset_quality,high_npl_persistence,0.05919229650938187,0.05,2,asset_quality
+fincombank,2023Q2,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.045356012323804346,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+fincombank,2023Q2,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.01331170674801408,0.01,2,dynamics
+maib,2015Q2,amber,family_score:asset_quality,npl_high,0.08939765855031306,0.05,1,asset_quality
+maib,2015Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08939765855031306,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2015Q3,amber,family_score:asset_quality,npl_high,0.0879935488343238,0.05,1,asset_quality
+maib,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.0879935488343238,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.0879935488343238,0.05,2,asset_quality
+maib,2015Q4,amber,family_score:asset_quality,npl_high,0.09617303591685958,0.05,1,asset_quality
+maib,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.09617303591685958,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.09617303591685958,0.05,2,asset_quality
+maib,2016Q1,amber,family_score:asset_quality,npl_high,0.09025405275176655,0.05,1,asset_quality
+maib,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.09025405275176655,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.09025405275176655,0.05,2,asset_quality
+maib,2016Q2,amber,family_score:asset_quality,npl_high,0.12450312168966826,0.05,1,asset_quality
+maib,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.12450312168966826,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.12450312168966826,0.05,2,asset_quality
+maib,2016Q3,amber,family_score:asset_quality,npl_high,0.13372369865812295,0.05,1,asset_quality
+maib,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.13372369865812295,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.13372369865812295,0.05,2,asset_quality
+maib,2016Q4,amber,family_score:asset_quality,npl_high,0.12146116347295946,0.05,1,asset_quality
+maib,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.12146116347295946,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.12146116347295946,0.05,2,asset_quality
+maib,2017Q1,amber,family_score:asset_quality,npl_high,0.13378450612116233,0.05,1,asset_quality
+maib,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.13378450612116233,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.13378450612116233,0.05,2,asset_quality
+maib,2017Q2,amber,family_score:asset_quality,npl_high,0.14853754645494924,0.05,1,asset_quality
+maib,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.14853754645494924,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.14853754645494924,0.05,2,asset_quality
+maib,2017Q3,amber,family_score:asset_quality,npl_high,0.14210044202175767,0.05,1,asset_quality
+maib,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.14210044202175767,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.14210044202175767,0.05,2,asset_quality
+maib,2017Q4,amber,family_score:asset_quality,npl_high,0.11583903599888523,0.05,1,asset_quality
+maib,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.11583903599888523,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.11583903599888523,0.05,2,asset_quality
+maib,2018Q1,amber,family_score:asset_quality,npl_high,0.10942480600649936,0.05,1,asset_quality
+maib,2018Q1,amber,family_score:asset_quality,npl_dashboard_band,0.10942480600649936,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2018Q1,amber,family_score:asset_quality,high_npl_persistence,0.10942480600649936,0.05,2,asset_quality
+maib,2018Q2,amber,family_score:asset_quality,npl_high,0.08719863149377609,0.05,1,asset_quality
+maib,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08719863149377609,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.08719863149377609,0.05,2,asset_quality
+maib,2018Q3,amber,family_score:asset_quality,npl_high,0.07927034689974777,0.05,1,asset_quality
+maib,2018Q3,amber,family_score:asset_quality,npl_dashboard_band,0.07927034689974777,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2018Q3,amber,family_score:asset_quality,high_npl_persistence,0.07927034689974777,0.05,2,asset_quality
+maib,2018Q4,amber,family_score:asset_quality,npl_high,0.05974988578132392,0.05,1,asset_quality
+maib,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.05974988578132392,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.05974988578132392,0.05,2,asset_quality
+maib,2019Q1,amber,family_score:asset_quality,npl_high,0.0581492077894659,0.05,1,asset_quality
+maib,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.0581492077894659,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.0581492077894659,0.05,2,asset_quality
+maib,2019Q2,amber,family_score:asset_quality,npl_high,0.055756933592322325,0.05,1,asset_quality
+maib,2019Q2,amber,family_score:asset_quality,npl_dashboard_band,0.055756933592322325,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2019Q2,amber,family_score:asset_quality,high_npl_persistence,0.055756933592322325,0.05,2,asset_quality
+maib,2019Q3,amber,family_score:asset_quality,npl_high,0.05380476570348565,0.05,1,asset_quality
+maib,2019Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05380476570348565,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2019Q3,amber,family_score:asset_quality,high_npl_persistence,0.05380476570348565,0.05,2,asset_quality
+maib,2020Q1,amber,family_score:asset_quality,npl_high,0.05129562925284858,0.05,1,asset_quality
+maib,2020Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05129562925284858,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2020Q1,amber,family_score:asset_quality,high_npl_persistence,0.05129562925284858,0.05,2,asset_quality
+maib,2021Q1,amber,family_score:asset_quality,npl_high,0.05628475866938747,0.05,1,asset_quality
+maib,2021Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05628475866938747,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2021Q1,amber,family_score:asset_quality,high_npl_persistence,0.05628475866938747,0.05,2,asset_quality
+maib,2021Q2,red,"two_families:asset_quality,dynamics",npl_high,0.07551900244293702,0.05,1,asset_quality
+maib,2021Q2,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.07551900244293702,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2021Q2,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.0267482895598313,0.01,2,dynamics
+maib,2021Q2,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.07551900244293702,0.05,2,asset_quality
+maib,2021Q3,red,"two_families:asset_quality,dynamics",npl_high,0.06484760427892837,0.05,1,asset_quality
+maib,2021Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.06484760427892837,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2021Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.012896489432458969,0.01,2,dynamics
+maib,2021Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.06484760427892837,0.05,2,asset_quality
+maib,2021Q4,red,"two_families:asset_quality,dynamics",npl_high,0.06869373958852894,0.05,1,asset_quality
+maib,2021Q4,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.06869373958852894,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2021Q4,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.018606292486727308,0.01,2,dynamics
+maib,2021Q4,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.06869373958852894,0.05,2,asset_quality
+maib,2022Q1,red,"two_families:asset_quality,dynamics",npl_high,0.09832399505300762,0.05,1,asset_quality
+maib,2022Q1,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.09832399505300762,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2022Q1,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.04203923638362015,0.01,2,dynamics
+maib,2022Q1,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.09832399505300762,0.05,2,asset_quality
+maib,2022Q2,amber,family_score:asset_quality,npl_high,0.08118767410283592,0.05,1,asset_quality
+maib,2022Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08118767410283592,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2022Q2,amber,family_score:asset_quality,high_npl_persistence,0.08118767410283592,0.05,2,asset_quality
+maib,2022Q3,red,"two_families:asset_quality,dynamics",npl_high,0.07528618947249183,0.05,1,asset_quality
+maib,2022Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.07528618947249183,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2022Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.010438585193563457,0.01,2,dynamics
+maib,2022Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.07528618947249183,0.05,2,asset_quality
+maib,2022Q4,amber,family_score:asset_quality,npl_high,0.07430877445096952,0.05,1,asset_quality
+maib,2022Q4,amber,family_score:asset_quality,npl_dashboard_band,0.07430877445096952,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2022Q4,amber,family_score:asset_quality,high_npl_persistence,0.07430877445096952,0.05,2,asset_quality
+maib,2023Q1,amber,family_score:asset_quality,npl_high,0.07186052249027405,0.05,1,asset_quality
+maib,2023Q1,amber,family_score:asset_quality,npl_dashboard_band,0.07186052249027405,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2023Q1,amber,family_score:asset_quality,high_npl_persistence,0.07186052249027405,0.05,2,asset_quality
+maib,2023Q2,amber,family_score:asset_quality,npl_high,0.0868347460264363,0.05,1,asset_quality
+maib,2023Q2,amber,family_score:asset_quality,npl_dashboard_band,0.0868347460264363,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+maib,2023Q2,amber,family_score:asset_quality,high_npl_persistence,0.0868347460264363,0.05,2,asset_quality
+maib,2023Q2,amber,family_score:asset_quality,npl_worst_decile,0.0868347460264363,0.0868347460264363,1,asset_quality
+maib,2023Q3,amber,family_score:asset_quality,npl_high,0.07741136765432516,0.05,1,asset_quality
+maib,2023Q3,amber,family_score:asset_quality,npl_dashboard_band,0.07741136765432516,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2023Q3,amber,family_score:asset_quality,high_npl_persistence,0.07741136765432516,0.05,2,asset_quality
+maib,2023Q3,amber,family_score:asset_quality,npl_worst_decile,0.07741136765432516,0.07741136765432516,1,asset_quality
+maib,2023Q4,amber,family_score:asset_quality,npl_high,0.06504868932632375,0.05,1,asset_quality
+maib,2023Q4,amber,family_score:asset_quality,npl_dashboard_band,0.06504868932632375,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2023Q4,amber,family_score:asset_quality,high_npl_persistence,0.06504868932632375,0.05,2,asset_quality
+maib,2023Q4,amber,family_score:asset_quality,npl_worst_decile,0.06504868932632375,0.06504868932632375,1,asset_quality
+maib,2024Q1,amber,family_score:asset_quality,npl_high,0.06186107939341793,0.05,1,asset_quality
+maib,2024Q1,amber,family_score:asset_quality,npl_dashboard_band,0.06186107939341793,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2024Q1,amber,family_score:asset_quality,high_npl_persistence,0.06186107939341793,0.05,2,asset_quality
+maib,2024Q1,amber,family_score:asset_quality,npl_worst_decile,0.06186107939341793,0.06078900924467124,1,asset_quality
+maib,2024Q2,amber,family_score:asset_quality,npl_high,0.053275617384002716,0.05,1,asset_quality
+maib,2024Q2,amber,family_score:asset_quality,npl_dashboard_band,0.053275617384002716,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2024Q2,amber,family_score:asset_quality,high_npl_persistence,0.053275617384002716,0.05,2,asset_quality
+maib,2024Q3,amber,family_score:asset_quality,npl_high,0.05514377387956445,0.05,1,asset_quality
+maib,2024Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05514377387956445,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+maib,2024Q3,amber,family_score:asset_quality,high_npl_persistence,0.05514377387956445,0.05,2,asset_quality
+moldindconbank,2015Q3,amber,family_score:asset_quality,npl_high,0.07985099588124216,0.05,1,asset_quality
+moldindconbank,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.07985099588124216,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.07985099588124216,0.05,2,asset_quality
+moldindconbank,2015Q4,amber,family_score:asset_quality,npl_high,0.09063800295124742,0.05,1,asset_quality
+moldindconbank,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.09063800295124742,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.09063800295124742,0.05,2,asset_quality
+moldindconbank,2016Q1,amber,family_score:asset_quality,npl_high,0.11435298160383418,0.05,1,asset_quality
+moldindconbank,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.11435298160383418,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.11435298160383418,0.05,2,asset_quality
+moldindconbank,2016Q2,amber,family_score:asset_quality,npl_high,0.14911000274904218,0.05,1,asset_quality
+moldindconbank,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.14911000274904218,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.14911000274904218,0.05,2,asset_quality
+moldindconbank,2016Q3,amber,family_score:asset_quality,npl_high,0.11925861047097933,0.05,1,asset_quality
+moldindconbank,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.11925861047097933,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.11925861047097933,0.05,2,asset_quality
+moldindconbank,2016Q4,amber,family_score:asset_quality,npl_high,0.1597291413744341,0.05,1,asset_quality
+moldindconbank,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.1597291413744341,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.1597291413744341,0.05,2,asset_quality
+moldindconbank,2017Q1,amber,family_score:asset_quality,npl_high,0.166685481904524,0.05,1,asset_quality
+moldindconbank,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.166685481904524,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.166685481904524,0.05,2,asset_quality
+moldindconbank,2017Q2,amber,family_score:asset_quality,npl_high,0.23219624507517658,0.05,1,asset_quality
+moldindconbank,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.23219624507517658,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.23219624507517658,0.05,2,asset_quality
+moldindconbank,2017Q3,amber,family_score:asset_quality,npl_high,0.23073662088261077,0.05,1,asset_quality
+moldindconbank,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.23073662088261077,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.23073662088261077,0.05,2,asset_quality
+moldindconbank,2017Q4,amber,family_score:asset_quality,npl_high,0.29420635028832126,0.05,1,asset_quality
+moldindconbank,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.29420635028832126,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.29420635028832126,0.05,2,asset_quality
+moldindconbank,2018Q1,amber,family_score:asset_quality,npl_high,0.2742835763025033,0.05,1,asset_quality
+moldindconbank,2018Q1,amber,family_score:asset_quality,npl_dashboard_band,0.2742835763025033,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2018Q1,amber,family_score:asset_quality,high_npl_persistence,0.2742835763025033,0.05,2,asset_quality
+moldindconbank,2018Q1,amber,family_score:asset_quality,npl_worst_decile,0.2742835763025033,0.2742835763025033,1,asset_quality
+moldindconbank,2018Q2,amber,family_score:asset_quality,npl_high,0.26970126136042544,0.05,1,asset_quality
+moldindconbank,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.26970126136042544,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.26970126136042544,0.05,2,asset_quality
+moldindconbank,2018Q2,amber,family_score:asset_quality,npl_worst_decile,0.26970126136042544,0.26970126136042544,1,asset_quality
+moldindconbank,2018Q3,amber,family_score:asset_quality,npl_high,0.2374872951787329,0.05,1,asset_quality
+moldindconbank,2018Q3,amber,family_score:asset_quality,npl_dashboard_band,0.2374872951787329,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2018Q3,amber,family_score:asset_quality,high_npl_persistence,0.2374872951787329,0.05,2,asset_quality
+moldindconbank,2018Q3,amber,family_score:asset_quality,npl_worst_decile,0.2374872951787329,0.2374872951787329,1,asset_quality
+moldindconbank,2018Q4,amber,family_score:asset_quality,npl_high,0.21051776259972746,0.05,1,asset_quality
+moldindconbank,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.21051776259972746,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.21051776259972746,0.05,2,asset_quality
+moldindconbank,2018Q4,amber,family_score:asset_quality,npl_worst_decile,0.21051776259972746,0.21051776259972746,1,asset_quality
+moldindconbank,2019Q1,amber,family_score:asset_quality,npl_high,0.19403184163021936,0.05,1,asset_quality
+moldindconbank,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.19403184163021936,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.19403184163021936,0.05,2,asset_quality
+moldindconbank,2019Q1,amber,family_score:asset_quality,npl_worst_decile,0.19403184163021936,0.19403184163021936,1,asset_quality
+moldindconbank,2019Q2,amber,family_score:asset_quality,npl_high,0.16856273566779423,0.05,1,asset_quality
+moldindconbank,2019Q2,amber,family_score:asset_quality,npl_dashboard_band,0.16856273566779423,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2019Q2,amber,family_score:asset_quality,high_npl_persistence,0.16856273566779423,0.05,2,asset_quality
+moldindconbank,2019Q3,amber,family_score:asset_quality,npl_high,0.16124526382856616,0.05,1,asset_quality
+moldindconbank,2019Q3,amber,family_score:asset_quality,npl_dashboard_band,0.16124526382856616,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2019Q3,amber,family_score:asset_quality,high_npl_persistence,0.16124526382856616,0.05,2,asset_quality
+moldindconbank,2019Q3,amber,family_score:asset_quality,npl_worst_decile,0.16124526382856616,0.16124526382856616,1,asset_quality
+moldindconbank,2019Q4,amber,family_score:asset_quality,npl_high,0.11738322014803644,0.05,1,asset_quality
+moldindconbank,2019Q4,amber,family_score:asset_quality,npl_dashboard_band,0.11738322014803644,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2019Q4,amber,family_score:asset_quality,high_npl_persistence,0.11738322014803644,0.05,2,asset_quality
+moldindconbank,2020Q1,amber,family_score:asset_quality,npl_high,0.11258720290243802,0.05,1,asset_quality
+moldindconbank,2020Q1,amber,family_score:asset_quality,npl_dashboard_band,0.11258720290243802,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2020Q1,amber,family_score:asset_quality,high_npl_persistence,0.11258720290243802,0.05,2,asset_quality
+moldindconbank,2020Q2,amber,family_score:asset_quality,npl_high,0.09475665492007168,0.05,1,asset_quality
+moldindconbank,2020Q2,amber,family_score:asset_quality,npl_dashboard_band,0.09475665492007168,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2020Q3,amber,family_score:asset_quality,npl_high,0.08977925409176968,0.05,1,asset_quality
+moldindconbank,2020Q3,amber,family_score:asset_quality,npl_dashboard_band,0.08977925409176968,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2020Q4,amber,family_score:asset_quality,npl_high,0.08376780714713804,0.05,1,asset_quality
+moldindconbank,2020Q4,amber,family_score:asset_quality,npl_dashboard_band,0.08376780714713804,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2020Q4,amber,family_score:asset_quality,high_npl_persistence,0.08376780714713804,0.05,2,asset_quality
+moldindconbank,2021Q1,amber,family_score:asset_quality,npl_high,0.08447818124130067,0.05,1,asset_quality
+moldindconbank,2021Q1,amber,family_score:asset_quality,npl_dashboard_band,0.08447818124130067,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+moldindconbank,2021Q1,amber,family_score:asset_quality,high_npl_persistence,0.08447818124130067,0.05,2,asset_quality
+moldindconbank,2021Q2,amber,family_score:asset_quality,npl_high,0.07829009906953859,0.05,1,asset_quality
+moldindconbank,2021Q2,amber,family_score:asset_quality,npl_dashboard_band,0.07829009906953859,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2021Q2,amber,family_score:asset_quality,high_npl_persistence,0.07829009906953859,0.05,2,asset_quality
+moldindconbank,2021Q3,amber,family_score:asset_quality,npl_high,0.06177525043735299,0.05,1,asset_quality
+moldindconbank,2021Q3,amber,family_score:asset_quality,npl_dashboard_band,0.06177525043735299,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2021Q3,amber,family_score:asset_quality,high_npl_persistence,0.06177525043735299,0.05,2,asset_quality
+moldindconbank,2021Q4,amber,family_score:asset_quality,npl_high,0.051528565651566015,0.05,1,asset_quality
+moldindconbank,2021Q4,amber,family_score:asset_quality,npl_dashboard_band,0.051528565651566015,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2021Q4,amber,family_score:asset_quality,high_npl_persistence,0.051528565651566015,0.05,2,asset_quality
+moldindconbank,2022Q1,amber,family_score:asset_quality,npl_high,0.05135516947241652,0.05,1,asset_quality
+moldindconbank,2022Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05135516947241652,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2022Q1,amber,family_score:asset_quality,high_npl_persistence,0.05135516947241652,0.05,2,asset_quality
+moldindconbank,2022Q2,amber,family_score:asset_quality,npl_high,0.059085514871338556,0.05,1,asset_quality
+moldindconbank,2022Q2,amber,family_score:asset_quality,npl_dashboard_band,0.059085514871338556,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2022Q2,amber,family_score:asset_quality,high_npl_persistence,0.059085514871338556,0.05,2,asset_quality
+moldindconbank,2022Q3,amber,family_score:asset_quality,npl_high,0.05414062694052071,0.05,1,asset_quality
+moldindconbank,2022Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05414062694052071,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2022Q3,amber,family_score:asset_quality,high_npl_persistence,0.05414062694052071,0.05,2,asset_quality
+moldindconbank,2022Q4,amber,family_score:asset_quality,npl_high,0.05436163761788839,0.05,1,asset_quality
+moldindconbank,2022Q4,amber,family_score:asset_quality,npl_dashboard_band,0.05436163761788839,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2022Q4,amber,family_score:asset_quality,high_npl_persistence,0.05436163761788839,0.05,2,asset_quality
+moldindconbank,2023Q1,amber,family_score:asset_quality,npl_high,0.05657886176475542,0.05,1,asset_quality
+moldindconbank,2023Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05657886176475542,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2023Q1,amber,family_score:asset_quality,high_npl_persistence,0.05657886176475542,0.05,2,asset_quality
+moldindconbank,2023Q2,amber,family_score:asset_quality,npl_high,0.06327450014837839,0.05,1,asset_quality
+moldindconbank,2023Q2,amber,family_score:asset_quality,npl_dashboard_band,0.06327450014837839,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2023Q2,amber,family_score:asset_quality,high_npl_persistence,0.06327450014837839,0.05,2,asset_quality
+moldindconbank,2023Q3,red,"two_families:asset_quality,dynamics",npl_high,0.06965654342013423,0.05,1,asset_quality
+moldindconbank,2023Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.06965654342013423,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2023Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.015515916479613527,0.01,2,dynamics
+moldindconbank,2023Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.06965654342013423,0.05,2,asset_quality
+moldindconbank,2023Q4,amber,family_score:asset_quality,npl_high,0.05613453168811518,0.05,1,asset_quality
+moldindconbank,2023Q4,amber,family_score:asset_quality,npl_dashboard_band,0.05613453168811518,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2023Q4,amber,family_score:asset_quality,high_npl_persistence,0.05613453168811518,0.05,2,asset_quality
+moldindconbank,2024Q1,amber,family_score:asset_quality,npl_high,0.05389660491142289,0.05,1,asset_quality
+moldindconbank,2024Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05389660491142289,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+moldindconbank,2024Q1,amber,family_score:asset_quality,high_npl_persistence,0.05389660491142289,0.05,2,asset_quality
+otp,2015Q3,amber,family_score:asset_quality,npl_high,0.06949261489118265,0.05,1,asset_quality
+otp,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.06949261489118265,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.06949261489118265,0.05,2,asset_quality
+otp,2015Q4,amber,family_score:asset_quality,npl_high,0.06328635850028415,0.05,1,asset_quality
+otp,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.06328635850028415,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.06328635850028415,0.05,2,asset_quality
+otp,2016Q1,amber,family_score:asset_quality,npl_high,0.07378092090627711,0.05,1,asset_quality
+otp,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.07378092090627711,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.07378092090627711,0.05,2,asset_quality
+otp,2016Q2,amber,family_score:asset_quality,npl_high,0.07659097553744203,0.05,1,asset_quality
+otp,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.07659097553744203,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.07659097553744203,0.05,2,asset_quality
+otp,2016Q3,amber,family_score:asset_quality,npl_high,0.07806599139234764,0.05,1,asset_quality
+otp,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.07806599139234764,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.07806599139234764,0.05,2,asset_quality
+otp,2016Q4,amber,family_score:asset_quality,npl_high,0.07397073950110004,0.05,1,asset_quality
+otp,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.07397073950110004,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.07397073950110004,0.05,2,asset_quality
+otp,2017Q1,amber,family_score:asset_quality,npl_high,0.07582286684908648,0.05,1,asset_quality
+otp,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.07582286684908648,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.07582286684908648,0.05,2,asset_quality
+otp,2017Q2,amber,family_score:asset_quality,npl_high,0.06581451415133951,0.05,1,asset_quality
+otp,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.06581451415133951,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.06581451415133951,0.05,2,asset_quality
+otp,2017Q3,amber,family_score:asset_quality,npl_high,0.08613222788799162,0.05,1,asset_quality
+otp,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.08613222788799162,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+otp,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.08613222788799162,0.05,2,asset_quality
+otp,2017Q4,amber,family_score:asset_quality,npl_high,0.0963002485188142,0.05,1,asset_quality
+otp,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.0963002485188142,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+otp,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.0963002485188142,0.05,2,asset_quality
+otp,2018Q1,amber,family_score:asset_quality,npl_high,0.08861882463039435,0.05,1,asset_quality
+otp,2018Q1,amber,family_score:asset_quality,npl_dashboard_band,0.08861882463039435,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+otp,2018Q1,amber,family_score:asset_quality,high_npl_persistence,0.08861882463039435,0.05,2,asset_quality
+otp,2018Q2,amber,family_score:asset_quality,npl_high,0.0572396470583822,0.05,1,asset_quality
+otp,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.0572396470583822,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.0572396470583822,0.05,2,asset_quality
+otp,2018Q3,amber,family_score:asset_quality,npl_high,0.05475657809071235,0.05,1,asset_quality
+otp,2018Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05475657809071235,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2018Q3,amber,family_score:asset_quality,high_npl_persistence,0.05475657809071235,0.05,2,asset_quality
+otp,2018Q4,amber,family_score:asset_quality,npl_high,0.09912841890345968,0.05,1,asset_quality
+otp,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.09912841890345968,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+otp,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.09912841890345968,0.05,2,asset_quality
+otp,2019Q1,amber,family_score:asset_quality,npl_high,0.07607181727012424,0.05,1,asset_quality
+otp,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.07607181727012424,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.07607181727012424,0.05,2,asset_quality
+otp,2019Q2,red,"two_families:asset_quality,dynamics",npl_high,0.06886958735382478,0.05,1,asset_quality
+otp,2019Q2,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.06886958735382478,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2019Q2,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.011629940295442585,0.01,2,dynamics
+otp,2019Q2,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.06886958735382478,0.05,2,asset_quality
+otp,2019Q3,amber,family_score:asset_quality,npl_high,0.05776935710757522,0.05,1,asset_quality
+otp,2019Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05776935710757522,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2019Q3,amber,family_score:asset_quality,high_npl_persistence,0.05776935710757522,0.05,2,asset_quality
+otp,2019Q4,amber,family_score:asset_quality,npl_high,0.08180520652386183,0.05,1,asset_quality
+otp,2019Q4,amber,family_score:asset_quality,npl_dashboard_band,0.08180520652386183,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+otp,2019Q4,amber,family_score:asset_quality,high_npl_persistence,0.08180520652386183,0.05,2,asset_quality
+otp,2020Q1,amber,family_score:asset_quality,npl_high,0.06391657023049577,0.05,1,asset_quality
+otp,2020Q1,amber,family_score:asset_quality,npl_dashboard_band,0.06391657023049577,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2020Q1,amber,family_score:asset_quality,high_npl_persistence,0.06391657023049577,0.05,2,asset_quality
+otp,2020Q2,amber,family_score:asset_quality,npl_high,0.11935923553883716,0.05,1,asset_quality
+otp,2020Q2,amber,family_score:asset_quality,npl_dashboard_band,0.11935923553883716,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+otp,2020Q3,amber,family_score:asset_quality,npl_high,0.1096774900975431,0.05,1,asset_quality
+otp,2020Q3,amber,family_score:asset_quality,npl_dashboard_band,0.1096774900975431,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+otp,2020Q4,amber,family_score:asset_quality,npl_high,0.07042431248255142,0.05,1,asset_quality
+otp,2020Q4,amber,family_score:asset_quality,npl_dashboard_band,0.07042431248255142,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2020Q4,amber,family_score:asset_quality,high_npl_persistence,0.07042431248255142,0.05,2,asset_quality
+otp,2021Q1,amber,family_score:asset_quality,npl_high,0.06450785958066246,0.05,1,asset_quality
+otp,2021Q1,amber,family_score:asset_quality,npl_dashboard_band,0.06450785958066246,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2021Q1,amber,family_score:asset_quality,high_npl_persistence,0.06450785958066246,0.05,2,asset_quality
+otp,2021Q2,amber,family_score:asset_quality,npl_high,0.05307915743236753,0.05,1,asset_quality
+otp,2021Q2,amber,family_score:asset_quality,npl_dashboard_band,0.05307915743236753,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2021Q2,amber,family_score:asset_quality,high_npl_persistence,0.05307915743236753,0.05,2,asset_quality
+otp,2021Q3,amber,family_score:asset_quality,npl_high,0.056803322459880394,0.05,1,asset_quality
+otp,2021Q3,amber,family_score:asset_quality,npl_dashboard_band,0.056803322459880394,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2021Q3,amber,family_score:asset_quality,high_npl_persistence,0.056803322459880394,0.05,2,asset_quality
+otp,2022Q4,amber,"family_score:asset_quality,dynamics",npl_high,0.05820773788406813,0.05,1,asset_quality
+otp,2022Q4,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.05820773788406813,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2022Q4,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.011461100342296741,0.01,2,dynamics
+otp,2023Q1,red,"two_families:asset_quality,dynamics",npl_high,0.06027291773599046,0.05,1,asset_quality
+otp,2023Q1,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.06027291773599046,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2023Q1,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.0182205373021518,0.01,2,dynamics
+otp,2023Q1,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.06027291773599046,0.05,2,asset_quality
+otp,2023Q2,red,"two_families:asset_quality,dynamics",npl_high,0.07613126014941345,0.05,1,asset_quality
+otp,2023Q2,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.07613126014941345,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2023Q2,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.03408621527246,0.01,2,dynamics
+otp,2023Q2,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.07613126014941345,0.05,2,asset_quality
+otp,2023Q3,amber,family_score:asset_quality,npl_high,0.06347811161204583,0.05,1,asset_quality
+otp,2023Q3,amber,family_score:asset_quality,npl_dashboard_band,0.06347811161204583,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2023Q3,amber,family_score:asset_quality,high_npl_persistence,0.06347811161204583,0.05,2,asset_quality
+otp,2023Q4,amber,family_score:asset_quality,npl_high,0.051198709138637125,0.05,1,asset_quality
+otp,2023Q4,amber,family_score:asset_quality,npl_dashboard_band,0.051198709138637125,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2023Q4,amber,family_score:asset_quality,high_npl_persistence,0.051198709138637125,0.05,2,asset_quality
+otp,2024Q1,amber,family_score:asset_quality,npl_high,0.06078900924467124,0.05,1,asset_quality
+otp,2024Q1,amber,family_score:asset_quality,npl_dashboard_band,0.06078900924467124,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2024Q1,amber,family_score:asset_quality,high_npl_persistence,0.06078900924467124,0.05,2,asset_quality
+otp,2024Q1,amber,family_score:asset_quality,npl_worst_decile,0.06078900924467124,0.06078900924467124,1,asset_quality
+otp,2024Q2,amber,family_score:asset_quality,npl_high,0.06011146559016489,0.05,1,asset_quality
+otp,2024Q2,amber,family_score:asset_quality,npl_dashboard_band,0.06011146559016489,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2024Q2,amber,family_score:asset_quality,high_npl_persistence,0.06011146559016489,0.05,2,asset_quality
+otp,2024Q2,amber,family_score:asset_quality,npl_worst_decile,0.06011146559016489,0.057983323222429495,1,asset_quality
+otp,2024Q3,amber,family_score:asset_quality,npl_high,0.0616478798786049,0.05,1,asset_quality
+otp,2024Q3,amber,family_score:asset_quality,npl_dashboard_band,0.0616478798786049,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2024Q3,amber,family_score:asset_quality,high_npl_persistence,0.0616478798786049,0.05,2,asset_quality
+otp,2024Q3,amber,family_score:asset_quality,npl_worst_decile,0.0616478798786049,0.061388202136908716,1,asset_quality
+otp,2024Q4,amber,family_score:asset_quality,npl_high,0.0516665081834843,0.05,1,asset_quality
+otp,2024Q4,amber,family_score:asset_quality,npl_dashboard_band,0.0516665081834843,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+otp,2024Q4,amber,family_score:asset_quality,high_npl_persistence,0.0516665081834843,0.05,2,asset_quality
+procredit,2015Q3,amber,family_score:asset_quality,npl_high,0.05878204013903388,0.05,1,asset_quality
+procredit,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05878204013903388,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.05878204013903388,0.05,2,asset_quality
+procredit,2015Q4,amber,family_score:asset_quality,npl_high,0.07067902837387266,0.05,1,asset_quality
+procredit,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.07067902837387266,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.07067902837387266,0.05,2,asset_quality
+procredit,2016Q1,amber,family_score:asset_quality,npl_high,0.09369997033980483,0.05,1,asset_quality
+procredit,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.09369997033980483,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+procredit,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.09369997033980483,0.05,2,asset_quality
+procredit,2016Q2,amber,family_score:asset_quality,npl_high,0.08598626846528294,0.05,1,asset_quality
+procredit,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08598626846528294,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+procredit,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.08598626846528294,0.05,2,asset_quality
+procredit,2016Q3,amber,family_score:asset_quality,npl_high,0.09251834582050211,0.05,1,asset_quality
+procredit,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.09251834582050211,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+procredit,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.09251834582050211,0.05,2,asset_quality
+procredit,2016Q4,amber,family_score:asset_quality,npl_high,0.09451828786626713,0.05,1,asset_quality
+procredit,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.09451828786626713,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+procredit,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.09451828786626713,0.05,2,asset_quality
+procredit,2017Q1,amber,family_score:asset_quality,npl_high,0.09145227616468493,0.05,1,asset_quality
+procredit,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.09145227616468493,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+procredit,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.09145227616468493,0.05,2,asset_quality
+procredit,2017Q2,amber,family_score:asset_quality,npl_high,0.08155435292926927,0.05,1,asset_quality
+procredit,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.08155435292926927,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+procredit,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.08155435292926927,0.05,2,asset_quality
+procredit,2017Q3,amber,family_score:asset_quality,npl_high,0.07018947237774917,0.05,1,asset_quality
+procredit,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.07018947237774917,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.07018947237774917,0.05,2,asset_quality
+procredit,2017Q4,amber,family_score:asset_quality,npl_high,0.10442832864134909,0.05,1,asset_quality
+procredit,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.10442832864134909,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+procredit,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.10442832864134909,0.05,2,asset_quality
+procredit,2018Q1,amber,family_score:asset_quality,npl_high,0.08187661744511247,0.05,1,asset_quality
+procredit,2018Q1,amber,family_score:asset_quality,npl_dashboard_band,0.08187661744511247,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+procredit,2018Q1,amber,family_score:asset_quality,high_npl_persistence,0.08187661744511247,0.05,2,asset_quality
+procredit,2018Q2,amber,family_score:asset_quality,npl_high,0.06023733268357435,0.05,1,asset_quality
+procredit,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.06023733268357435,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.06023733268357435,0.05,2,asset_quality
+procredit,2018Q3,amber,family_score:asset_quality,npl_high,0.05834278777658822,0.05,1,asset_quality
+procredit,2018Q3,amber,family_score:asset_quality,npl_dashboard_band,0.05834278777658822,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2018Q3,amber,family_score:asset_quality,high_npl_persistence,0.05834278777658822,0.05,2,asset_quality
+procredit,2018Q4,amber,family_score:asset_quality,npl_high,0.05258769006852911,0.05,1,asset_quality
+procredit,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.05258769006852911,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.05258769006852911,0.05,2,asset_quality
+procredit,2019Q1,amber,family_score:asset_quality,npl_high,0.05553058128299221,0.05,1,asset_quality
+procredit,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05553058128299221,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.05553058128299221,0.05,2,asset_quality
+procredit,2019Q3,red,"two_families:asset_quality,dynamics",npl_high,0.10675351859347892,0.05,1,asset_quality
+procredit,2019Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.10675351859347892,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+procredit,2019Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.04841073081689071,0.01,2,dynamics
+procredit,2019Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.10675351859347892,0.05,2,asset_quality
+procredit,2019Q4,amber,"family_score:asset_quality,dynamics",npl_high,0.06535677773706296,0.05,1,asset_quality
+procredit,2019Q4,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.06535677773706296,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2019Q4,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.012769087668533845,0.01,2,dynamics
+procredit,2020Q1,red,"two_families:asset_quality,dynamics",npl_high,0.07480521205432006,0.05,1,asset_quality
+procredit,2020Q1,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.07480521205432006,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2020Q1,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.01927463077132785,0.01,2,dynamics
+procredit,2020Q1,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.07480521205432006,0.05,2,asset_quality
+procredit,2021Q2,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.04857894548245202,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2021Q2,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.015740672183255207,0.01,2,dynamics
+procredit,2021Q3,amber,"family_score:asset_quality,dynamics",npl_high,0.06257368387300855,0.05,1,asset_quality
+procredit,2021Q3,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.06257368387300855,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2021Q3,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.02842908138288021,0.01,2,dynamics
+procredit,2022Q2,amber,"family_score:asset_quality,dynamics",npl_high,0.05926710152909774,0.05,1,asset_quality
+procredit,2022Q2,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.05926710152909774,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2022Q2,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.01068815604664572,0.01,2,dynamics
+procredit,2022Q4,red,"two_families:asset_quality,dynamics",npl_high,0.05639299612516653,0.05,1,asset_quality
+procredit,2022Q4,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.05639299612516653,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2022Q4,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.017074021800185205,0.01,2,dynamics
+procredit,2022Q4,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.05639299612516653,0.05,2,asset_quality
+procredit,2023Q1,amber,"family_score:asset_quality,dynamics",npl_high,0.07397317542125181,0.05,1,asset_quality
+procredit,2023Q1,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.07397317542125181,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2023Q1,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.035043536700910295,0.01,2,dynamics
+procredit,2023Q2,amber,family_score:asset_quality,npl_high,0.05222198768769562,0.05,1,asset_quality
+procredit,2023Q2,amber,family_score:asset_quality,npl_dashboard_band,0.05222198768769562,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2023Q2,amber,family_score:asset_quality,high_npl_persistence,0.05222198768769562,0.05,2,asset_quality
+procredit,2023Q3,red,"two_families:asset_quality,dynamics",npl_high,0.0723172396716857,0.05,1,asset_quality
+procredit,2023Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.0723172396716857,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2023Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.02232567120109545,0.01,2,dynamics
+procredit,2023Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.0723172396716857,0.05,2,asset_quality
+procredit,2023Q4,amber,family_score:asset_quality,npl_high,0.05545852361801128,0.05,1,asset_quality
+procredit,2023Q4,amber,family_score:asset_quality,npl_dashboard_band,0.05545852361801128,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2023Q4,amber,family_score:asset_quality,high_npl_persistence,0.05545852361801128,0.05,2,asset_quality
+procredit,2024Q1,amber,family_score:asset_quality,npl_high,0.05752984932865149,0.05,1,asset_quality
+procredit,2024Q1,amber,family_score:asset_quality,npl_dashboard_band,0.05752984932865149,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2024Q1,amber,family_score:asset_quality,high_npl_persistence,0.05752984932865149,0.05,2,asset_quality
+procredit,2024Q2,amber,family_score:asset_quality,npl_high,0.057983323222429495,0.05,1,asset_quality
+procredit,2024Q2,amber,family_score:asset_quality,npl_dashboard_band,0.057983323222429495,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+procredit,2024Q2,amber,family_score:asset_quality,high_npl_persistence,0.057983323222429495,0.05,2,asset_quality
+procredit,2024Q2,amber,family_score:asset_quality,npl_worst_decile,0.057983323222429495,0.057983323222429495,1,asset_quality
+unibank,2015Q1,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,0.1371,0.16,3,capital
+unibank,2015Q1,red,regulatory_breach:total_capital_regulatory_min,npl_high,0.10972882593278707,0.05,1,asset_quality
+unibank,2015Q1,red,regulatory_breach:total_capital_regulatory_min,npl_dashboard_band,0.10972882593278707,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+unibank,2015Q2,amber,family_score:asset_quality,npl_high,0.7975906488071803,0.05,1,asset_quality
+unibank,2015Q2,amber,family_score:asset_quality,npl_dashboard_band,0.7975906488071803,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+unibank,2015Q2,amber,family_score:asset_quality,npl_worst_decile,0.7975906488071803,0.3760664798822744,1,asset_quality
+unibank,2015Q3,red,regulatory_breach:total_capital_regulatory_min,total_capital_regulatory_min,-1.9142,0.16,3,capital
+unibank,2015Q3,red,regulatory_breach:total_capital_regulatory_min,npl_high,0.8840649616634735,0.05,1,asset_quality
+unibank,2015Q3,red,regulatory_breach:total_capital_regulatory_min,npl_dashboard_band,0.8840649616634735,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+unibank,2015Q3,red,regulatory_breach:total_capital_regulatory_min,high_npl_persistence,0.8840649616634735,0.05,2,asset_quality
+unibank,2015Q3,red,regulatory_breach:total_capital_regulatory_min,npl_worst_decile,0.8840649616634735,0.8004890738509873,1,asset_quality
+victoriabank,2015Q1,amber,family_score:asset_quality,npl_high,0.12275877040487371,0.05,1,asset_quality
+victoriabank,2015Q1,amber,family_score:asset_quality,npl_dashboard_band,0.12275877040487371,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2015Q2,amber,family_score:asset_quality,npl_high,0.10510563827026073,0.05,1,asset_quality
+victoriabank,2015Q2,amber,family_score:asset_quality,npl_dashboard_band,0.10510563827026073,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2015Q3,amber,family_score:asset_quality,npl_high,0.11851015141387947,0.05,1,asset_quality
+victoriabank,2015Q3,amber,family_score:asset_quality,npl_dashboard_band,0.11851015141387947,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2015Q3,amber,family_score:asset_quality,high_npl_persistence,0.11851015141387947,0.05,2,asset_quality
+victoriabank,2015Q4,amber,family_score:asset_quality,npl_high,0.08875437830862334,0.05,1,asset_quality
+victoriabank,2015Q4,amber,family_score:asset_quality,npl_dashboard_band,0.08875437830862334,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2015Q4,amber,family_score:asset_quality,high_npl_persistence,0.08875437830862334,0.05,2,asset_quality
+victoriabank,2016Q1,amber,family_score:asset_quality,npl_high,0.12188905795699033,0.05,1,asset_quality
+victoriabank,2016Q1,amber,family_score:asset_quality,npl_dashboard_band,0.12188905795699033,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2016Q1,amber,family_score:asset_quality,high_npl_persistence,0.12188905795699033,0.05,2,asset_quality
+victoriabank,2016Q2,amber,family_score:asset_quality,npl_high,0.33132414923439524,0.05,1,asset_quality
+victoriabank,2016Q2,amber,family_score:asset_quality,npl_dashboard_band,0.33132414923439524,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2016Q2,amber,family_score:asset_quality,high_npl_persistence,0.33132414923439524,0.05,2,asset_quality
+victoriabank,2016Q2,amber,family_score:asset_quality,npl_worst_decile,0.33132414923439524,0.27442198213899943,1,asset_quality
+victoriabank,2016Q3,amber,family_score:asset_quality,npl_high,0.3292460882900851,0.05,1,asset_quality
+victoriabank,2016Q3,amber,family_score:asset_quality,npl_dashboard_band,0.3292460882900851,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2016Q3,amber,family_score:asset_quality,high_npl_persistence,0.3292460882900851,0.05,2,asset_quality
+victoriabank,2016Q3,amber,family_score:asset_quality,npl_worst_decile,0.3292460882900851,0.26653551614203225,1,asset_quality
+victoriabank,2016Q4,amber,family_score:asset_quality,npl_high,0.3380942175968262,0.05,1,asset_quality
+victoriabank,2016Q4,amber,family_score:asset_quality,npl_dashboard_band,0.3380942175968262,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2016Q4,amber,family_score:asset_quality,high_npl_persistence,0.3380942175968262,0.05,2,asset_quality
+victoriabank,2016Q4,amber,family_score:asset_quality,npl_worst_decile,0.3380942175968262,0.28092692555198323,1,asset_quality
+victoriabank,2017Q1,amber,family_score:asset_quality,npl_high,0.29694896271242394,0.05,1,asset_quality
+victoriabank,2017Q1,amber,family_score:asset_quality,npl_dashboard_band,0.29694896271242394,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2017Q1,amber,family_score:asset_quality,high_npl_persistence,0.29694896271242394,0.05,2,asset_quality
+victoriabank,2017Q1,amber,family_score:asset_quality,npl_worst_decile,0.29694896271242394,0.29694896271242394,1,asset_quality
+victoriabank,2017Q2,amber,family_score:asset_quality,npl_high,0.2930270409351519,0.05,1,asset_quality
+victoriabank,2017Q2,amber,family_score:asset_quality,npl_dashboard_band,0.2930270409351519,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2017Q2,amber,family_score:asset_quality,high_npl_persistence,0.2930270409351519,0.05,2,asset_quality
+victoriabank,2017Q2,amber,family_score:asset_quality,npl_worst_decile,0.2930270409351519,0.2930270409351519,1,asset_quality
+victoriabank,2017Q3,amber,family_score:asset_quality,npl_high,0.30114741805247097,0.05,1,asset_quality
+victoriabank,2017Q3,amber,family_score:asset_quality,npl_dashboard_band,0.30114741805247097,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2017Q3,amber,family_score:asset_quality,high_npl_persistence,0.30114741805247097,0.05,2,asset_quality
+victoriabank,2017Q3,amber,family_score:asset_quality,npl_worst_decile,0.30114741805247097,0.30114741805247097,1,asset_quality
+victoriabank,2017Q4,amber,family_score:asset_quality,npl_high,0.3302936593987839,0.05,1,asset_quality
+victoriabank,2017Q4,amber,family_score:asset_quality,npl_dashboard_band,0.3302936593987839,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2017Q4,amber,family_score:asset_quality,high_npl_persistence,0.3302936593987839,0.05,2,asset_quality
+victoriabank,2017Q4,amber,family_score:asset_quality,npl_worst_decile,0.3302936593987839,0.3302936593987839,1,asset_quality
+victoriabank,2018Q1,amber,family_score:asset_quality,npl_high,0.3494757093947589,0.05,1,asset_quality
+victoriabank,2018Q1,amber,family_score:asset_quality,npl_dashboard_band,0.3494757093947589,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2018Q1,amber,family_score:asset_quality,high_npl_persistence,0.3494757093947589,0.05,2,asset_quality
+victoriabank,2018Q1,amber,family_score:asset_quality,npl_worst_decile,0.3494757093947589,0.2742835763025033,1,asset_quality
+victoriabank,2018Q2,amber,family_score:asset_quality,npl_high,0.34322222807229674,0.05,1,asset_quality
+victoriabank,2018Q2,amber,family_score:asset_quality,npl_dashboard_band,0.34322222807229674,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2018Q2,amber,family_score:asset_quality,high_npl_persistence,0.34322222807229674,0.05,2,asset_quality
+victoriabank,2018Q2,amber,family_score:asset_quality,npl_worst_decile,0.34322222807229674,0.26970126136042544,1,asset_quality
+victoriabank,2018Q3,red,"two_families:asset_quality,dynamics",npl_high,0.332344874455824,0.05,1,asset_quality
+victoriabank,2018Q3,red,"two_families:asset_quality,dynamics",npl_dashboard_band,0.332344874455824,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2018Q3,red,"two_families:asset_quality,dynamics",npl_yoy_rise,0.03119745640335303,0.01,2,dynamics
+victoriabank,2018Q3,red,"two_families:asset_quality,dynamics",high_npl_persistence,0.332344874455824,0.05,2,asset_quality
+victoriabank,2018Q3,red,"two_families:asset_quality,dynamics",npl_worst_decile,0.332344874455824,0.2374872951787329,1,asset_quality
+victoriabank,2018Q4,amber,family_score:asset_quality,npl_high,0.3119400845489457,0.05,1,asset_quality
+victoriabank,2018Q4,amber,family_score:asset_quality,npl_dashboard_band,0.3119400845489457,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2018Q4,amber,family_score:asset_quality,high_npl_persistence,0.3119400845489457,0.05,2,asset_quality
+victoriabank,2018Q4,amber,family_score:asset_quality,npl_worst_decile,0.3119400845489457,0.21051776259972746,1,asset_quality
+victoriabank,2019Q1,amber,family_score:asset_quality,npl_high,0.2865542237179337,0.05,1,asset_quality
+victoriabank,2019Q1,amber,family_score:asset_quality,npl_dashboard_band,0.2865542237179337,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2019Q1,amber,family_score:asset_quality,high_npl_persistence,0.2865542237179337,0.05,2,asset_quality
+victoriabank,2019Q1,amber,family_score:asset_quality,npl_worst_decile,0.2865542237179337,0.19403184163021936,1,asset_quality
+victoriabank,2019Q2,amber,family_score:asset_quality,npl_high,0.26010339248073466,0.05,1,asset_quality
+victoriabank,2019Q2,amber,family_score:asset_quality,npl_dashboard_band,0.26010339248073466,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2019Q2,amber,family_score:asset_quality,high_npl_persistence,0.26010339248073466,0.05,2,asset_quality
+victoriabank,2019Q2,amber,family_score:asset_quality,npl_worst_decile,0.26010339248073466,0.18928150085717863,1,asset_quality
+victoriabank,2019Q3,amber,family_score:asset_quality,npl_high,0.2539939664656926,0.05,1,asset_quality
+victoriabank,2019Q3,amber,family_score:asset_quality,npl_dashboard_band,0.2539939664656926,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2019Q3,amber,family_score:asset_quality,high_npl_persistence,0.2539939664656926,0.05,2,asset_quality
+victoriabank,2019Q3,amber,family_score:asset_quality,npl_worst_decile,0.2539939664656926,0.16124526382856616,1,asset_quality
+victoriabank,2019Q4,amber,family_score:asset_quality,npl_high,0.17939579544630568,0.05,1,asset_quality
+victoriabank,2019Q4,amber,family_score:asset_quality,npl_dashboard_band,0.17939579544630568,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2019Q4,amber,family_score:asset_quality,high_npl_persistence,0.17939579544630568,0.05,2,asset_quality
+victoriabank,2019Q4,amber,family_score:asset_quality,npl_worst_decile,0.17939579544630568,0.14004436320692443,1,asset_quality
+victoriabank,2020Q1,amber,family_score:asset_quality,npl_high,0.19894368602597404,0.05,1,asset_quality
+victoriabank,2020Q1,amber,family_score:asset_quality,npl_dashboard_band,0.19894368602597404,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2020Q1,amber,family_score:asset_quality,high_npl_persistence,0.19894368602597404,0.05,2,asset_quality
+victoriabank,2020Q1,amber,family_score:asset_quality,npl_worst_decile,0.19894368602597404,0.1454648888408344,1,asset_quality
+victoriabank,2020Q2,amber,family_score:asset_quality,npl_high,0.20076251981279217,0.05,1,asset_quality
+victoriabank,2020Q2,amber,family_score:asset_quality,npl_dashboard_band,0.20076251981279217,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2020Q2,amber,family_score:asset_quality,npl_worst_decile,0.20076251981279217,0.15930736228114895,1,asset_quality
+victoriabank,2020Q3,amber,family_score:asset_quality,npl_high,0.18262974226653195,0.05,1,asset_quality
+victoriabank,2020Q3,amber,family_score:asset_quality,npl_dashboard_band,0.18262974226653195,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2020Q3,amber,family_score:asset_quality,npl_worst_decile,0.18262974226653195,0.16334012608504195,1,asset_quality
+victoriabank,2020Q4,amber,family_score:asset_quality,npl_high,0.14953402913122604,0.05,1,asset_quality
+victoriabank,2020Q4,amber,family_score:asset_quality,npl_dashboard_band,0.14953402913122604,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2020Q4,amber,family_score:asset_quality,high_npl_persistence,0.14953402913122604,0.05,2,asset_quality
+victoriabank,2020Q4,amber,family_score:asset_quality,npl_worst_decile,0.14953402913122604,0.14953402913122604,1,asset_quality
+victoriabank,2021Q1,amber,family_score:asset_quality,npl_high,0.1434030511176853,0.05,1,asset_quality
+victoriabank,2021Q1,amber,family_score:asset_quality,npl_dashboard_band,0.1434030511176853,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2021Q1,amber,family_score:asset_quality,high_npl_persistence,0.1434030511176853,0.05,2,asset_quality
+victoriabank,2021Q1,amber,family_score:asset_quality,npl_worst_decile,0.1434030511176853,0.1434030511176853,1,asset_quality
+victoriabank,2021Q2,amber,family_score:asset_quality,npl_high,0.1370005617401077,0.05,1,asset_quality
+victoriabank,2021Q2,amber,family_score:asset_quality,npl_dashboard_band,0.1370005617401077,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2021Q2,amber,family_score:asset_quality,high_npl_persistence,0.1370005617401077,0.05,2,asset_quality
+victoriabank,2021Q2,amber,family_score:asset_quality,npl_worst_decile,0.1370005617401077,0.12581251181034828,1,asset_quality
+victoriabank,2021Q3,amber,family_score:asset_quality,npl_high,0.12598566214476373,0.05,1,asset_quality
+victoriabank,2021Q3,amber,family_score:asset_quality,npl_dashboard_band,0.12598566214476373,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2021Q3,amber,family_score:asset_quality,high_npl_persistence,0.12598566214476373,0.05,2,asset_quality
+victoriabank,2021Q3,amber,family_score:asset_quality,npl_worst_decile,0.12598566214476373,0.11252836783317666,1,asset_quality
+victoriabank,2021Q4,amber,family_score:asset_quality,npl_high,0.11267124984559297,0.05,1,asset_quality
+victoriabank,2021Q4,amber,family_score:asset_quality,npl_dashboard_band,0.11267124984559297,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2021Q4,amber,family_score:asset_quality,high_npl_persistence,0.11267124984559297,0.05,2,asset_quality
+victoriabank,2021Q4,amber,family_score:asset_quality,npl_worst_decile,0.11267124984559297,0.10864064704499354,1,asset_quality
+victoriabank,2022Q1,amber,family_score:asset_quality,npl_high,0.10732108944591867,0.05,1,asset_quality
+victoriabank,2022Q1,amber,family_score:asset_quality,npl_dashboard_band,0.10732108944591867,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2022Q1,amber,family_score:asset_quality,high_npl_persistence,0.10732108944591867,0.05,2,asset_quality
+victoriabank,2022Q1,amber,family_score:asset_quality,npl_worst_decile,0.10732108944591867,0.10732108944591867,1,asset_quality
+victoriabank,2022Q2,amber,family_score:asset_quality,npl_high,0.10221852315586649,0.05,1,asset_quality
+victoriabank,2022Q2,amber,family_score:asset_quality,npl_dashboard_band,0.10221852315586649,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2022Q2,amber,family_score:asset_quality,high_npl_persistence,0.10221852315586649,0.05,2,asset_quality
+victoriabank,2022Q2,amber,family_score:asset_quality,npl_worst_decile,0.10221852315586649,0.10221852315586649,1,asset_quality
+victoriabank,2022Q3,amber,family_score:asset_quality,npl_high,0.09167690693114365,0.05,1,asset_quality
+victoriabank,2022Q3,amber,family_score:asset_quality,npl_dashboard_band,0.09167690693114365,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2022Q3,amber,family_score:asset_quality,high_npl_persistence,0.09167690693114365,0.05,2,asset_quality
+victoriabank,2022Q4,amber,family_score:asset_quality,npl_high,0.08476859079566339,0.05,1,asset_quality
+victoriabank,2022Q4,amber,family_score:asset_quality,npl_dashboard_band,0.08476859079566339,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2022Q4,amber,family_score:asset_quality,high_npl_persistence,0.08476859079566339,0.05,2,asset_quality
+victoriabank,2023Q1,amber,family_score:asset_quality,npl_high,0.08593728071615961,0.05,1,asset_quality
+victoriabank,2023Q1,amber,family_score:asset_quality,npl_dashboard_band,0.08593728071615961,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",2,asset_quality
+victoriabank,2023Q1,amber,family_score:asset_quality,high_npl_persistence,0.08593728071615961,0.05,2,asset_quality
+victoriabank,2023Q1,amber,family_score:asset_quality,npl_worst_decile,0.08593728071615961,0.08593728071615961,1,asset_quality
+victoriabank,2023Q2,amber,family_score:asset_quality,npl_high,0.05299971964238908,0.05,1,asset_quality
+victoriabank,2023Q2,amber,family_score:asset_quality,npl_dashboard_band,0.05299971964238908,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+victoriabank,2023Q2,amber,family_score:asset_quality,high_npl_persistence,0.05299971964238908,0.05,2,asset_quality
+victoriabank,2025Q4,amber,"family_score:asset_quality,dynamics",npl_dashboard_band,0.04093265999516135,"{""green"": {""below"": 0.03}, ""amber"": {""min"": 0.03, ""max"": 0.08}, ""red"": {""above"": 0.08}}",1,asset_quality
+victoriabank,2025Q4,amber,"family_score:asset_quality,dynamics",npl_yoy_rise,0.015202448589868928,0.01,2,dynamics

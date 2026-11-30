@@ -19,5 +19,5 @@ class Problem(BaseModel):
 
 def problem_responses(*statuses: int) -> dict:
     """`responses=` argument for a route: documents the problem+json answer of each status."""
-    names = {400: "Bad request", 404: "Not found", 409: "Conflict", 413: "Payload too large", 422: "Invalid request or parameter", 500: "Internal error"}
+    names = {400: "Bad request", 404: "Not found", 503: "Service unavailable", 409: "Conflict", 413: "Payload too large", 422: "Invalid request or parameter", 500: "Internal error"}
     return {s: {"model": Problem, "description": names.get(s, "Error"), "content": {"application/problem+json": {}}} for s in statuses}
