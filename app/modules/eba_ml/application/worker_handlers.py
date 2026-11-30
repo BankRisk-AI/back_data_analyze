@@ -249,6 +249,12 @@ def _score(job: Job, progress: ProgressReporter):
         if not card.get("format"):
             raise ValueError("champion has no fitted model format")
         share = float(yaml.safe_load(open("config/ml.yaml").read()).get("top_alert_share", 0.10))
+        if card.get("feature_set") == "t7_final":
+            from app.modules.eba_ml.application.score_t7 import score_t7
+            from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
+            score_t7(cur, model_id, card, ArtifactStore().load_model(sha, card["format"]), progress,
+                     UPSERT_PREDICTION, share)
+            return
         scorer, dataset = _load_scorer(conn, model_id, card, sha)
         panel_rows = [(r["bank_id"], r["dataset_version"], r["period"]) for r in load_panel(cur).rows]
         cur.execute("DELETE FROM ml_prediction WHERE model_id=%s", (model_id,))
