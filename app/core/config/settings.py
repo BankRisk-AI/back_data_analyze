@@ -25,6 +25,14 @@ def get_database_url() -> str:
     return database_url
 
 
+def get_migration_database_url() -> str:
+    """MIGRATION_DATABASE_URL: the owner role (eba_owner) that runs migrations, init_db and the maintenance scripts.
+
+    Falls back to DATABASE_URL when it is not set (single-role development setup); in production the two differ: DATABASE_URL is the
+    least-privilege application role (eba_app), see docs/ops/db_roles.md."""
+    return os.getenv("MIGRATION_DATABASE_URL") or get_database_url()
+
+
 def get_storage_dir() -> str:
     return os.getenv("EBA_STORAGE", "storage")
 
@@ -55,6 +63,17 @@ def get_cors_origins() -> list[str]:
 def get_enable_docs() -> bool:
     """/docs, /redoc and /openapi.json are off unless EBA_ENABLE_DOCS=1; when on they require a logged-in user."""
     return os.getenv("EBA_ENABLE_DOCS", "").strip().lower() in ("1", "true", "yes", "on")
+
+
+JURISDICTIONS = ("eu", "bnm")
+
+
+def get_jurisdiction() -> str:
+    """EBA_JURISDICTION: which data this database holds, `eu` (EBA, the default) or `bnm`. The importer refuses editions of the other one."""
+    value = os.getenv("EBA_JURISDICTION", "eu").strip().lower() or "eu"
+    if value not in JURISDICTIONS:
+        raise RuntimeError(f"EBA_JURISDICTION must be one of {JURISDICTIONS}, got {value!r}")
+    return value
 
 
 def get_environment() -> str:

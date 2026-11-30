@@ -47,6 +47,7 @@ class Worker:
         heartbeat_interval: float = 30.0,
         recovery_interval: float = 60.0,
         max_attempts: int = 3,
+        orphan_after: int | None = None,
     ) -> None:
         self.registry = registry
         self.poll_interval = poll_interval
@@ -55,6 +56,7 @@ class Worker:
         self.heartbeat_interval = heartbeat_interval
         self.recovery_interval = recovery_interval
         self.max_attempts = max_attempts
+        self.orphan_after = stale_after if orphan_after is None else orphan_after     # seconds for a processing job with no heartbeat and no start
 
     # ---- small database operations (one short connection each) -------------------------------------------
     def _execute(self, sql: str, params: tuple = ()) -> tuple[int, tuple | None]:
@@ -69,34 +71,39 @@ class Worker:
             conn.close()
 
     def recover_stale_jobs(self) -> int:
-        """Jobs still 'processing' whose heartbeat (or start) is older than stale_after seconds go back to 'pending'."""
+        """Jobs still 'processing' whose heartbeat (or start) is older than stale_after seconds go back to 'pending'.
+
+        A processing job with neither heartbeat nor start (never claimed by this worker: a manual or legacy state) cannot be dated
+        by them: it is judged by created_at and `orphan_after` instead (before, `NULL < now() - ...` left it stuck forever)."""
         conn = connect(self.schema)
         abandoned: list[Job] = []
         try:
             with conn, conn.cursor() as cur:
                 cur.execute(
-                    """SELECT job_id, import_id, kind, attempts
+                    """SELECT job_id, import_id, kind, attempts, (heartbeat_at IS NULL AND started_at IS NULL)
                        FROM job
                        WHERE status = 'processing'
-                         AND COALESCE(heartbeat_at, started_at) < now() - (%s * interval '1 second')
+                         AND (COALESCE(heartbeat_at, started_at) < now() - (%s * interval '1 second')
+                              OR (heartbeat_at IS NULL AND started_at IS NULL
+                                  AND created_at < now() - (%s * interval '1 second')))
                        FOR UPDATE""",
-                    (self.stale_after,),
+                    (self.stale_after, self.orphan_after),
                 )
                 rows = cur.fetchall()
-                for job_id, import_id, kind, attempts in rows:
+                for job_id, import_id, kind, attempts, orphan in rows:
                     if attempts < self.max_attempts:
                         cur.execute(
-                            """UPDATE job SET status='pending', message='requeued after worker stop',
+                            """UPDATE job SET status='pending', message=%s,
                                       started_at=NULL, heartbeat_at=NULL
                                WHERE job_id=%s""",
-                            (job_id,),
+                            ("requeued: processing without heartbeat or start" if orphan else "requeued after worker stop", job_id),
                         )
                     else:
                         cur.execute(
                             """UPDATE job SET status='failed', message='failed',
                                       error=%s, finished_at=now()
                                WHERE job_id=%s""",
-                            (f"abandoned after {attempts} attempts (worker stopped)", job_id),
+                            (f"abandoned after {attempts} attempts ({'no heartbeat or start' if orphan else 'worker stopped'})", job_id),
                         )
                         abandoned.append(Job(job_id, import_id, kind, attempts, self.schema))
         finally:

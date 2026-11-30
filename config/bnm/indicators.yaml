@@ -1,0 +1,122 @@
+# BNM DRSB1 indicators: the key of an indicator is (label, threshold) after normalisation (scripts/bnm/drsb1.py),
+# never the code (codes repeat across regimes). Windows are the first/last quarter with non-zero values in the
+# primary file (design docs/design/bnm_h4.md section 1.4). Outside its window a 0.0 means "not applicable" and is
+# omitted; a non-zero outside the window stops the conversion; a 0.0 inside the window is kept and flagged.
+# unit "%" -> stored as a fraction (23.64 -> 0.2364). Nothing here is code.
+
+tokens_not_available: ["X", "**"]      # cell text meaning not applicable / not available
+percent_tolerance_pp: 0.005            # computed ratio vs BNM's own ratio (percentage points)
+
+regimes:
+  old:    {first: 2015Q1, last: 2018Q2}     # up to 2018Q2: capital in the old definition
+  basel3: {first: 2018Q3, last: 2025Q4}     # from 2018Q3: BNM decision 109/2018 (Basel III)
+
+lcr_break: 2025Q3     # first quarter of the LCR under BNM regulation 329/2024 (design: file shows 2025Q3, not 2025Q2)
+
+# Indicators that feed the panel through the importer (pseudo-EBA items, see eba_item).
+panel:
+  - id: total_ratio_old
+    app_code: total_capital_ratio
+    label: "Suficienta capitalului ponderat la risc"
+    threshold: "(≥16%)"
+    unit: "%"
+    window: {first: 2015Q1, last: 2018Q2}
+  - id: tier1_ratio_old
+    app_code: tier1_ratio            # also used as cet1_ratio proxy (the old regime has no CET1 concept)
+    label: "Capital de gradul I / Active ponderate la risc"
+    threshold: ""
+    unit: "%"
+    window: {first: 2015Q1, last: 2018Q2}
+  - id: cnt_old
+    label: "Capitalul normativ total (CNT)"
+    threshold: ""
+    unit: "mil. lei"
+    window: {first: 2015Q1, last: 2018Q2}
+  - id: tier1_amount_old
+    label: "Capitalul de gradul I"
+    threshold: ""
+    unit: "mil. lei"
+    window: {first: 2015Q1, last: 2018Q2}
+  - id: rwa_old
+    label: "Active ponderate la risc"
+    threshold: ""
+    unit: "mil. lei"
+    window: {first: 2015Q1, last: 2018Q2}
+  - id: total_ratio_basel3
+    app_code: total_capital_ratio
+    label: "Rata fondurilor proprii totale"
+    threshold: "(≥10%)"
+    unit: "%"
+    window: {first: 2018Q3, last: 2025Q4}
+  - id: cet1_amount_basel3
+    label: "Fonduri proprii de nivel 1 de baza"
+    threshold: ""
+    unit: "mil. lei"
+    window: {first: 2018Q3, last: 2025Q4}
+  - id: own_funds_basel3
+    label: "Fonduri proprii totale"
+    threshold: ""
+    unit: "mil. lei"
+    window: {first: 2018Q3, last: 2025Q4}
+  - id: tier2_amount_basel3          # row is zero before 2020Q3 for every bank (T2 not reported there)
+    label: "Fondurile proprii de nivel 2"
+    threshold: ""
+    unit: "mil. lei"
+    window: {first: 2020Q3, last: 2025Q4}
+  - id: rwea_basel3
+    label: "Cuantumul total al expunerii la risc"
+    threshold: ""
+    unit: "mil. lei"
+    window: {first: 2018Q3, last: 2025Q4}
+  - id: leverage_ratio
+    app_code: leverage_ratio
+    label: "Indicatorul efectului de levier(LRcalc)"
+    threshold: ""
+    unit: "%"
+    window: {first: 2025Q1, last: 2025Q4}
+  - id: loans_amount
+    label: "Soldul datoriei la credite (suma de bază)"
+    threshold: ""
+    unit: "mil. lei"
+    window: {first: 2015Q1, last: 2025Q4}
+  - id: npl_amount
+    label: "Soldul datoriei la credite neperformante (suma de bază)"
+    threshold: ""
+    unit: "mil. lei"
+    window: {first: 2015Q1, last: 2025Q4}
+  - id: npl_ratio_bnm                # BNM classification (regulation 231/2011), not the EBA NPE definition; check only
+    label: "Soldul datoriei la credite neperformante (suma de bază) / Soldul datoriei la credite (suma de bază)"
+    threshold: ""
+    unit: "%"
+    window: {first: 2015Q1, last: 2025Q4}
+  - id: roe_bnm                      # BNM ROE on average equity, not RoCET1: not fed to the engine (reported only)
+    label: "Rentabilitatea capitalului (ROE)"
+    threshold: ""
+    unit: "%"
+    window: {first: 2015Q1, last: 2025Q4}
+
+# Pseudo-EBA items written by the converter (the panel builder reads these codes, app/core/panel.py:221-225).
+eba_items:
+  cet1_ratio: "2520140"
+  tier1_ratio: "2520141"
+  total_capital_ratio: "2520142"
+  leverage_ratio: "2520905"
+  loans: "2520603"                   # tr_cre, Perf_Status 0 (no breakdown) = loans, 2 (Non Performing) = NPL balance
+
+# Descriptive checks outside the engine (the engine's feature set is closed). limit_kind: max -> breach when value > limit.
+# concept: the same measure under successive definitions; where windows overlap (2019Q2) the newest definition counts, the older
+# row is kept in the output as superseded and never counted. The limit must equal the threshold text of the label (unit test).
+descriptive:
+  - {id: lcr_old, concept: lcr, group: lcr, label: "Indicatorul de acoperire a necesarului de lichiditate (LCR)", threshold: "", unit: "%", window: {first: 2022Q1, last: 2025Q2}, limit: null, limit_kind: min, source: "label has no threshold; reported without a check"}
+  - {id: lcr_reg329, concept: lcr, group: lcr, label: "Indicatorul de acoperire a necesarului de lichiditate (LCR)", threshold: "(≥100%)", unit: "%", window: {first: 2025Q3, last: 2025Q4}, limit: 1.00, limit_kind: min, source: "label row 4.1.5 (>= 100%)"}
+  - {id: large_exposure_cnt, concept: large_exposure, group: large_exposure, label: "Expunerea neta maxima asumata fața de o persoana sau un grup de persoane acționind concertat / CNT", threshold: "(≤15%)", unit: "%", window: {first: 2016Q2, last: 2018Q2}, limit: 0.15, limit_kind: max, source: "label (<= 15%)"}
+  - {id: large_exposure_own_funds, concept: large_exposure, group: large_exposure, label: "Expunerea netă maximă asumată față de o persoană sau un grup de persoane acționând concertat / Fonduri proprii", threshold: "(≤15%)", unit: "%", window: {first: 2018Q3, last: 2019Q2}, limit: 0.15, limit_kind: max, source: "label (<= 15%)"}
+  - {id: large_exposure_eligible, concept: large_exposure, group: large_exposure, label: "Valoarea expunerii maxime faţă de un client sau faţă de un grup de clienţi aflaţi în legătură/Capital eligibil", threshold: "(≤15%)", unit: "%", window: {first: 2019Q2, last: 2025Q4}, limit: 0.15, limit_kind: max, source: "label (<= 15%)"}
+  - {id: top_ten_old, concept: top_ten, group: top_ten, label: "Suma primelor zece datorii nete la credite minus reducerile / Soldul datoriei la credite net (suma de bază)", threshold: "(≤30)", unit: "%", window: {first: 2015Q1, last: 2019Q2}, limit: 0.30, limit_kind: max, source: "label (<= 30)"}
+  - {id: top_ten_new, concept: top_ten, group: top_ten, label: "Suma primelor zece expuneri din credite / Portofoliul total al creditelor şi angajamentele condiţionale, incluse în calculul primelor zece expuneri din credite", threshold: "(≤30%)", unit: "%", window: {first: 2019Q2, last: 2025Q4}, limit: 0.30, limit_kind: max, source: "label (<= 30%)"}
+  - {id: affiliated_single_cnt, concept: affiliated_single, group: affiliated, label: "Expunerea totala maxima a bancii fata de o persoana afiliata si/sau un grup de persoane actionind concertat cu persoana afiliata bancii / CNT", threshold: "(<10%)", unit: "%", window: {first: 2016Q2, last: 2018Q2}, limit: 0.10, limit_kind: max_strict, source: "label (< 10%)"}
+  - {id: affiliated_single_own_funds, concept: affiliated_single, group: affiliated, label: "Expunerea totală maximă a băncii față de o persoană afiliată și/sau un grup de persoane acționând concertat cu persoana afiliată băncii / Fonduri proprii", threshold: "(<10%)", unit: "%", window: {first: 2018Q3, last: 2019Q2}, limit: 0.10, limit_kind: max_strict, source: "label (< 10%)"}
+  - {id: affiliated_single_eligible, concept: affiliated_single, group: affiliated, label: "Valoarea expunerii maxime a băncii față de o persoană afiliată și/sau un grup de clienți aflați în legătură cu persoana afiliată băncii / Capital eligibil", threshold: "(<10%)", unit: "%", window: {first: 2019Q2, last: 2025Q4}, limit: 0.10, limit_kind: max_strict, source: "label (< 10%)"}
+  - {id: affiliated_total_tier1_old, concept: affiliated_total, group: affiliated, label: "Total expuneri faţă de persoanele afiliate / Capitalul de gradul I", threshold: "(≤20)", unit: "%", window: {first: 2015Q1, last: 2018Q2}, limit: 0.20, limit_kind: max, source: "label (<= 20)"}
+  - {id: affiliated_total_cet1, concept: affiliated_total, group: affiliated, label: "Total expuneri față de persoanele afiliate/ Fonduri proprii de nivel 1 de bază", threshold: "(≤20%)", unit: "%", window: {first: 2018Q3, last: 2019Q2}, limit: 0.20, limit_kind: max, source: "label (<= 20%)"}
+  - {id: affiliated_aggregate_eligible, concept: affiliated_total, group: affiliated, label: "Suma valorii agregate a expunerilor băncii faţă de persoanele afiliate şi/sau grupurile de clienţi aflaţi în legătură cu persoanele afiliate băncii/Capital eligibil", threshold: "(≤20%)", unit: "%", window: {first: 2019Q2, last: 2025Q4}, limit: 0.20, limit_kind: max, source: "label (<= 20%)"}

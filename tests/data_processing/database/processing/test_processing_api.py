@@ -120,7 +120,7 @@ def test_health_reports_database_queue_and_a_missing_worker(client, db):
     assert (
         h["status"] == "ok"
         and h["database"] is True
-        and h["modules"] == ["auth", "eba_ingest", "eba_processing", "eba_public_analysis", "eba_rules", "eba_ml"]
+        and h["modules"] == ["auth", "eba_ingest", "eba_processing", "eba_public_analysis", "eba_rules", "eba_ml", "bnm_view"]
         and h["queue"]["pending"] == 0
         and h["worker_hint"] is None
     )

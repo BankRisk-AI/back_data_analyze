@@ -1,0 +1,8 @@
+$ git diff BASE -- app/
+(empty)
+
+$ git diff BASE -- app/modules/eba_rules app/core/panel_reader.py
+(empty)
+
+$ git status --short -- app/
+(empty)

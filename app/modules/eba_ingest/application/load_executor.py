@@ -15,6 +15,7 @@ from psycopg2.extras import Json
 
 from app.core.data_decisions import DataDecision, load_data_decisions
 from app.core.preflight import collision_check
+from app.modules.eba_ingest.application.edition_guard import check_load, check_supersede
 from app.modules.eba_ingest.domain.bank_identity import (
     BankMetadata,
     merge_metadata,
@@ -160,6 +161,7 @@ def _lock_import(cur, import_id: int):
         raise LoadError(f"import {import_id} does not exist")
     if head[0] not in ("validated", "failed", "approved", "loading"):
         raise LoadError(f"import {import_id} is not ready for load: {head[0]}")
+    check_load(head[1])                                           # DAT-01 (again, for any caller of _load): before the first write
     cur.execute("INSERT INTO decision_log(import_id,step,detail) VALUES (%s,'load_request',%s)",
                 (import_id, Json({"edition": head[1]})))
     return head
@@ -316,7 +318,7 @@ def _register_banks(cur, table, non_aggregate: str, identity: tuple, report: dic
 
 
 def _create_versions(cur, table, name: str, versions: dict, import_id: int, non_aggregate: str, emit,
-                     replaces_import: int | None = None, superseded: list | None = None) -> None:
+                     replaces_import: int | None = None, superseded: list | None = None, edition: str | None = None) -> None:
     """One dataset_version per (year, quarter) of the file; the previous active version of that quarter is deactivated.
 
     This is the only place where a load supersedes versions. A reload (`replaces_import`) may only supersede versions
@@ -330,9 +332,12 @@ def _create_versions(cur, table, name: str, versions: dict, import_id: int, non_
         if key in versions:
             continue
         emit(f"creating version {year} Q{key[1]}", 25)
-        cur.execute("SELECT version_id, import_id FROM dataset_version WHERE year=%s AND quarter=%s AND is_active FOR UPDATE", key)
+        cur.execute("""SELECT v.version_id, v.import_id, i.edition_label FROM dataset_version v JOIN import_batch i USING (import_id)
+                       WHERE v.year=%s AND v.quarter=%s AND v.is_active FOR UPDATE OF v""", key)
         old = cur.fetchone()
         if old:
+            if replaces_import is None:      # DAT-01: a plain load never replaces a version of another jurisdiction (a reload names its own import)
+                check_supersede(edition, old[2])
             if replaces_import is not None and old[1] != replaces_import:
                 raise LoadError(f"reload of import {replaces_import} would supersede the active version {old[0]} "
                                 f"of import {old[1]} ({key[0]} Q{key[1]})")
@@ -569,7 +574,7 @@ def _load(cur, import_id: int, emit):
     for fid, typ, name in plan.data:
         table = staging_identifier(fid)
         _create_versions(cur, table, name, versions, import_id, non_aggregate, emit,
-                         reload["replaces_import"] if reload else None, superseded)
+                         reload["replaces_import"] if reload else None, superseded, plan.edition)
         _resolve_items(cur, plan, fid, typ, table, non_aggregate, indicator_cache, resolution)
         exclusion_sql, exclusion_params = _file_exclusions(decision_exclusions, fid)   # AUD-3: per file
         _insert_facts(cur, plan, fid, typ, name, table, versions, non_aggregate,

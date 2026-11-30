@@ -1,0 +1,23 @@
+# R0 / R1 levels for BNM data (fractions of the total risk exposure). Used by scripts/bnm/run_h4.py through the
+# public r0_alert / r1_alert of eba_rules; the engine's own regulatory_levels.yaml ("bnm: null") is not touched.
+
+r0_levels:
+  old:                     # <= 2018Q2
+    cet1: 0.0              # no sourced minimum for the old regime
+    tier1: 0.0             # no sourced minimum for the old regime
+    total_capital: 0.16    # file label row 1.5 "(>= 16%)"
+    note: "no sourced minimum for the old regime: CET1 and Tier 1 levels 0.0; R0 is reported as total-ratio-only"
+    status: {cet1: to_verify, tier1: to_verify, total_capital: verified}
+  basel3:                  # >= 2018Q3
+    cet1: 0.055            # BNM Regulation 109/2018 par. 130 item 1)
+    tier1: 0.075           # par. 130 item 2)
+    total_capital: 0.10    # par. 130 item 3); file label row 1.7 "(>= 10%)"
+    note: "no capital buffer in R0 (the EU R0 levels include the 2.5% buffer; not like-for-like)"
+    status: {cet1: verified, tier1: verified, total_capital: verified}
+
+r1:
+  # D5: R1 = R0 level + the margin selected on EBA data. Fixed; no BNM margin search.
+  margin: 0.025            # data/ml/T7_final/hypotheses.json H1b.r1_margin (F2-best on training rows, revised design T-7)
+  margin_source: "data/ml/T7_final/hypotheses.json, H1b.r1_margin = 0.025 (r1_f2_train 0.306); selected on EBA data"
+  margin_sensitivity: 0.20  # data/ml/reference/results_E2_or_E3_semiannual_robust.json r1_margin (T3 primary; degenerate on EBA: 98% alerts)
+  margin_sensitivity_source: "data/ml/reference/results_E2_or_E3_semiannual_robust.json, r1_margin = 0.2"

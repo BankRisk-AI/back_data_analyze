@@ -33,7 +33,7 @@ def _truncate_with_audit() -> dict[str, int]:
     from app.core.database import connect
     from psycopg2 import sql
     from psycopg2.extras import Json
-    conn = connect(get_schema())
+    conn = connect(get_schema(), owner=True)         # TRUNCATE needs the owner; audit_log and app_user are never truncated here
     try:
         with conn, conn.cursor() as cur:
             cur.execute("""SELECT tablename FROM pg_tables
@@ -57,7 +57,7 @@ def _truncate_with_audit() -> dict[str, int]:
 def recreate_staging_schema() -> None:
     """Drop and recreate the staging schema."""
     from app.core.database import connect
-    with connect("staging") as conn, conn.cursor() as cur:
+    with connect("staging", owner=True) as conn, conn.cursor() as cur:
         cur.execute("DROP SCHEMA IF EXISTS staging CASCADE")
         cur.execute("CREATE SCHEMA staging")
 
@@ -67,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--confirm", required=True, help="must equal the connected database name")
     p.add_argument("--target", choices=("test", "prod"), required=True)
     a = p.parse_args(argv)
-    target, _ = select_target(a.target)
+    target, _ = select_target(a.target, owner=True)          # DDL / TRUNCATE: the owner role
     _check_confirmation(a.confirm)
     before = _truncate_with_audit()
     recreate_staging_schema()

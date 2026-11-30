@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from app.core.config import get_schema
 from app.core.database import connect
 from app.core.logging import get_logger
+from app.modules.eba_ingest.application.edition_guard import check_upload
 from app.modules.eba_ingest.application.upload_service import (
     DEFAULT_MAX_BYTES,
     Reload,
@@ -188,6 +189,7 @@ def ingest(paths, storage_dir: str, user_id: int | None = None, edition_label: s
     (the stored copies created by this call are removed too). Raises FileTooLarge, DuplicateFile or UnreadableFile."""
     t0 = time.perf_counter()
     say = progress or (lambda message: None)
+    check_upload(edition_label)                                   # DAT-01: before any file is stored
     t_store = time.perf_counter()
     stored, created_now = store_files(paths, storage_dir, max_bytes, say)
     logger.info("store_files: %.2fs for %d file(s)", time.perf_counter() - t_store, len(stored))

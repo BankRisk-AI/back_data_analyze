@@ -23,6 +23,8 @@ def run_training(out_dir: str, label: str | None = None, models: list[str] | Non
                  grid: str = "semiannual", space: str = "table35", robustness: bool = True,
                  wall_clock_hours: float = 2.0, reuse_search: bool = False) -> dict[str, Any]:
     """Train on the production panel and write results_<label>_<grid>[_robust].json to out_dir."""
+    from app.core.protected import assert_writable
+    assert_writable(out_dir)
     conn = connect(get_schema())
     try:
         return train(conn, label=label, grid=grid, out_dir=out_dir, robustness=robustness,
@@ -35,7 +37,7 @@ def run_training(out_dir: str, label: str | None = None, models: list[str] | Non
 
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="Thesis training run (§3.5)")
-    p.add_argument("--out", required=True, help="output directory, e.g. data/ml/T7_final")
+    p.add_argument("--out", required=True, help="output directory, e.g. data/ml/current/<run>; protected thesis folders (data/ml/reference, data/ml/T7_final) are refused")
     p.add_argument("--label", help="E1, E2, E3 or E2_or_E3 (default: config/ml.yaml)")
     p.add_argument("--models", nargs="*", help="subset of LR RF XGB")
     p.add_argument("--tail-quantile", type=float, help="override config tail_quantile")

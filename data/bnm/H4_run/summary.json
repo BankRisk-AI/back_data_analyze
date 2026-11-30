@@ -1,0 +1,282 @@
+{
+  "baseline_commit": "fd840f2f4ca44edfbd2685ae1584609a08f2b323",
+  "head_commit": "24325c41b599d74a1db0dd70556d12e40166abf6",
+  "database": "eba_bnm",
+  "panel_rows": 489,
+  "status_counts": {
+    "regime:old": {
+      "red": 8,
+      "green": 155
+    },
+    "bank:banca_economii": {
+      "red": 3
+    },
+    "bank:banca_sociala": {
+      "red": 3
+    },
+    "bank:bcr": {
+      "green": 40
+    },
+    "regime:basel3": {
+      "green": 326
+    },
+    "bank:comertbank": {
+      "green": 44
+    },
+    "bank:energbank": {
+      "green": 44
+    },
+    "bank:eurocreditbank": {
+      "green": 44
+    },
+    "bank:eximbank": {
+      "green": 44
+    },
+    "bank:fincombank": {
+      "green": 44
+    },
+    "bank:maib": {
+      "green": 44
+    },
+    "bank:moldindconbank": {
+      "green": 44
+    },
+    "bank:otp": {
+      "green": 44
+    },
+    "bank:procredit": {
+      "green": 44
+    },
+    "bank:unibank": {
+      "red": 2,
+      "green": 1
+    },
+    "bank:victoriabank": {
+      "green": 44
+    }
+  },
+  "r0_r1": {
+    "old": {
+      "rows": 163,
+      "R0": 8,
+      "R1": 12,
+      "R1_sensitivity": 95
+    },
+    "basel3": {
+      "rows": 326,
+      "R0": 0,
+      "R1": 0,
+      "R1_sensitivity": 151
+    }
+  },
+  "r1_margin": 0.025,
+  "r1_margin_sensitivity": 0.2,
+  "r0_vs_engine_red": {
+    "old|R0=True|red=True": 8,
+    "old|R0=False|red=False": 155,
+    "basel3|R0=False|red=False": 326
+  },
+  "variant": "h4",
+  "first_non_green": {
+    "banca_economii": {
+      "period": "2015Q1",
+      "status": "red",
+      "reason": "regulatory_breach:total_capital_regulatory_min",
+      "rules": [
+        "total_capital_regulatory_min"
+      ]
+    },
+    "banca_sociala": {
+      "period": "2015Q1",
+      "status": "red",
+      "reason": "regulatory_breach:total_capital_regulatory_min",
+      "rules": [
+        "total_capital_regulatory_min"
+      ]
+    },
+    "unibank": {
+      "period": "2015Q1",
+      "status": "red",
+      "reason": "regulatory_breach:total_capital_regulatory_min",
+      "rules": [
+        "total_capital_regulatory_min"
+      ]
+    }
+  },
+  "failed_banks_by_quarter": {
+    "banca_economii": {
+      "2015Q1": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q2": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q3": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      }
+    },
+    "banca_sociala": {
+      "2015Q1": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q2": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q3": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      }
+    },
+    "unibank": {
+      "2015Q1": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      },
+      "2015Q2": {
+        "status": "green",
+        "reason": "no_material_family_trigger",
+        "rules": []
+      },
+      "2015Q3": {
+        "status": "red",
+        "reason": "regulatory_breach:total_capital_regulatory_min",
+        "rules": [
+          "total_capital_regulatory_min"
+        ]
+      }
+    }
+  },
+  "descriptive": {
+    "affiliated": {
+      "bank_quarters_checked": 914,
+      "breaches": 36,
+      "breaches_before_overlap_resolution": 40,
+      "banks_with_a_breach": [
+        "banca_economii",
+        "energbank",
+        "eximbank",
+        "fincombank",
+        "maib",
+        "moldindconbank",
+        "victoriabank"
+      ],
+      "first_breach": [
+        "2015Q1",
+        "banca_economii"
+      ]
+    },
+    "large_exposure": {
+      "bank_quarters_checked": 425,
+      "breaches": 23,
+      "breaches_before_overlap_resolution": 27,
+      "banks_with_a_breach": [
+        "comertbank",
+        "eurocreditbank",
+        "eximbank",
+        "fincombank",
+        "maib",
+        "moldindconbank",
+        "victoriabank"
+      ],
+      "first_breach": [
+        "2016Q2",
+        "fincombank"
+      ]
+    },
+    "lcr": {
+      "bank_quarters_checked": 20,
+      "breaches": 0,
+      "breaches_before_overlap_resolution": 0,
+      "banks_with_a_breach": [],
+      "first_breach": null
+    },
+    "top_ten": {
+      "bank_quarters_checked": 489,
+      "breaches": 49,
+      "breaches_before_overlap_resolution": 51,
+      "banks_with_a_breach": [
+        "banca_economii",
+        "banca_sociala",
+        "bcr",
+        "eurocreditbank",
+        "eximbank",
+        "victoriabank"
+      ],
+      "first_breach": [
+        "2015Q1",
+        "banca_economii"
+      ]
+    }
+  },
+  "diffs_empty": {
+    "git diff BASE -- app/": true,
+    "git diff BASE -- app/modules/eba_rules app/core/panel_reader.py": true,
+    "git status --short -- app/": true
+  },
+  "sha256": {
+    "sources": {
+      "bnm_data/drsb1_all_banks_2015Q1_2025Q4.xlsx": "b7389763880a985774ebb2ac5a22dc58701abcd84916ab8598482b917d95aacb",
+      "bnm_data/per_bank/agroimbank.xlsx": "3127ba9a0cafff84b0b64159e830d642f55fa254619d704aa7f016577f3edaf4",
+      "bnm_data/per_bank/banca_economii.xlsx": "d4594ed3e81cb71180135f182ed28f70aafe937e26030d6a5182f0853a94522c",
+      "bnm_data/per_bank/banca_sociala.xlsx": "a385674df99df3d0a9bef13b6ff6c358cf66bc1a61306db89cf2923938b3c1e7",
+      "bnm_data/per_bank/bcr_chisinau.xlsx": "562be9c6a64ecf54e7d4aa260bd3c9d478c80a62c440955a81a538d00814bdf3",
+      "bnm_data/per_bank/comert_bank.xlsx": "745948ae847665eb5cbcfbaf5337ab126f42213e1f400eefb19f4dd9e977e890",
+      "bnm_data/per_bank/energ_bank.xlsx": "416d85824d7ce4bb23fc5217a2b9903d5d6a8b9717a5841d54d0cc03502d53f5",
+      "bnm_data/per_bank/euro_credit_bank.xlsx": "a11d479e7622fbd0ac1f3f84fe3977ce3dba00f77e855abaff5e79ebac5052c3",
+      "bnm_data/per_bank/exim_bank.xlsx": "48254673436177480cf39f45bb78012506c84f5e26060bdc43176faee293f0fb",
+      "bnm_data/per_bank/fin_com_bank.xlsx": "69b62c7e9eeffcf5c821dc31a3aa6c1abf84b6ea5057eaa5c1ab9e6bcb84042f",
+      "bnm_data/per_bank/moldicombank.xlsx": "fb4c00cc09f75990fa8283da7bc5f597b90e3c6b63a11ba4f27d441bd317fbc3",
+      "bnm_data/per_bank/otp.xlsx": "0096f7c70f7ee078ee9c0804524214bb6b867c294cbaaf1665e85cfadb9173ec",
+      "bnm_data/per_bank/pro_credit_bank.xlsx": "b0edda4b2251b9da227458deca07bd4e79251429d555c2066e890d15e2541306",
+      "bnm_data/per_bank/uni_bank.xlsx": "f6469bd93ed7da165c5df2ae478e12c5361297da18bbf4948432a8c45b3c99d6",
+      "bnm_data/per_bank/victoria.xlsx": "7933859cc95f3708921f37cc3ee7769fc1d1f12b241a9c59181a0abe9741eb07"
+    },
+    "configs": {
+      "config/bnm/indicators.yaml": "39066c7f430200183b951ccc2bb4f9d5c6145bbe77defc50a3a77b84626ecc37",
+      "config/bnm/banks.yaml": "91e92fbbf8a31efb1956716d43516ec058621428461f6d7455276058a69cf781",
+      "config/bnm/sources.yaml": "2b0d0154099cdc0a2f6ebc1a4f65c8c7f0e4155df564e77f81a25501ef14995e",
+      "config/bnm/regulatory_levels.yaml": "60d04575b7d10c05291d3869da6e80726201995f65fc75d40ae5a722487125f3",
+      "config/dimensions/BNM.yaml": "6bdf4c86f8915ef375c96fc05a8a6379ef07e8eb99858dd839ca7696ab86c2a4",
+      "config/profiles/bnm_v1_old.yaml": "d80f326d607675d720c7754e7f1d03ff8f8629b824456f56a18ed919e1909872",
+      "config/profiles/bnm_v1_basel3.yaml": "e522b22e6eb862494f9790170a59ac33ec504f1123bd46de56b1d78280ec548f"
+    }
+  },
+  "limitations": [
+    "Closed feature set of the engine: LCR and the concentration limits (large exposure, top ten, affiliated parties) are not rules; they are descriptive checks outside the engine and do not enter the green/amber/red status.",
+    "ROE is absent: the BNM ROE (3.2) is on average equity, not RoCET1, and no profit amount exists to feed the engine; ROE rules are not in the profiles.",
+    "NPL: no absolute NPL threshold is sourced, so the profiles have no NPL rule. The EBA NPL series break (config/panel.yaml, 2020-06-30) is therefore never triggered, but the panel marks npl_ratio rows before it with the flag series_break.",
+    "Trend rules are absent before 2018Q3 (the engine compares a 4-period trend with 2 periods before 2018-09, a semi-annual assumption; BNM data are quarterly); the BNM profiles have no trend or relative rules (decision D4).",
+    "Synthetic identifiers: BNM has no LEI; bank.lei holds BNMMD + 15 digits and never identifies a legal entity.",
+    "BNM values are stored under EBA item codes (2520140/1/2, 2520905, 2520603); the old regime has no CET1, cet1_ratio = Tier 1 ratio (proxy); under Basel III tier1_ratio = cet1_ratio (AT1 = 0, verified exactly only where Tier 2 is reported, 2020Q3+).",
+    "BNM definitions: NPL under regulation 231/2011 (not the EBA NPE definition); ROE on average equity; own LCR (regulation 329/2024 from 2025Q3) and leverage (LRcalc, requirement in force from 2026-01-01) definitions.",
+    "Old-regime R0 is total-ratio-only: CET1 and Tier 1 levels are 0.0 (no sourced minimum for the old regime).",
+    "R0 BNM has no capital buffer; the EU R0 levels include the 2.5% buffer, so the two are not like-for-like. The conservation buffer enters the BNM profile as an amber band on CET1 (Regulation 110/2018 par. 9).",
+    "Source deviation: DRSB1 XLSX export replaces the PDF disclosures under BNM Regulation 158/2020 named in chapter 3."
+  ]
+}

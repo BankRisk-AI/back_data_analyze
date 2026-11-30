@@ -1,0 +1,124 @@
+# BNM bank registry (separate from the EBA banks: no crosswalk, no specialist list).
+# `lei` is a SYNTHETIC 20-character identifier ("BNMMD" + 15 digits): BNM data have no LEI and bank.lei is NOT NULL.
+# It never identifies a real legal entity. `name_in_file` is the column header of the DRSB1 export (one name for all quarters).
+# historical_names stay empty (decision D6): no licence-register check was made.
+# licence_withdrawal: present only where a withdrawal is recorded with a source; the API then shows the bank as `failed`. Any other bank whose
+# series ends before the last quarter is shown as `no_longer_reported` (with its last quarter). There is no `status` field: it is derived.
+
+jurisdiction: bnm
+banks:
+  - id: maib
+    lei: "BNMMD000000000000001"
+    name_in_file: "BC „MOLDOVA - AGROINDBANK” S.A."
+    per_bank_file: agroimbank.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: comertbank
+    lei: "BNMMD000000000000002"
+    name_in_file: "B.C. „COMERTBANK” S.A."
+    per_bank_file: comert_bank.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: eurocreditbank
+    lei: "BNMMD000000000000003"
+    name_in_file: "BC „EuroCreditBank” S.A."
+    per_bank_file: euro_credit_bank.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: energbank
+    lei: "BNMMD000000000000004"
+    name_in_file: "B.C. „ENERGBANK” S.A."
+    per_bank_file: energ_bank.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: eximbank
+    lei: "BNMMD000000000000005"
+    name_in_file: "B.C. „EXIMBANK” S.A."
+    per_bank_file: exim_bank.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: fincombank
+    lei: "BNMMD000000000000006"
+    name_in_file: "„FinComBank” S.A."
+    per_bank_file: fin_com_bank.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: otp
+    lei: "BNMMD000000000000007"
+    name_in_file: "OTP Bank S.A."
+    per_bank_file: otp.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: moldindconbank
+    lei: "BNMMD000000000000008"
+    name_in_file: "BC „Moldindconbank” S.A."
+    per_bank_file: moldicombank.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: procredit
+    lei: "BNMMD000000000000009"
+    name_in_file: "B.C. „ProCredit Bank” S.A."
+    per_bank_file: pro_credit_bank.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: victoriabank
+    lei: "BNMMD000000000000010"
+    name_in_file: "B.C. „VICTORIABANK” S.A."
+    per_bank_file: victoria.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2025Q4
+    historical_names: []
+  - id: bcr
+    lei: "BNMMD000000000000011"
+    name_in_file: "BCR Chisinau S.A."
+    per_bank_file: bcr_chisinau.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2024Q4
+    historical_names: []
+  - id: banca_economii
+    lei: "BNMMD000000000000012"
+    name_in_file: "Banca de Economii S.A."
+    per_bank_file: banca_economii.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2015Q3
+    licence_withdrawal:
+      year: 2015
+      note: "licence withdrawn in 2015 (2014 fraud)"
+      source: "to verify: BNM decision"
+    historical_names: []
+  - id: banca_sociala
+    lei: "BNMMD000000000000013"
+    name_in_file: "BC „BANCA SOCIALA” S.A."
+    per_bank_file: banca_sociala.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2015Q3
+    licence_withdrawal:
+      year: 2015
+      note: "licence withdrawn in 2015 (2014 fraud)"
+      source: "to verify: BNM decision"
+    historical_names: []
+  - id: unibank
+    lei: "BNMMD000000000000014"
+    name_in_file: "B.C. „UNIBANK” S.A."
+    per_bank_file: uni_bank.xlsx
+    first_quarter: 2015Q1
+    last_quarter: 2015Q3
+    licence_withdrawal:
+      year: 2015
+      note: "licence withdrawn in 2015 (2014 fraud)"
+      source: "to verify: BNM decision"
+    historical_names: []
+
+# The sector total is a benchmark, never a bank: excluded from the bank rows of the panel and of every cross-section.
+benchmark:
+  name_in_file: "total pe sectorul bancar"
+  role: sector_total

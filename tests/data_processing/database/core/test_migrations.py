@@ -8,14 +8,14 @@ from psycopg2 import sql
 @pytest.fixture()
 def schema(db):
     name = "mig_test"
-    db.cur.execute(sql.SQL("DROP SCHEMA IF EXISTS {} CASCADE").format(sql.Identifier(name)))
-    db.cur.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(name)))
+    db.admin.execute(sql.SQL("DROP SCHEMA IF EXISTS {} CASCADE").format(sql.Identifier(name)))
+    db.admin.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(name)))
     yield name
-    db.cur.execute(sql.SQL("DROP SCHEMA IF EXISTS {} CASCADE").format(sql.Identifier(name)))
+    db.admin.execute(sql.SQL("DROP SCHEMA IF EXISTS {} CASCADE").format(sql.Identifier(name)))
 
 
 def query(schema, text, params=()):
-    conn = connect(schema)
+    conn = connect(schema, owner=True)       # the migrated schema belongs to the owner role
     try:
         with conn, conn.cursor() as cur:
             cur.execute(text, params)
@@ -42,6 +42,7 @@ def test_a_new_database_gets_every_migration_once(schema):
         "core/014_ml_top10pct_threshold",
         "core/015_bank_metadata_edition",
         "core/016_auth",
+        "core/017_audit_log_no_truncate",
     ]
     assert migrate(schema) == expected
     assert migrate(schema) == []                                                              # idempotent
@@ -58,7 +59,7 @@ def test_modules_may_define_their_own_job_kinds_after_migration(schema):
 
 
 def test_a_database_created_before_migrations_existed_is_adopted_not_recreated(schema):
-    conn = connect(schema)
+    conn = connect(schema, owner=True)       # the migrated schema belongs to the owner role
     with conn, conn.cursor() as cur:
         cur.execute((CORE_DIR / "001_baseline.sql").read_text(encoding="utf-8"))                      # as the old init_db did
         cur.execute("INSERT INTO import_batch(status) VALUES ('uploaded')")
@@ -79,12 +80,13 @@ def test_a_database_created_before_migrations_existed_is_adopted_not_recreated(s
         "core/014_ml_top10pct_threshold",
         "core/015_bank_metadata_edition",
         "core/016_auth",
+        "core/017_audit_log_no_truncate",
     ]  # 001 is recorded, not run again
     assert query(schema, "SELECT count(*) FROM import_batch") == [(1,)]                               # data kept
 
 
 def test_old_job_states_are_converted(schema):
-    conn = connect(schema)
+    conn = connect(schema, owner=True)       # the migrated schema belongs to the owner role
     with conn, conn.cursor() as cur:
         cur.execute((CORE_DIR / "001_baseline.sql").read_text(encoding="utf-8"))
         cur.execute("ALTER TABLE job DROP CONSTRAINT job_status_check")                               # a database made with the earlier job states
@@ -116,7 +118,7 @@ def test_a_failing_migration_leaves_nothing_half_applied(schema, tmp_path):
 
 def test_fact_unique_migration_rejects_duplicate_groups(schema):
     migrate(schema)
-    conn = connect(schema)
+    conn = connect(schema, owner=True)       # the migrated schema belongs to the owner role
     with conn, conn.cursor() as cur:
         cur.execute("DELETE FROM schema_migrations WHERE version = 'core/004_fact_unique'")
         cur.execute("DROP INDEX fact_oth_unique")

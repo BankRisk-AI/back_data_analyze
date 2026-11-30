@@ -4,7 +4,9 @@ from .settings import (
     get_database_url,
     get_enable_docs,
     get_environment,
+    get_jurisdiction,
     get_max_upload_bytes,
+    get_migration_database_url,
     get_schema,
     get_storage_dir,
     get_ui_dir,
@@ -12,6 +14,8 @@ from .settings import (
 )
 
 __all__ = [
+    "get_migration_database_url",
+    "get_jurisdiction",
     "docs_open",
     "get_enable_docs",
     "get_environment",

@@ -1,0 +1,11 @@
+edition: 'BNM'
+source: BNM DRSB1 export (config/bnm/sources.yaml); only the dimension the panel builder reads for NPL
+status: decoded
+dimensions:
+  Perf_status:
+    '0':
+      label: No breakdown by Perf_status
+      normalised_key: null
+    '2':
+      label: Non Performing
+      normalised_key: null

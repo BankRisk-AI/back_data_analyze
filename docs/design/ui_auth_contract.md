@@ -44,6 +44,7 @@ Every POST, PUT, PATCH and DELETE (including `/api/auth/refresh` and `/api/auth/
 | 409 | `last-admin` | the last active admin cannot be demoted or disabled | show the message |
 | 422 | `weak-password`, `invalid-parameter` | input refused | show `detail` |
 | 409 | `user-exists` | username taken | show the message |
+| 503 | `bnm-unavailable` | the BNM database (`BNM_DATABASE_URL`) or the recorded H4 run files are not available; only `/api/bnm/*` answers this, the rest of the API is unaffected | show "Moldovan banks view not available"; do not retry automatically |
 
 If a refresh itself returns 401, the session is over: go to the login page. A rotated refresh token must never be sent twice (reuse revokes the whole session: `token-revoked`).
 
@@ -53,9 +54,24 @@ The role comes from `GET /api/auth/me` (and login/refresh). Hiding is only a con
 
 | area | user | admin |
 |---|---|---|
-| dashboards, banks, panel, alerts, indicator series, model results, experiments, datasets, predictions, explanations, exports, jobs, imports (read), compare models | yes | yes |
+| dashboards, banks, panel, alerts, indicator series, **Moldovan banks (`/api/bnm/*`, read-only)**, model results, experiments, datasets, predictions, explanations, exports, jobs, imports (read), compare models | yes | yes |
 | upload an import, load, validation, drop staging (`POST /api/imports`, `.../load`, `.../validation`, `DELETE .../staging?confirm=<id>`) | hide | show |
 | ML: create dataset, start training (`POST /api/ml/datasets`, `/api/ml/experiments`), cancel, promote champion, archive (`?confirm=<id>`), delete model (body `{"model_name"}`) | hide | show |
 | admin page: users (`GET/POST /api/admin/users`, `PATCH /api/admin/users/{id}` with `role` / `is_active`, `POST /api/admin/users/{id}/password` with `new_password`), audit (`GET /api/admin/audit?limit=&offset=`) | hide | show |
 
 Password policy shown on forms: at least 12 characters, at most 128, not equal to the username, not a common password. Usernames: 3-64 characters from `A-Z a-z 0-9 _ . @ -`.
+
+## Moldovan banks (BNM) routes (read-only, any logged-in user)
+
+All `GET`, all need a login (no admin-only route), all answer 503 `bnm-unavailable` when the BNM database is not configured. Periods are quarters `YYYYQn` (e.g. `2015Q1`); ratios are fractions (0.2364 = 23.64%). Every success body carries `run` (which run it shows: `kind` `h4_record` = the frozen thesis result, or `current` = an operational run, with `label`, `directory`, `run_date`, `source_sha256`; show the label whenever kind is `current`, so a current figure is never taken for the thesis record), `source` (BNM DRSB1: report, url, export settings, download date, file, sha256, baseline commit of the H4 run) and `notes` (definitional notes: BNM NPL per Regulation 231/2011 not the EBA NPE definition; ROE not available; CET1 = Tier 1 in the old regime; statuses are the recorded H4 run, not recomputed). Show the notes next to any BNM figure.
+
+| call | answer |
+|---|---|
+| `GET /api/bnm/banks` | `banks`: 14 banks `{id, name, status: active\|failed\|no_longer_reported, first_quarter, last_quarter, last_reported_quarter, licence_withdrawal, historical_names}`: `failed` only where a licence withdrawal is recorded with a source (`licence_withdrawal` `{year, note, source}`; today Banca de Economii, Banca Sociala and Unibank, "licence withdrawn in 2015 (2014 fraud)", source "to verify: BNM decision" - show the "to verify"); `no_longer_reported` for any other bank whose series ends before the last quarter (BCR Chisinau, `last_reported_quarter` 2024Q4; do not call it failed or closed); `benchmark`: the sector total `{name, role}` (not a bank, never in a bank list) |
+| `GET /api/bnm/status?profile=legal\|npl_eba&period=2018Q3` | `profile` `{key, label, regulatory, name}`, `period`, `regime` (`old` up to 2018Q2, `basel3` after), `counts`, `banks`: `{id, name, status: green\|amber\|red, reason, r0_alert, r1_alert, triggered_rules}`; default profile `legal`, default period the latest; 404 for a quarter without data, 422 for a bad profile or period |
+| `GET /api/bnm/banks/{id}/series` | per quarter `indicators` (`total_capital_ratio`, `tier1_ratio`, `cet1_ratio`, `npl_ratio`, `leverage_ratio` where present, `lcr` and `lcr_definition` where present) and `status` for both profiles (`legal`, `npl_eba`) |
+| `GET /api/bnm/banks/{id}/quarters/{period}` | `indicators`, `profiles.legal` and `profiles.npl_eba` (`status`, `reason`, `rules`: `{rule_id, family, severity, value, threshold, threshold_source, threshold_status}`), and `descriptive_checks` (LCR, large exposure, top ten, affiliated parties: `{group, indicator, source_row, value, limit, limit_kind, threshold_text, breach, counted, note, limit_source}`) |
+
+Profile labels the UI must show next to the status: `legal` = "BNM regulatory"; `npl_eba` = "sensitivity: EBA NPL thresholds, non-regulatory" (never present it as BNM regulation). The descriptive checks are outside the rule engine and do not change the status; a check with `counted: false` is an older definition superseded in 2019Q2.
+
+The API reads the run folder `BNM_RUN_DIR` (default `data/bnm/current/`; when that folder has no `summary.json` it falls back to the frozen `data/bnm/H4_run/`, the thesis record, tag `h4-result`). Operational runs: `python -m scripts.bnm.run_h4 --storage <dir> --out data/bnm/current` (and again with `--variant _npl_eba`); the tool refuses to write into `H4_run/`.

@@ -1,0 +1,53 @@
+"""GET /api/bnm: the Moldovan banks (BNM DRSB1) from the recorded H4 run and the read-only eba_bnm panel."""
+from __future__ import annotations
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Path, Query
+
+from app.core.api import problem_responses
+from app.modules.bnm_view.application.service import BnmView, build_view
+from app.modules.bnm_view.domain.model import PERIOD_PATTERN
+from app.modules.bnm_view.presentation.schemas import (
+    BanksResponse,
+    QuarterResponse,
+    SeriesResponse,
+    StatusResponse,
+)
+
+TAG = "bnm"
+Period = Annotated[str, Path(pattern=PERIOD_PATTERN, description="Quarter, e.g. 2015Q1")]
+
+
+def get_view() -> BnmView:
+    """Dependency: BnmUnavailable (503 bnm-unavailable) when BNM_DATABASE_URL is not set. Tests override it."""
+    return build_view()
+
+
+def build_router(guard: list | None = None) -> APIRouter:
+    """`guard`: the authentication dependencies of the application (every route needs a logged-in user)."""
+    router = APIRouter(prefix="/api/bnm", tags=[TAG], dependencies=guard or [])
+
+    @router.get("/banks", response_model=BanksResponse, operation_id="list_bnm_banks", summary="List the BNM banks and the sector benchmark",
+                responses=problem_responses(503))
+    def list_banks(view: BnmView = Depends(get_view)):
+        return view.banks()
+
+    @router.get("/status", response_model=StatusResponse, operation_id="get_bnm_status", summary="Status of every bank in a quarter",
+                responses=problem_responses(404, 422, 503))
+    def get_status(profile: Annotated[str, Query(description="legal (BNM regulatory) or npl_eba (sensitivity, non-regulatory)")] = "legal",
+                   period: Annotated[str | None, Query(pattern=PERIOD_PATTERN, description="Quarter YYYYQn; default: the latest quarter")] = None,
+                   view: BnmView = Depends(get_view)):
+        return view.status(profile, period)
+
+    @router.get("/banks/{bank_id}/series", response_model=SeriesResponse, operation_id="get_bnm_bank_series",
+                summary="Indicators and status per quarter of one bank", responses=problem_responses(404, 503))
+    def get_series(bank_id: str, view: BnmView = Depends(get_view)):
+        return view.series(bank_id)
+
+    @router.get("/banks/{bank_id}/quarters/{period}", response_model=QuarterResponse, operation_id="get_bnm_bank_quarter",
+                summary="Rules and descriptive checks behind one bank-quarter", responses=problem_responses(404, 422, 503))
+    def get_quarter(bank_id: str, period: Period, view: BnmView = Depends(get_view)):
+        return view.quarter(bank_id, period)
+
+    return router

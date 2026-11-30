@@ -1,6 +1,6 @@
 """AUDIT-ML: CV fold audit (purging, groups) and SHAP completion for the selected model (T-7 revised design, post-hoc).
 
-Read-only for the model file. Writes results.json (audit_cv, shap_stability) and the SHAP figures in data/ml/T7_final.
+Read-only for the model file. Writes results.json (audit_cv, shap_stability) and the SHAP figures in --out (default data/ml/current/T7; data/ml/T7_final is frozen and refused).
 """
 from __future__ import annotations
 
@@ -41,8 +41,10 @@ def tree_values(model, X):
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--scratch", required=True)
-    ap.add_argument("--out", default="data/ml/T7_final")
+    ap.add_argument("--out", default="data/ml/current/T7")
     args = ap.parse_args(argv)
+    from app.core.protected import assert_writable
+    assert_writable(args.out)                        # data/ml/T7_final is frozen
     scratch, out = Path(args.scratch), Path(args.out)
     results = json.loads((out / "results.json").read_text())
     selected = results["selected_model"]

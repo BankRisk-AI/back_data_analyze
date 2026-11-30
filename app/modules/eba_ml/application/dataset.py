@@ -76,6 +76,8 @@ def save_dataset(dataset: dict[str, Any], out_dir: str | Path = "data/ml") -> Pa
 
     Does not save labels; labels are managed externally (T-2).
     """
+    from app.core.protected import assert_writable
+    assert_writable(out_dir)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out / f"dataset_{dataset['grid']}.npz", X=dataset["X"])

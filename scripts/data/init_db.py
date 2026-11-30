@@ -13,7 +13,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Create or upgrade the database tables")
     p.add_argument("--target", choices=("test", "prod"), required=True)
     a = p.parse_args(argv)
-    target, _ = select_target(a.target)
+    target, _ = select_target(a.target, owner=True)          # DDL / TRUNCATE: the owner role
     init_all_modules()
     print(target_summary(target, "database-ready"))
     return 0

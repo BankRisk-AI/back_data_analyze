@@ -1,0 +1,6 @@
+# Allowlist used by the database tests (EBA_EDITIONS_FILE): the real editions plus the fixture labels of the tests.
+jurisdictions:
+  eu:
+    editions: ["2015", "2016", "2017", "2018", "2019", "2020", "2020S", "2020A", "2021", "2022", "2023", "2024", "2025", "T1", "T2", "T3", "T9", "fixture", "x"]
+  bnm:
+    editions: ["BNM"]

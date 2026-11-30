@@ -64,6 +64,8 @@ def train(
     dataset: inject a pre-built dataset dict (skips build_dataset; for testing).
     fold_diagnostic: optional per-fold thesis hook, stored as result["smote_metrics"].
     """
+    from app.core.protected import assert_writable
+    assert_writable(out_dir)
     cfg = load_ml_config()
     if label is None:
         label = cfg.get("label", "E2_or_E3")

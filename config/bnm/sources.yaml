@@ -1,0 +1,25 @@
+# Tracked manifest of the read-only source files (bnm_data/ is gitignored and never edited).
+# The converter and the run refuse to start when the sha256 of the primary file differs.
+source:
+  report: "DRSB1 - Informatie privind activitatea economico-financiara a bancilor din RM"
+  authority: "Banca Nationala a Moldovei"
+  url: "https://bnm.md/bdi/pages/reports/drsb/DRSB1.xhtml"
+  export: {presentation: "in dinamica", frequency: quarterly, period: "2015-2025", format: XLSX}
+  download_date: "2026-11-30"
+  deviation: "replaces the PDF disclosures under BNM Regulation 158/2020 named in chapter 3 (structured, every bank, same authority)"
+files:
+  - {path: "bnm_data/drsb1_all_banks_2015Q1_2025Q4.xlsx", role: primary, sha256: "b7389763880a985774ebb2ac5a22dc58701abcd84916ab8598482b917d95aacb"}
+  - {path: "bnm_data/per_bank/agroimbank.xlsx", role: re_verification_only, sha256: "3127ba9a0cafff84b0b64159e830d642f55fa254619d704aa7f016577f3edaf4"}
+  - {path: "bnm_data/per_bank/banca_economii.xlsx", role: re_verification_only, sha256: "d4594ed3e81cb71180135f182ed28f70aafe937e26030d6a5182f0853a94522c"}
+  - {path: "bnm_data/per_bank/banca_sociala.xlsx", role: re_verification_only, sha256: "a385674df99df3d0a9bef13b6ff6c358cf66bc1a61306db89cf2923938b3c1e7"}
+  - {path: "bnm_data/per_bank/bcr_chisinau.xlsx", role: re_verification_only, sha256: "562be9c6a64ecf54e7d4aa260bd3c9d478c80a62c440955a81a538d00814bdf3"}
+  - {path: "bnm_data/per_bank/comert_bank.xlsx", role: re_verification_only, sha256: "745948ae847665eb5cbcfbaf5337ab126f42213e1f400eefb19f4dd9e977e890"}
+  - {path: "bnm_data/per_bank/energ_bank.xlsx", role: re_verification_only, sha256: "416d85824d7ce4bb23fc5217a2b9903d5d6a8b9717a5841d54d0cc03502d53f5"}
+  - {path: "bnm_data/per_bank/euro_credit_bank.xlsx", role: re_verification_only, sha256: "a11d479e7622fbd0ac1f3f84fe3977ce3dba00f77e855abaff5e79ebac5052c3"}
+  - {path: "bnm_data/per_bank/exim_bank.xlsx", role: re_verification_only, sha256: "48254673436177480cf39f45bb78012506c84f5e26060bdc43176faee293f0fb"}
+  - {path: "bnm_data/per_bank/fin_com_bank.xlsx", role: re_verification_only, sha256: "69b62c7e9eeffcf5c821dc31a3aa6c1abf84b6ea5057eaa5c1ab9e6bcb84042f"}
+  - {path: "bnm_data/per_bank/moldicombank.xlsx", role: re_verification_only, sha256: "fb4c00cc09f75990fa8283da7bc5f597b90e3c6b63a11ba4f27d441bd317fbc3"}
+  - {path: "bnm_data/per_bank/otp.xlsx", role: re_verification_only, sha256: "0096f7c70f7ee078ee9c0804524214bb6b867c294cbaaf1665e85cfadb9173ec"}
+  - {path: "bnm_data/per_bank/pro_credit_bank.xlsx", role: re_verification_only, sha256: "b0edda4b2251b9da227458deca07bd4e79251429d555c2066e890d15e2541306"}
+  - {path: "bnm_data/per_bank/uni_bank.xlsx", role: re_verification_only, sha256: "f6469bd93ed7da165c5df2ae478e12c5361297da18bbf4948432a8c45b3c99d6"}
+  - {path: "bnm_data/per_bank/victoria.xlsx", role: re_verification_only, sha256: "7933859cc95f3708921f37cc3ee7769fc1d1f12b241a9c59181a0abe9741eb07"}

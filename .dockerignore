@@ -1,0 +1,33 @@
+# Nothing of the working tree goes into the image except what the Dockerfile copies explicitly (app/, config/, some scripts, requirements.txt).
+# This file keeps the build context small and keeps data and secrets out of it.
+.git
+.github
+.venv
+.idea
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+
+# secrets and settings
+.env
+.env.*
+!.env.example
+
+# data: raw sources, prepared editions, BNM exports and runs, ML runs, uploads, dumps, logs
+data/
+bnm_data/
+eba_data/
+eba_prepared/
+prod/
+backups/
+storage/
+storage_test/
+logs/
+*.dump
+*.sql.gz
+
+# documentation and audit outputs, tests, local tooling
+docs/
+tests/
+inventory.json

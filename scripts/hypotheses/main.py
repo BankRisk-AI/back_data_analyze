@@ -28,7 +28,9 @@ def run_hypotheses(run_dir: str | Path, out_dir: str | Path | None = None,
     """Evaluate H1a-H5 for a training run and write the report (default: into the run dir)."""
     logger = get_logger()
     logger.info("hypotheses run=%s quick=%s", run_dir, quick)
+    from app.core.protected import assert_writable
     out = Path(out_dir) if out_dir else Path(run_dir)
+    assert_writable(out)                                  # the default (the run directory) is refused for the frozen runs: pass --out
     conn = connect(get_schema())
     try:
         ctx = load_run(run_dir, conn, load_settings(quick))

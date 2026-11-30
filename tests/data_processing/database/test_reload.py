@@ -95,7 +95,7 @@ def test_facts_after_a_reload_equal_a_fresh_import_of_the_same_files(db):
     _load(db, paths)
     _reload(db, paths)
     reloaded = _active_facts(db)
-    db.cur.execute("TRUNCATE fact_oth, fact_cre, fact_mrk, fact_sov, dataset_version, import_batch, source_file, "
+    db.admin.execute("TRUNCATE fact_oth, fact_cre, fact_mrk, fact_sov, dataset_version, import_batch, source_file, "
                    "decision_log, job, bank, indicator, indicator_code_map CASCADE")
     _load(db, paths)
     assert _active_facts(db) == reloaded and len(reloaded["fact_oth"]) == 3 and len(reloaded["fact_cre"]) == 2

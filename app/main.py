@@ -8,12 +8,14 @@ from app.core.api import create_base_app, mount_ui
 from app.core.api.system import build_system_router, call_with_options
 from app.core.config import (
     get_cors_origins,
+    get_environment,
     get_max_upload_bytes,
     get_schema,
     get_storage_dir,
     get_ui_dir,
     get_user_id,
 )
+from app.core.database.role_check import enforce_least_privilege
 from app.core.hooks import register_module_hooks
 from app.core.logging import get_logger
 from app.core.module import ModuleSpec
@@ -48,6 +50,7 @@ def create_app(modules: list[ModuleSpec] | None = None, schema: str | None = Non
             with conn, conn.cursor() as cur:
                 cur.execute("SELECT current_database()")
                 logger.info("API started database=%s schema=%s", cur.fetchone()[0], schema)
+            enforce_least_privilege(conn, get_environment())          # SEC-01: refuses a superuser/owner role in production
         finally:
             conn.close()
     app.router.add_event_handler("startup", log_database)

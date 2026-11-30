@@ -93,7 +93,7 @@ def seed_panel(cur) -> int:
     return import_id
 
 
-def clear_panel(cur) -> None:
-    """Delete what seed_panel inserted."""
-    cur.execute("TRUNCATE import_batch CASCADE")
+def clear_panel(cur, admin=None) -> None:
+    """Delete what seed_panel inserted (TRUNCATE needs the owner cursor `admin` of the database tests)."""
+    (admin or cur).execute("TRUNCATE import_batch CASCADE")
     cur.execute("DELETE FROM bank WHERE lei LIKE 'SYNTHETICBANK%'")

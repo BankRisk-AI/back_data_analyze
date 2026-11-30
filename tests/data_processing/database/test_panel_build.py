@@ -76,8 +76,8 @@ def test_build_panel_end_to_end(db, tmp_path):
         assert "specialist_institution" not in rows[("normal", date(2020, 6, 30))][3].get("cet1_ratio", [])
         assert build_panel(db.conn, dimensions, config, run_hooks=False) == 4       # rebuild replaces, does not duplicate
     finally:
-        db.cur.execute("TRUNCATE panel_row")
-        db.cur.execute("TRUNCATE import_batch CASCADE")
+        db.admin.execute("TRUNCATE panel_row")
+        db.admin.execute("TRUNCATE import_batch CASCADE")
         db.cur.execute("DELETE FROM bank WHERE lei LIKE 'SYNTHETICPANEL%'")
 
 
@@ -109,9 +109,9 @@ def _setup_hook_environment(db, tmp_path, monkeypatch):
 
 
 def _cleanup(db):
-    db.cur.execute("TRUNCATE ml_prediction, ml_model, ml_experiment, ml_dataset CASCADE")
-    db.cur.execute("TRUNCATE panel_row")
-    db.cur.execute("TRUNCATE import_batch CASCADE")
+    db.admin.execute("TRUNCATE ml_prediction, ml_model, ml_experiment, ml_dataset CASCADE")
+    db.admin.execute("TRUNCATE panel_row")
+    db.admin.execute("TRUNCATE import_batch CASCADE")
     db.cur.execute("DELETE FROM bank WHERE lei LIKE 'SYNTHETICPANEL%'")
 
 

@@ -33,7 +33,7 @@ def discover(modules: dict[str, Path] | None = None) -> list[Migration]:
 def migrate(schema: str = "public", modules: dict[str, Path] | None = None) -> list[str]:
     """Applies the pending migrations (each in its own transaction step) and returns their versions."""
     logger.info("migration started schema=%s", schema)
-    conn = connect(schema)
+    conn = connect(schema, owner=True)          # DDL: the owner role (MIGRATION_DATABASE_URL)
     applied_now: list[str] = []
     try:
         with conn, conn.cursor() as cur:
