@@ -4,6 +4,9 @@
 Stage R-1 complete (2026-11-25): structural refactor. `app/` = API, worker, services, domain; all terminal commands in `scripts/` (see `scripts/README.md`); thesis hypotheses in `scripts/hypotheses/` (`python -m scripts.hypotheses.main --run <dir> [--quick]`). `python -m app` only has `serve` and `worker`. Behaviour unchanged: golden (a) hypotheses on T3_primary identical; golden (b) retrain in `data/ml/R1_golden` is verified with `python -m scripts.ml.compare_runs data/ml/T3_primary data/ml/R1_golden` (log: R1 background run).
 Previous: T-4c (test suite cannot touch prod; DATABASE_URL locked to eba_test). 110 unit tests pass.
 
+## BE-BNM-2 (2026-12-01)
+`/api/bnm/banks/{id}/series` points carry `minima_profile` + `minima` (levels read from `config/profiles/bnm_v1_*` via `regulatory_levels()`, never hard-coded); `/api/bnm/banks` `licence_withdrawal.date` (ISO) read from an optional `date` in `config/bnm/banks.yaml` (**the file has only `year` today: date is null until the owner adds a sourced date**); `GET /api/bnm/periods`. Tests in `tests/unit/test_bnm_view.py`, `tests/data_processing/database/test_bnm_view_api.py`.
+
 ## BE-ML-BANK (2026-12-01)
 Read-only `GET /api/ml/banks/{bank_id}/scores?period=YYYY-MM` and `/history?model_id=` (code `eba_ml/application/bank_scores.py`, schemas `presentation/bank_schemas.py`, contract in `docs/design/ui_auth_contract.md`, OpenAPI regenerated). Models = champion + evaluation models; rank by `rank()` over the default mode's probability per period; `no_score_reason` codes specialist_institution / not_a_scoring_period / missing_features / no_panel_row. Period matched by calendar month (stored period_end may not be month-end in synthetic data). Tests `tests/data_processing/database/test_ml_bank_scores.py`.
 

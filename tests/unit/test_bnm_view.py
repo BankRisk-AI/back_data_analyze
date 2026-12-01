@@ -21,7 +21,8 @@ def test_banks_lists_the_registry_and_the_benchmark_apart(view):
     assert [b["id"] for b in body["banks"]] == ["bank_a", "failed", "gone"]
     assert {b["id"]: b["status"] for b in body["banks"]} == {"bank_a": "active", "failed": "failed", "gone": "no_longer_reported"}
     by = {b["id"]: b for b in body["banks"]}
-    assert by["failed"]["licence_withdrawal"] == {"year": 2015, "note": "licence withdrawn in 2015 (2014 fraud)", "source": "to verify: BNM decision"}
+    assert by["failed"]["licence_withdrawal"] == {"year": 2015, "date": "2015-10-16", "note": "licence withdrawn in 2015 (2014 fraud)",
+                                                "source": "to verify: BNM decision"}
     assert by["gone"]["licence_withdrawal"] is None and by["gone"]["last_reported_quarter"] == "2016Q4"
     assert by["bank_a"]["last_reported_quarter"] is None and "ceased" not in str(body["banks"])
     assert body["benchmark"]["role"] == "sector_total" and "total pe sectorul bancar" not in [b["name"] for b in body["banks"]]
@@ -127,7 +128,7 @@ def test_the_module_contains_no_write_statement():
         assert not pattern.search(path.read_text(encoding="utf-8")), path
 
 
-@pytest.mark.parametrize("path", ["/api/bnm/banks", "/api/bnm/status", "/api/bnm/banks/maib/series", "/api/bnm/banks/maib/quarters/2015Q1"])
+@pytest.mark.parametrize("path", ["/api/bnm/banks", "/api/bnm/periods", "/api/bnm/status", "/api/bnm/banks/maib/series", "/api/bnm/banks/maib/quarters/2015Q1"])
 def test_every_bnm_route_requires_login(path):
     from app.main import create_app
     response = TestClient(create_app(schema="public"), raise_server_exceptions=False).get(path)
@@ -191,3 +192,63 @@ def test_operational_runs_cannot_write_into_the_frozen_record():
         with _pytest.raises(SystemExit, match="frozen thesis artefact"):
             run_h4.main(["--storage", "/tmp/none", "--out", target])
     assert run_h4.DEFAULT_OUT == "data/bnm/current"
+
+
+def test_series_carries_the_minima_of_each_quarters_profile_with_their_source(view):
+    old, new = view.series("bank_a")["series"]
+    assert (old["period"], old["minima_profile"]) == ("2018Q2", "bnm_old v1") and (new["period"], new["minima_profile"]) == ("2018Q3", "bnm_basel3 v1")
+    assert [(m["indicator"], m["kind"], m["level"]) for m in old["minima"]] == [("total_capital_ratio", "minimum", 0.16)]
+    assert "(>= 16%)" in old["minima"][0]["source"] and old["minima"][0]["status"] == "verified"
+    got = {m["rule_id"]: m for m in new["minima"]}
+    assert {k: (m["indicator"], m["level"]) for k, m in got.items()} == {
+        "cet1_regulatory_min": ("cet1_ratio", 0.055), "tier1_regulatory_min": ("tier1_ratio", 0.075),
+        "total_capital_regulatory_min": ("total_capital_ratio", 0.10), "cet1_conservation_buffer_band": ("cet1_ratio", 0.08)}
+    band = got["cet1_conservation_buffer_band"]
+    assert band["kind"] == "buffer_band" and band["band_from"] == 0.055 and "Reg. 110/2018 par. 9" in band["source"]
+    assert "Reg. 109/2018 par. 130 item 3)" in got["total_capital_regulatory_min"]["source"] and all(m["band_from"] is None for m in old["minima"])
+    assert "composite_alert" not in got and view.series("failed")["series"][0]["minima"][0]["level"] == 0.16
+
+
+def test_minima_are_read_from_the_profile_files_not_hard_coded(tmp_path):
+    root = build_run(tmp_path)
+    profile = root / "config/profiles/bnm_v1_old.yaml"
+    profile.write_text(profile.read_text(encoding="utf-8").replace("threshold: 0.16", "threshold: 0.123"), encoding="utf-8")
+    assert BnmView(H4Files(root), FakePanel()).series("bank_a")["series"][0]["minima"][0]["level"] == 0.123
+
+
+def test_licence_withdrawal_date_is_the_config_date_or_null_and_must_match_the_year(tmp_path):
+    import yaml
+    root = build_run(tmp_path)
+    registry = root / "config/bnm/banks.yaml"
+    data = yaml.safe_load(registry.read_text(encoding="utf-8"))
+    withdrawal = data["banks"][1]["licence_withdrawal"]
+
+    def failed(view_root):
+        return next(b for b in BnmView(H4Files(view_root), FakePanel()).banks()["banks"] if b["id"] == "failed")["licence_withdrawal"]
+    assert failed(root)["date"] == "2015-10-16" and failed(root)["year"] == 2015            # yaml parses the date; the API says it in full ISO
+    del withdrawal["date"]
+    registry.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    assert failed(root)["date"] is None and failed(root)["year"] == 2015                      # year only: no date is invented
+    withdrawal["date"] = "2014-10-16"
+    registry.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(BnmUnavailable):
+        failed(root)
+    withdrawal["date"] = "16/10/2015"
+    registry.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(BnmUnavailable):
+        failed(root)
+
+
+def test_periods_lists_the_quarters_of_the_run_newest_first(view):
+    body = view.periods()
+    assert body["periods"] == [{"period": "2018Q3", "regime": "basel3"}, {"period": "2018Q2", "regime": "old"}, {"period": "2015Q1", "regime": "old"}]
+    assert body["run"]["kind"] == "h4_record" and body["notes"]
+
+
+def test_the_real_run_lists_every_quarter_and_the_real_registry_dates_are_iso_or_null():
+    view = BnmView(H4Files(), FakePanel())
+    periods = [p["period"] for p in view.periods()["periods"]]
+    assert periods == sorted(periods, reverse=True) and len(set(periods)) == len(periods) and periods[0] >= "2025Q1"
+    for b in view.banks()["banks"]:
+        w = b["licence_withdrawal"]
+        assert w is None or w["date"] is None or w["date"].startswith(str(w["year"]))

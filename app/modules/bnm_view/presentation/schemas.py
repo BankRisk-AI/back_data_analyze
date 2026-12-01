@@ -1,9 +1,10 @@
 """Response models of the BNM view."""
 from __future__ import annotations
 
-from typing import Any
+import datetime as dt
+from typing import Any, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Source(BaseModel):
@@ -34,6 +35,7 @@ class Wrapped(BaseModel):
 
 class LicenceWithdrawal(BaseModel):
     year: int
+    date: dt.date | None = None        # full ISO date when config/bnm/banks.yaml records it, else null (year only)
     note: str
     source: str
 
@@ -107,10 +109,23 @@ class StatusCell(BaseModel):
     r1_alert: bool | None = None
 
 
+class RegulatoryLevel(BaseModel):
+    """A regulatory level of the quarter's profile, as the profile file states it (fractions, like `indicators`)."""
+    rule_id: str
+    indicator: str = Field(description="Key of `indicators` the level applies to, e.g. total_capital_ratio")
+    kind: Literal["minimum", "buffer_band"]
+    level: float = Field(description="minimum: the regulatory minimum; buffer_band: the level above which the conservation buffer is met")
+    band_from: float | None = Field(None, description="buffer_band: the minimum of the same indicator (the band runs from there to `level`)")
+    source: str = Field(description="Regulation and paragraph, or the DRSB1 file label, from the profile file")
+    status: str | None = Field(None, description="verified | to_verify, as recorded in the profile file")
+
+
 class SeriesPoint(BaseModel):
     period: str
     regime: str
     indicators: Indicators
+    minima_profile: str = Field(description="Profile of this quarter's regime, e.g. `bnm_basel3 v1`")
+    minima: list[RegulatoryLevel]
     status: dict[str, StatusCell | None]
 
 
@@ -118,6 +133,15 @@ class SeriesResponse(Wrapped):
     bank: BankRef
     profiles: list[ProfileInfo]
     series: list[SeriesPoint]
+
+
+class PeriodInfo(BaseModel):
+    period: str
+    regime: str
+
+
+class PeriodsResponse(Wrapped):
+    periods: list[PeriodInfo]      # newest first
 
 
 class RuleDetail(BaseModel):

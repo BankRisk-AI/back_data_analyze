@@ -2940,6 +2940,26 @@ paths:
               schema: *id001
       security:
       - HTTPBearer: []
+  /api/bnm/periods:
+    get:
+      tags:
+      - bnm
+      summary: Quarters present in the run, newest first
+      operationId: list_bnm_periods
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PeriodsResponse'
+        '503':
+          description: Service unavailable
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
   /api/bnm/status:
     get:
       tags:
@@ -3950,7 +3970,7 @@ components:
           title: Columns
         periods:
           items:
-            $ref: '#/components/schemas/PeriodInfo'
+            $ref: '#/components/schemas/app__modules__eba_processing__presentation__schemas__PeriodInfo'
           type: array
           title: Periods
       type: object
@@ -4973,6 +4993,12 @@ components:
         year:
           type: integer
           title: Year
+        date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Date
         note:
           type: string
           title: Note
@@ -5533,37 +5559,29 @@ components:
       required:
       - new_password
       title: PasswordReset
-    PeriodInfo:
+    PeriodsResponse:
       properties:
-        period:
-          type: string
-          title: Period
-          description: As in the file (YYYYMM)
-          examples:
-          - '202006'
-        year:
-          type: integer
-          title: Year
-        quarter:
-          type: integer
-          title: Quarter
-          description: 0 when the month is invalid
-        banks:
-          type: integer
-          title: Banks
-          description: Distinct banks, aggregate bucket excluded
-        rows:
-          type: integer
-          title: Rows
-          description: Rows, aggregate bucket excluded
+        run:
+          $ref: '#/components/schemas/RunInfo'
+        source:
+          $ref: '#/components/schemas/Source'
+        notes:
+          items:
+            type: string
+          type: array
+          title: Notes
+        periods:
+          items:
+            $ref: '#/components/schemas/app__modules__bnm_view__presentation__schemas__PeriodInfo'
+          type: array
+          title: Periods
       type: object
       required:
-      - period
-      - year
-      - quarter
-      - banks
-      - rows
-      title: PeriodInfo
+      - run
+      - source
+      - notes
+      - periods
+      title: PeriodsResponse
     PredictionRow:
       properties:
         model_id:
@@ -6079,6 +6097,54 @@ components:
       - processing
       - failed_last_24h
       title: QueueState
+    RegulatoryLevel:
+      properties:
+        rule_id:
+          type: string
+          title: Rule Id
+        indicator:
+          type: string
+          title: Indicator
+          description: Key of `indicators` the level applies to, e.g. total_capital_ratio
+        kind:
+          type: string
+          enum:
+          - minimum
+          - buffer_band
+          title: Kind
+        level:
+          type: number
+          title: Level
+          description: 'minimum: the regulatory minimum; buffer_band: the level above
+            which the conservation buffer is met'
+        band_from:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Band From
+          description: 'buffer_band: the minimum of the same indicator (the band runs
+            from there to `level`)'
+        source:
+          type: string
+          title: Source
+          description: Regulation and paragraph, or the DRSB1 file label, from the
+            profile file
+        status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+          description: verified | to_verify, as recorded in the profile file
+      type: object
+      required:
+      - rule_id
+      - indicator
+      - kind
+      - level
+      - source
+      title: RegulatoryLevel
+      description: A regulatory level of the quarter's profile, as the profile file
+        states it (fractions, like `indicators`).
     ReportQuarter:
       properties:
         period:
@@ -6362,6 +6428,15 @@ components:
           title: Regime
         indicators:
           $ref: '#/components/schemas/Indicators'
+        minima_profile:
+          type: string
+          title: Minima Profile
+          description: Profile of this quarter's regime, e.g. `bnm_basel3 v1`
+        minima:
+          items:
+            $ref: '#/components/schemas/RegulatoryLevel'
+          type: array
+          title: Minima
         status:
           additionalProperties:
             anyOf:
@@ -6374,6 +6449,8 @@ components:
       - period
       - regime
       - indicators
+      - minima_profile
+      - minima
       - status
       title: SeriesPoint
     SeriesResponse:
@@ -6793,6 +6870,50 @@ components:
       - lo
       - hi
       title: ValueRange
+    app__modules__bnm_view__presentation__schemas__PeriodInfo:
+      properties:
+        period:
+          type: string
+          title: Period
+        regime:
+          type: string
+          title: Regime
+      type: object
+      required:
+      - period
+      - regime
+      title: PeriodInfo
+    app__modules__eba_processing__presentation__schemas__PeriodInfo:
+      properties:
+        period:
+          type: string
+          title: Period
+          description: As in the file (YYYYMM)
+          examples:
+          - '202006'
+        year:
+          type: integer
+          title: Year
+        quarter:
+          type: integer
+          title: Quarter
+          description: 0 when the month is invalid
+        banks:
+          type: integer
+          title: Banks
+          description: Distinct banks, aggregate bucket excluded
+        rows:
+          type: integer
+          title: Rows
+          description: Rows, aggregate bucket excluded
+      type: object
+      required:
+      - period
+      - year
+      - quarter
+      - banks
+      - rows
+      title: PeriodInfo
   securitySchemes:
     HTTPBearer:
       type: http

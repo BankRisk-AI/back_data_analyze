@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 from typing import Any
 
 from app.core.exceptions import NotFoundError
@@ -9,6 +10,7 @@ from app.modules.bnm_view.domain.model import (
     H4_RECORD,
     NOTES,
     PROFILES,
+    BnmUnavailable,
     bank_status,
     check_period,
     check_profile,
@@ -25,6 +27,39 @@ LCR_INDICATORS = ("lcr_old", "lcr_reg329")
 
 def _number(text: str) -> float | None:
     return float(text) if text not in ("", None) else None
+
+
+def _withdrawal(bank: dict) -> dict:
+    """The recorded licence withdrawal of config/bnm/banks.yaml: year, optional full date (ISO), note, source."""
+    record = bank["licence_withdrawal"]
+    raw = record.get("date")
+    if raw in (None, ""):
+        day = None
+    else:
+        try:
+            day = raw if isinstance(raw, date) else date.fromisoformat(str(raw))
+        except ValueError as exc:
+            raise BnmUnavailable(f"config/bnm/banks.yaml: licence_withdrawal.date of {bank['id']} is not an ISO date: {raw!r}") from exc
+        if day.year != record["year"]:
+            raise BnmUnavailable(f"config/bnm/banks.yaml: licence_withdrawal of {bank['id']}: date {day} does not match year {record['year']}")
+    return {"year": record["year"], "date": day.isoformat() if day else None, "note": record["note"], "source": record["source"]}
+
+
+def regulatory_levels(profile: dict) -> list[dict]:
+    """Minimum levels (rules `below`) and the conservation-buffer band (rules `band`) of a profile file, as the profile states them."""
+    rules = [r for r in profile["rules"] if r.get("type") == "level"]
+    minimum_of = {r["feature"]: float(r["threshold"]) for r in rules if r.get("condition") == "below"}
+    levels = []
+    for rule in rules:
+        if rule.get("condition") == "below":
+            kind, level, band_from = "minimum", float(rule["threshold"]), None
+        elif rule.get("condition") == "band" and "above" in (rule.get("bands") or {}).get("green", {}):
+            kind, level, band_from = "buffer_band", float(rule["bands"]["green"]["above"]), minimum_of.get(rule["feature"])
+        else:
+            continue
+        levels.append({"rule_id": rule["id"], "indicator": rule["feature"], "kind": kind, "level": level, "band_from": band_from,
+                       "source": rule["source"], "status": rule.get("status")})
+    return levels
 
 
 class BnmView:
@@ -94,11 +129,16 @@ class BnmView:
             banks.append({"id": b["id"], "name": b["name_in_file"], "status": status,
                           "first_quarter": str(b["first_quarter"]), "last_quarter": str(b["last_quarter"]),
                           "last_reported_quarter": str(b["last_quarter"]) if status != "active" else None,
-                          "licence_withdrawal": {"year": withdrawal["year"], "note": withdrawal["note"], "source": withdrawal["source"]}
-                          if withdrawal else None,
+                          "licence_withdrawal": _withdrawal(b) if withdrawal else None,
                           "historical_names": list(b.get("historical_names") or [])})
         benchmark = {"name": registry["benchmark"]["name_in_file"], "role": registry["benchmark"]["role"]}
         return self._wrap({"banks": banks, "benchmark": benchmark})
+
+    # ---- /periods -----------------------------------------------------------------------------------------------
+    def periods(self) -> dict:
+        """The quarters present in the run (regulatory profile status table), newest first."""
+        quarters = sorted({r["quarter"] for r in self.files.status_rows("legal")}, reverse=True)
+        return self._wrap({"periods": [{"period": q, "regime": regime_of(q)} for q in quarters]})
 
     # ---- /status ------------------------------------------------------------------------------------------------
     def status(self, profile: str, period: str | None) -> dict:
@@ -146,7 +186,12 @@ class BnmView:
         lcr = self._lcr(bank_id)
         by_profile = {key: {r["quarter"]: r for r in self.files.status_rows(key) if r["bank"] == bank_id} for key in PROFILES}
         periods = sorted(set(panel) | set(by_profile["legal"]))
+        minima: dict[str, tuple[str, list[dict]]] = {}                         # regime -> (profile name, levels): read once per regime
+        for regime in {regime_of(p) for p in periods}:
+            profile = self.files.profile_file("legal", regime)
+            minima[regime] = (f"{profile['profile']} v{profile['version']}", regulatory_levels(profile))
         points = [{"period": p, "regime": regime_of(p), "indicators": self._indicators(panel.get(p), lcr.get(p)),
+                   "minima_profile": minima[regime_of(p)][0], "minima": minima[regime_of(p)][1],
                    "status": {key: self._status_cell(key, by_profile[key].get(p)) for key in PROFILES}} for p in periods]
         return self._wrap({"bank": self._bank_ref(bank),
                            "profiles": [self._profile_info(k) for k in PROFILES], "series": points})

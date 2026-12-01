@@ -10,6 +10,7 @@ from app.modules.bnm_view.application.service import BnmView, build_view
 from app.modules.bnm_view.domain.model import PERIOD_PATTERN
 from app.modules.bnm_view.presentation.schemas import (
     BanksResponse,
+    PeriodsResponse,
     QuarterResponse,
     SeriesResponse,
     StatusResponse,
@@ -32,6 +33,11 @@ def build_router(guard: list | None = None) -> APIRouter:
                 responses=problem_responses(503))
     def list_banks(view: BnmView = Depends(get_view)):
         return view.banks()
+
+    @router.get("/periods", response_model=PeriodsResponse, operation_id="list_bnm_periods", summary="Quarters present in the run, newest first",
+                responses=problem_responses(503))
+    def list_periods(view: BnmView = Depends(get_view)):
+        return view.periods()
 
     @router.get("/status", response_model=StatusResponse, operation_id="get_bnm_status", summary="Status of every bank in a quarter",
                 responses=problem_responses(404, 422, 503))

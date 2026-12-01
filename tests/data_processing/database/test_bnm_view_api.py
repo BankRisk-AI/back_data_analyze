@@ -48,7 +48,12 @@ def test_a_plain_user_reads_every_route(bnm_db, tmp_path, monkeypatch):
     status = http.get("/api/bnm/status").json()
     assert status["period"] == "2018Q3" and status["banks"][0]["status"] == "amber"
     assert http.get("/api/bnm/status", params={"profile": "npl_eba", "period": "2018Q2"}).json()["profile"]["regulatory"] is False
+    assert [b["licence_withdrawal"]["date"] for b in banks["banks"] if b["licence_withdrawal"]] == ["2015-10-16"]
+    periods = http.get("/api/bnm/periods").json()
+    assert [p["period"] for p in periods["periods"]] == ["2018Q3", "2018Q2", "2015Q1"] and periods["run"]["kind"] == "h4_record"
     series = http.get("/api/bnm/banks/bank_a/series").json()
+    assert [(p["period"], p["minima_profile"], [m["level"] for m in p["minima"] if m["kind"] == "minimum"]) for p in series["series"]] == [
+        ("2018Q2", "bnm_old v1", [0.16]), ("2018Q3", "bnm_basel3 v1", [0.055, 0.075, 0.10])]
     assert [p["indicators"]["npl_ratio"] for p in series["series"]] == [0.05, 0.09]
     quarter = http.get("/api/bnm/banks/failed/quarters/2015Q1").json()
     assert quarter["profiles"]["legal"]["status"] == "red" and quarter["indicators"]["total_capital_ratio"] == 0.0266
