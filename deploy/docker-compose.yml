@@ -1,0 +1,172 @@
+# EBA Analyst: the whole platform (thesis Figure 4.3): frontend, api, worker, postgres + the upload volume.
+#   migrate  one-shot init task (exits; api and worker wait for it)
+#   files    optional file browser, profile "tools", off by default
+#
+# Run from the repository root (docs: deploy/README.md):
+#   docker compose --env-file .env.docker -f deploy/docker-compose.yml up -d
+#
+# Secrets come from .env.docker (gitignored, names in .env.docker.example). Nothing secret is in this file or in an image.
+# data/ml, data/bnm and bnm_data are bind-mounted READ-ONLY (never copied into an image); the host databases are never touched.
+name: eba
+
+x-backend-env: &backend-env
+  EBA_ENV: ${EBA_ENV:-production}
+  # local plain http needs false (the browser would drop a Secure cookie); set true behind TLS
+  EBA_COOKIE_SECURE: ${EBA_COOKIE_SECURE:-false}
+  EBA_STORAGE: /data/storage
+  JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is not set (.env.docker)}
+  DATABASE_URL: postgresql://eba_app:${EBA_APP_PASSWORD:?}@postgres:5432/eba
+  BNM_DATABASE_URL: postgresql://eba_bnm_ro:${EBA_BNM_RO_PASSWORD:?}@postgres:5432/eba_bnm
+
+x-backend-mounts: &backend-mounts
+  - type: volume
+    source: eba_storage
+    target: /data/storage
+  - type: bind                       # thesis runs and the registered model bundles (read only)
+    source: ${ML_DIR:-../data/ml}
+    target: /app/data/ml
+    read_only: true
+    bind: {create_host_path: false}
+  - type: bind                       # BNM runs: H4_run (frozen record) and current (operational), read only
+    source: ${BNM_RUN_DIR_HOST:-../data/bnm}
+    target: /app/data/bnm
+    read_only: true
+    bind: {create_host_path: false}
+  - type: bind                       # BNM source files (read only)
+    source: ${BNM_DATA_DIR:-../bnm_data}
+    target: /app/bnm_data
+    read_only: true
+    bind: {create_host_path: false}
+
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
+services:
+  postgres:
+    image: postgres:16.16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is not set (.env.docker)}
+      EBA_OWNER_PASSWORD: ${EBA_OWNER_PASSWORD:?}
+      EBA_APP_PASSWORD: ${EBA_APP_PASSWORD:?}
+      EBA_BNM_RO_PASSWORD: ${EBA_BNM_RO_PASSWORD:?}
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "max_connections=60", "-c", "log_min_duration_statement=2000"]
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"       # host loopback only; the host PostgreSQL keeps 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/initdb:/docker-entrypoint-initdb.d:ro    # creates eba, eba_bnm, eba_archive_t3 and the roles (first start only)
+      - ../scripts/db:/opt/eba/db:ro
+    healthcheck:
+      # -h 127.0.0.1: the temporary server of the init phase listens on the socket only, so this turns healthy after the init scripts
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d eba"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    deploy: {resources: {limits: {memory: 2g}}}
+    logging: *logging
+    networks: [internal]
+
+  migrate:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: eba-backend:local
+    restart: "no"
+    command: ["sh", "/app/scripts/docker/migrate.sh"]
+    environment:
+      EBA_ENV: ${EBA_ENV:-production}
+      JWT_SECRET: ${JWT_SECRET:?}
+      EBA_OWNER_URL: postgresql://eba_owner:${EBA_OWNER_PASSWORD:?}@postgres:5432/eba
+      EBA_BNM_OWNER_URL: postgresql://eba_owner:${EBA_OWNER_PASSWORD:?}@postgres:5432/eba_bnm
+    depends_on:
+      postgres: {condition: service_healthy}
+    logging: *logging
+    networks: [internal]
+
+  api:
+    image: eba-backend:local
+    pull_policy: never
+    restart: unless-stopped
+    environment: *backend-env
+    volumes: *backend-mounts
+    # no published port: the frontend container proxies /api/ to api:8000
+    expose: ["8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    deploy: {resources: {limits: {memory: 2g}}}
+    logging: *logging
+    networks: [internal]                  # the image HEALTHCHECK (GET /api/health) applies
+
+  worker:
+    image: eba-backend:local
+    pull_policy: never
+    restart: unless-stopped
+    command: ["python", "-m", "app", "worker"]
+    environment: *backend-env
+    volumes: *backend-mounts
+    healthcheck: {disable: true}          # no HTTP port
+    depends_on:
+      postgres: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    deploy: {resources: {limits: {memory: 3g}}}
+    logging: *logging
+    networks: [internal]
+
+  frontend:
+    build:
+      context: ${FRONTEND_DIR:-../../eba-ingest-ui}       # the React project (its Dockerfile: typecheck, tests, build, nginx)
+    image: eba-frontend:local
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: api:8000
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      api: {condition: service_healthy}
+    deploy: {resources: {limits: {memory: 256m}}}
+    logging: *logging
+    networks: [internal]
+
+  files:
+    profiles: ["tools"]                    # docker compose --profile tools up -d files
+    image: filebrowser/filebrowser:v2.32.0
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    # a throw-away database in tmpfs, one admin from .env.docker, no write permission; every folder is mounted read-only as well
+    command:
+      - >-
+        /filebrowser config init --database /tmp/filebrowser.db --root /srv --address 0.0.0.0 --port 8080
+        && /filebrowser users add admin "$$FB_ADMIN_PASSWORD" --database /tmp/filebrowser.db --perm.admin=false
+        --perm.create=false --perm.delete=false --perm.modify=false --perm.rename=false --perm.share=false --perm.execute=false
+        && exec /filebrowser --database /tmp/filebrowser.db --root /srv --address 0.0.0.0 --port 8080
+    environment:
+      FB_ADMIN_PASSWORD: ${FILEBROWSER_ADMIN_PASSWORD:?FILEBROWSER_ADMIN_PASSWORD is not set (.env.docker)}
+    read_only: true
+    tmpfs: ["/tmp"]
+    ports:
+      - "127.0.0.1:${FILES_PORT:-8081}:8080"
+    volumes:
+      - {type: volume, source: eba_storage, target: /srv/eba_storage, read_only: true}
+      - {type: bind, source: "${ML_DIR:-../data/ml}", target: /srv/data_ml, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: "${BNM_RUN_DIR_HOST:-../data/bnm}", target: /srv/data_bnm, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: "${BNM_DATA_DIR:-../bnm_data}", target: /srv/bnm_data, read_only: true, bind: {create_host_path: false}}
+    deploy: {resources: {limits: {memory: 256m}}}
+    logging: *logging
+    networks: [internal]
+
+# Fixed names, so the migration script and the backups find them. EBA_VOLUME_PREFIX (default eba) exists for the CI smoke test, which
+# runs as its own project with its own volumes and may delete them: it can never touch the volumes of the real stack.
+networks:
+  internal:
+    name: ${EBA_VOLUME_PREFIX:-eba}_internal
+
+volumes:
+  pgdata:
+    name: ${EBA_VOLUME_PREFIX:-eba}_pgdata
+  eba_storage:
+    name: ${EBA_VOLUME_PREFIX:-eba}_storage

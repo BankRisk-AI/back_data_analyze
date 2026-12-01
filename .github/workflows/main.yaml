@@ -23,3 +23,7 @@ jobs:
   test:
     needs: code_formatter
     uses: ./.github/workflows/test.yaml
+
+  docker_compose:
+    needs: test
+    uses: ./.github/workflows/docker.yaml

@@ -1,5 +1,7 @@
 # Running EBA Analyst in a container (FIX-C, BACKEND-AUDIT-1 ARC-04)
 
+> The whole platform (frontend, api, worker, postgres, file browser) runs with `deploy/docker-compose.yml`: see `deploy/README.md`. This page describes the single backend image.
+
 One image, two commands: the API (`python -m app serve`, the default) and the worker (`python -m app worker`). The image holds the code (`app/`), the
 configuration (`config/`), the operator scripts (`scripts/data`, `scripts/db`, `scripts/bnm`, `scripts/common.py`) and the runtime requirements only.
 Data and secrets are never in the image (`.dockerignore`).
