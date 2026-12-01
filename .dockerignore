@@ -9,7 +9,7 @@
 __pycache__
 *.pyc
 
-# secrets and settings
+# secrets and settings (.env.docker and its example never go into an image)
 .env
 .env.*
 !.env.example
@@ -27,7 +27,11 @@ logs/
 *.dump
 *.sql.gz
 
-# documentation and audit outputs, tests, local tooling
+# deployment files, documentation and audit outputs, tests, local tooling
+deploy/
+scripts/docker/*
+!scripts/docker/migrate.sh
 docs/
+docs/audit/
 tests/
 inventory.json

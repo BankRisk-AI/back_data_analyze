@@ -3,7 +3,7 @@
 #   - the built UI is mounted at /app/ui (EBA_UI_DIR),
 #   - the BNM view reads its run folder from /app/data/bnm (volume), the ML registry/thesis runs use /app/data/ml (volume),
 #   - uploads go to EBA_STORAGE (/data/storage, volume).
-# docs/ops/docker.md has the commands and a compose example.
+# deploy/docker-compose.yml runs the whole platform (deploy/README.md); docs/ops/docker.md has the single-container commands.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -27,13 +27,15 @@ RUN pip install --upgrade pip \
     && pip install -r requirements.txt
 
 # the application, its configuration (config/auth.yaml, panel.yaml, editions.yaml, dimensions, bnm, profiles) and the scripts
-# an operator runs in the container: init_db / import_data / reset_data ..., the BNM scripts and the SQL role scripts
+# an operator runs in the container: init_db / import_data / reset_data ..., the BNM scripts, the SQL role scripts (roles, grants,
+# apply_grants) and the one-shot migration task of the compose stack (scripts/docker/migrate.sh)
 COPY app/ ./app/
 COPY config/ ./config/
 COPY scripts/__init__.py scripts/common.py ./scripts/
 COPY scripts/data/ ./scripts/data/
 COPY scripts/db/ ./scripts/db/
 COPY scripts/bnm/ ./scripts/bnm/
+COPY scripts/docker/migrate.sh ./scripts/docker/migrate.sh
 
 RUN useradd --create-home --shell /usr/sbin/nologin appuser \
     && mkdir -p /app/logs /app/data /app/ui /data/storage \

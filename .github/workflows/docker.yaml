@@ -1,0 +1,23 @@
+name: Docker Compose Smoke Test
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  compose-smoke:
+    name: Build the backend image and start postgres + migrate + api
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Smoke test (health, admin login, one authenticated GET; no real data)
+        # scripts/ci/docker_smoke.sh generates a throw-away .env.docker (masked secrets), builds the image, runs
+        # `docker compose up --wait postgres api` (migrate runs first), checks /api/health, creates an admin inside the api
+        # container, logs in and calls /api/auth/me and /api/health/details; it tears the stack and the secrets down at the end.
+        run: bash scripts/ci/docker_smoke.sh
