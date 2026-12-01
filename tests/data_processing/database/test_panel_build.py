@@ -126,7 +126,7 @@ def test_a_panel_rebuild_runs_the_hooks_fresh_alerts_and_a_queued_score_job(db, 
         db.cur.execute("SELECT count(*) FROM alert WHERE profile_sha256=%s", (sha,))
         assert db.cur.fetchone()[0] == 4                       # fresh alerts for the active profile
         db.cur.execute("SELECT kind, status, message FROM job WHERE kind='score_panel'")
-        assert db.cur.fetchall() == [("score_panel", "pending", f"score_panel model={seeded['model_id']}")]
+        assert db.cur.fetchall() == [("score_panel", "pending", "score_panel")]   # one job rescores every champion and evaluation model
         db.cur.execute("SELECT alert_id FROM alert WHERE profile_sha256=%s ORDER BY alert_id", (sha,))
         first_ids = db.cur.fetchall()
         build_panel(db.conn, dimensions, config)                # rebuild: same inputs -> same alert_ids

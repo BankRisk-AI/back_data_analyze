@@ -18,5 +18,6 @@ data/ml/*
 !data/ml/README.md
 !data/ml/reference/
 !data/ml/T7_final/
+!data/ml/T7_eval/
 .bnm_data
 bnm_data
