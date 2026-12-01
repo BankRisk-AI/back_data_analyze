@@ -2815,6 +2815,111 @@ paths:
               schema: *id001
       security:
       - HTTPBearer: []
+  /api/ml/banks/{bank_id}/scores:
+    get:
+      tags:
+      - ml
+      summary: ML scores of one bank
+      description: 'Read only. One entry per champion and evaluation model: score,
+        rank among the banks scored by that model in the period, alerts per
+
+        threshold setting and the stored top-5 contributions. `no_score_reason` explains
+        a bank without a score.'
+      operationId: get_ml_bank_scores
+      parameters:
+      - name: bank_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Bank Id
+      - name: period
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            pattern: ^\d{4}-(0[1-9]|1[0-2])$
+          - type: 'null'
+          description: 'YYYY-MM; default: the latest period in which the bank has
+            a score (else the latest scored period)'
+          title: Period
+        description: 'YYYY-MM; default: the latest period in which the bank has a
+          score (else the latest scored period)'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankScores'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
+  /api/ml/banks/{bank_id}/history:
+    get:
+      tags:
+      - ml
+      summary: ML score history of one bank
+      description: Read only. Score, rank, n_scored and alert per threshold setting
+        for every scored period of the bank (oldest first).
+      operationId: get_ml_bank_history
+      parameters:
+      - name: bank_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Bank Id
+      - name: model_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+          description: 'default: the champion'
+          title: Model Id
+        description: 'default: the champion'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankHistory'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
   /api/bnm/banks:
     get:
       tags:
@@ -3196,6 +3301,39 @@ components:
       - rule_count
       - families
       title: AlertProfile
+    AlertSetting:
+      properties:
+        setting:
+          type: string
+          title: Setting
+          description: Threshold setting name, e.g. `top_10pct_per_period`, `operating_point_validation_f2`,
+            `r0_breach`
+        alert:
+          type: boolean
+          title: Alert
+        threshold:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Threshold
+          description: Probability threshold of a fixed-threshold setting, else null
+        top_share:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Top Share
+          description: Share of the scored banks flagged per period for a top-share
+            setting, else null
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+      type: object
+      required:
+      - setting
+      - alert
+      title: AlertSetting
     AlertSummary:
       properties:
         period:
@@ -3332,6 +3470,25 @@ components:
       - bank_id
       - rows
       title: BankAlerts
+    BankHistory:
+      properties:
+        bank_id:
+          type: integer
+          title: Bank Id
+        model:
+          $ref: '#/components/schemas/HistoryModel'
+        periods:
+          items:
+            $ref: '#/components/schemas/HistoryPeriod'
+          type: array
+          title: Periods
+          description: Every scored period of the bank, oldest first
+      type: object
+      required:
+      - bank_id
+      - model
+      - periods
+      title: BankHistory
     BankInfo:
       properties:
         id:
@@ -3414,6 +3571,31 @@ components:
       - name
       - status
       title: BankRef
+    BankScores:
+      properties:
+        bank_id:
+          type: integer
+          title: Bank Id
+        period_end:
+          type: string
+          format: date
+          title: Period End
+        models:
+          items:
+            $ref: '#/components/schemas/ModelScore'
+          type: array
+          title: Models
+        no_score_reason:
+          anyOf:
+          - $ref: '#/components/schemas/NoScoreReason'
+          - type: 'null'
+          description: Set when no model has a score for this bank and period
+      type: object
+      required:
+      - bank_id
+      - period_end
+      - models
+      title: BankScores
     BankSummary:
       properties:
         bank_id:
@@ -3528,6 +3710,46 @@ components:
       required:
       - files
       title: Body_create_import
+    CiBank:
+      properties:
+        roc_auc:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Roc Auc
+        pr_auc:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Pr Auc
+        brier:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Brier
+        recall_top10:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Recall Top10
+        precision_top10:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Precision Top10
+      type: object
+      title: CiBank
+      description: Bank-cluster bootstrap 95% intervals [low, high] of the test metrics.
     ColumnInfo:
       properties:
         name:
@@ -3600,6 +3822,39 @@ components:
       - nulls
       - null_pct
       title: ColumnProfile
+    Contribution:
+      properties:
+        feature:
+          type: string
+          title: Feature
+          description: Stored feature name, e.g. `npl_ratio:rank` or `sovereign_hhi:raw:missing`
+        base_indicator:
+          type: string
+          title: Base Indicator
+          description: Feature name without its variant suffix (`npl_ratio`)
+        is_missing_indicator:
+          type: boolean
+          title: Is Missing Indicator
+          description: True for a `:missing` column (the model saw that the value
+            was missing)
+        value:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Value
+          description: Feature value of the bank (null when missing)
+        contribution:
+          type: number
+          title: Contribution
+          description: Signed contribution to the score (SHAP value; for the logistic
+            regression coefficient x standardised value)
+      type: object
+      required:
+      - feature
+      - base_indicator
+      - is_missing_indicator
+      - contribution
+      title: Contribution
     CrossSection:
       properties:
         period:
@@ -4237,6 +4492,79 @@ components:
       - max
       - mean
       title: HistogramStats
+    HistoryAlert:
+      properties:
+        setting:
+          type: string
+          title: Setting
+        alert:
+          type: boolean
+          title: Alert
+      type: object
+      required:
+      - setting
+      - alert
+      title: HistoryAlert
+    HistoryModel:
+      properties:
+        model_id:
+          type: integer
+          title: Model Id
+        name:
+          type: string
+          title: Name
+        algorithm:
+          type: string
+          title: Algorithm
+        status:
+          type: string
+          title: Status
+        role:
+          type: string
+          enum:
+          - champion
+          - evaluation model
+          title: Role
+      type: object
+      required:
+      - model_id
+      - name
+      - algorithm
+      - status
+      - role
+      title: HistoryModel
+    HistoryPeriod:
+      properties:
+        period_end:
+          type: string
+          format: date
+          title: Period End
+        score:
+          type: number
+          title: Score
+        rank:
+          type: integer
+          title: Rank
+        n_scored:
+          type: integer
+          title: N Scored
+        percentile:
+          type: number
+          title: Percentile
+        alerts:
+          items:
+            $ref: '#/components/schemas/HistoryAlert'
+          type: array
+          title: Alerts
+      type: object
+      required:
+      - period_end
+      - score
+      - rank
+      - n_scored
+      - percentile
+      - alerts
+      title: HistoryPeriod
     ImportDetail:
       properties:
         import_id:
@@ -4865,6 +5193,81 @@ components:
       - status
       - protected
       title: ModelRow
+    ModelScore:
+      properties:
+        model_id:
+          type: integer
+          title: Model Id
+        name:
+          type: string
+          title: Name
+        algorithm:
+          type: string
+          title: Algorithm
+        status:
+          type: string
+          title: Status
+        role:
+          type: string
+          enum:
+          - champion
+          - evaluation model
+          title: Role
+        design:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Design
+        test_metrics:
+          $ref: '#/components/schemas/TestMetrics'
+        score:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Score
+          description: Probability; null when the model has no score for this bank
+            and period
+        rank:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Rank
+          description: 1 = highest score among the banks scored by this model in this
+            period; ties share the best rank
+        n_scored:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: N Scored
+          description: Banks scored by this model in this period
+        percentile:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Percentile
+          description: '100 x (n_scored - rank) / (n_scored - 1): 100 for the highest
+            score, 0 for the lowest; 100 when n_scored is 1'
+        alerts:
+          items:
+            $ref: '#/components/schemas/AlertSetting'
+          type: array
+          title: Alerts
+        contributions:
+          items:
+            $ref: '#/components/schemas/Contribution'
+          type: array
+          title: Contributions
+      type: object
+      required:
+      - model_id
+      - name
+      - algorithm
+      - status
+      - role
+      - test_metrics
+      - alerts
+      - contributions
+      title: ModelScore
     NewUser:
       properties:
         username:
@@ -4884,6 +5287,24 @@ components:
       - username
       - password
       title: NewUser
+    NoScoreReason:
+      properties:
+        code:
+          type: string
+          enum:
+          - specialist_institution
+          - not_a_scoring_period
+          - missing_features
+          - no_panel_row
+          title: Code
+        message:
+          type: string
+          title: Message
+      type: object
+      required:
+      - code
+      - message
+      title: NoScoreReason
     NullAnalysis:
       properties:
         file_id:
@@ -6145,6 +6566,46 @@ components:
       - counts
       - banks
       title: StatusResponse
+    TestMetrics:
+      properties:
+        roc_auc:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Roc Auc
+        pr_auc:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Pr Auc
+        recall_top10:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Recall Top10
+        precision_top10:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Precision Top10
+        base_rate:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Base Rate
+        ci_bank:
+          anyOf:
+          - $ref: '#/components/schemas/CiBank'
+          - type: 'null'
+        n_events:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: N Events
+      type: object
+      title: TestMetrics
+      description: 'Subset of the model card''s test metrics (post-hoc T-7 design:
+        wide intervals, read with `ci_bank`).'
     TopValue:
       properties:
         value:

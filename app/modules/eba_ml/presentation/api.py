@@ -9,6 +9,8 @@ from app.core.api import problem_responses
 from app.modules.auth.public import AuthUser, audited, require_admin, require_user
 from app.modules.eba_ml.application import service
 from app.core.exceptions import InvalidParameter
+from app.modules.eba_ml.application import bank_scores
+from app.modules.eba_ml.presentation.bank_schemas import BankHistory, BankScores
 
 TAG = "ml"
 PageParam = Annotated[int, Query(ge=1)]
@@ -210,5 +212,19 @@ def build_router(schema: str | None = None):
     def predictions(page: PageParam = 1, page_size: SizeParam = 50,
                     champion_only: bool = True, threshold_setting: str | None = None):
         return service.list_predictions(page, page_size, champion_only, threshold_setting)
+
+    @router.get("/banks/{bank_id}/scores", operation_id="get_ml_bank_scores", summary="ML scores of one bank",
+                response_model=BankScores, responses=problem_responses(401, 404, 422))
+    def bank_scores_route(bank_id: int, period: Annotated[str | None, Query(pattern=r"^\d{4}-(0[1-9]|1[0-2])$", description="YYYY-MM; default: the latest period "
+                          "in which the bank has a score (else the latest scored period)")] = None):
+        """Read only. One entry per champion and evaluation model: score, rank among the banks scored by that model in the period, alerts per
+        threshold setting and the stored top-5 contributions. `no_score_reason` explains a bank without a score."""
+        return bank_scores.bank_scores(bank_id, period)
+
+    @router.get("/banks/{bank_id}/history", operation_id="get_ml_bank_history", summary="ML score history of one bank",
+                response_model=BankHistory, responses=problem_responses(401, 404, 422))
+    def bank_history_route(bank_id: int, model_id: Annotated[int | None, Query(ge=1, description="default: the champion")] = None):
+        """Read only. Score, rank, n_scored and alert per threshold setting for every scored period of the bank (oldest first)."""
+        return bank_scores.bank_history(bank_id, model_id)
 
     return router
