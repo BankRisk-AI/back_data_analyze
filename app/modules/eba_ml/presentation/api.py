@@ -9,6 +9,9 @@ from app.core.api import problem_responses
 from app.modules.auth.public import AuthUser, audited, require_admin, require_user
 from app.modules.eba_ml.application import service
 from app.core.exceptions import InvalidParameter
+from app.modules.eba_ml.application import bank_scores
+from app.modules.eba_ml.presentation.bank_schemas import BankHistory, BankScores
+from app.modules.eba_ml.presentation.ml_schemas import ExperimentRow, ModelRow
 
 TAG = "ml"
 PageParam = Annotated[int, Query(ge=1)]
@@ -28,7 +31,7 @@ class MLOptions(BaseModel):
     folds: list[int]
     labels: list[str]
     tail_quantiles: list[float]
-    top_alert_share: float
+    top_alert_share: float = Field(description="Share flagged per period, a fraction (0.1 = 10%)")
 
 
 class DatasetRow(BaseModel):
@@ -40,29 +43,13 @@ class DatasetRow(BaseModel):
     status: str
 
 
-class ExperimentRow(BaseModel):
-    model_config = ConfigDict(extra="allow")
-    experiment_id: int
-    dataset_id: int
-    status: str
-
-
-class ModelRow(BaseModel):
-    model_config = ConfigDict(extra="allow")
-    model_id: int
-    experiment_id: int
-    algorithm: str
-    status: str
-    protected: bool
-
-
 class PredictionRow(BaseModel):
     model_config = ConfigDict(extra="allow")
     model_id: int
     bank_id: str
     period_end: Any
     threshold_setting: str
-    probability: float
+    probability: float = Field(description="Probability, a fraction between 0 and 1 (not a percent)")
     alert: bool
 
 
@@ -210,5 +197,19 @@ def build_router(schema: str | None = None):
     def predictions(page: PageParam = 1, page_size: SizeParam = 50,
                     champion_only: bool = True, threshold_setting: str | None = None):
         return service.list_predictions(page, page_size, champion_only, threshold_setting)
+
+    @router.get("/banks/{bank_id}/scores", operation_id="get_ml_bank_scores", summary="ML scores of one bank",
+                response_model=BankScores, responses=problem_responses(401, 404, 422))
+    def bank_scores_route(bank_id: int, period: Annotated[str | None, Query(pattern=r"^\d{4}-(0[1-9]|1[0-2])$", description="YYYY-MM; default: the latest period "
+                          "in which the bank has a score (else the latest scored period)")] = None):
+        """Read only. One entry per champion and evaluation model: score, rank among the banks scored by that model in the period, alerts per
+        threshold setting and the stored top-5 contributions. `no_score_reason` explains a bank without a score."""
+        return bank_scores.bank_scores(bank_id, period)
+
+    @router.get("/banks/{bank_id}/history", operation_id="get_ml_bank_history", summary="ML score history of one bank",
+                response_model=BankHistory, responses=problem_responses(401, 404, 422))
+    def bank_history_route(bank_id: int, model_id: Annotated[int | None, Query(ge=1, description="default: the champion")] = None):
+        """Read only. Score, rank, n_scored and alert per threshold setting for every scored period of the bank (oldest first)."""
+        return bank_scores.bank_history(bank_id, model_id)
 
     return router

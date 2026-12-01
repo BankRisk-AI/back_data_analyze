@@ -2,7 +2,7 @@
 # `lei` is a SYNTHETIC 20-character identifier ("BNMMD" + 15 digits): BNM data have no LEI and bank.lei is NOT NULL.
 # It never identifies a real legal entity. `name_in_file` is the column header of the DRSB1 export (one name for all quarters).
 # historical_names stay empty (decision D6): no licence-register check was made.
-# licence_withdrawal: present only where a withdrawal is recorded with a source; the API then shows the bank as `failed`. Any other bank whose
+# licence_withdrawal {year, date (ISO), note (text), source_url (the NBM notice)}: present only where a withdrawal is recorded with a source_url; the API then shows the bank as `failed`. Any other bank whose
 # series ends before the last quarter is shown as `no_longer_reported` (with its last quarter). There is no `status` field: it is derived.
 
 jurisdiction: bnm
@@ -92,8 +92,9 @@ banks:
     last_quarter: 2015Q3
     licence_withdrawal:
       year: 2015
-      note: "licence withdrawn in 2015 (2014 fraud)"
-      source: "to verify: BNM decision"
+      date: 2015-10-16
+      note: "licence withdrawn by the NBM Executive Board (2014 fraud)"
+      source_url: "https://www.bnm.md/en/print/content/withdrawal-licences-banca-de-economii-sa-bc-banca-sociala-sa-and-bc-unibank-sa-and"
     historical_names: []
   - id: banca_sociala
     lei: "BNMMD000000000000013"
@@ -103,8 +104,9 @@ banks:
     last_quarter: 2015Q3
     licence_withdrawal:
       year: 2015
-      note: "licence withdrawn in 2015 (2014 fraud)"
-      source: "to verify: BNM decision"
+      date: 2015-10-16
+      note: "licence withdrawn by the NBM Executive Board (2014 fraud)"
+      source_url: "https://www.bnm.md/en/print/content/withdrawal-licences-banca-de-economii-sa-bc-banca-sociala-sa-and-bc-unibank-sa-and"
     historical_names: []
   - id: unibank
     lei: "BNMMD000000000000014"
@@ -114,8 +116,9 @@ banks:
     last_quarter: 2015Q3
     licence_withdrawal:
       year: 2015
-      note: "licence withdrawn in 2015 (2014 fraud)"
-      source: "to verify: BNM decision"
+      date: 2015-10-16
+      note: "licence withdrawn by the NBM Executive Board (2014 fraud)"
+      source_url: "https://www.bnm.md/en/print/content/withdrawal-licences-banca-de-economii-sa-bc-banca-sociala-sa-and-bc-unibank-sa-and"
     historical_names: []
 
 # The sector total is a benchmark, never a bank: excluded from the bank rows of the panel and of every cross-section.

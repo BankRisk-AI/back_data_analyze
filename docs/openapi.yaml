@@ -2815,6 +2815,111 @@ paths:
               schema: *id001
       security:
       - HTTPBearer: []
+  /api/ml/banks/{bank_id}/scores:
+    get:
+      tags:
+      - ml
+      summary: ML scores of one bank
+      description: 'Read only. One entry per champion and evaluation model: score,
+        rank among the banks scored by that model in the period, alerts per
+
+        threshold setting and the stored top-5 contributions. `no_score_reason` explains
+        a bank without a score.'
+      operationId: get_ml_bank_scores
+      parameters:
+      - name: bank_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Bank Id
+      - name: period
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            pattern: ^\d{4}-(0[1-9]|1[0-2])$
+          - type: 'null'
+          description: 'YYYY-MM; default: the latest period in which the bank has
+            a score (else the latest scored period)'
+          title: Period
+        description: 'YYYY-MM; default: the latest period in which the bank has a
+          score (else the latest scored period)'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankScores'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
+  /api/ml/banks/{bank_id}/history:
+    get:
+      tags:
+      - ml
+      summary: ML score history of one bank
+      description: Read only. Score, rank, n_scored and alert per threshold setting
+        for every scored period of the bank (oldest first).
+      operationId: get_ml_bank_history
+      parameters:
+      - name: bank_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Bank Id
+      - name: model_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+          description: 'default: the champion'
+          title: Model Id
+        description: 'default: the champion'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankHistory'
+        '401':
+          description: Error
+          content:
+            application/problem+json:
+              schema: *id001
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema: *id001
+        '422':
+          description: Invalid request or parameter
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
   /api/bnm/banks:
     get:
       tags:
@@ -2828,6 +2933,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BanksResponse'
+        '503':
+          description: Service unavailable
+          content:
+            application/problem+json:
+              schema: *id001
+      security:
+      - HTTPBearer: []
+  /api/bnm/periods:
+    get:
+      tags:
+      - bnm
+      summary: Quarters present in the run, newest first
+      operationId: list_bnm_periods
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PeriodsResponse'
         '503':
           description: Service unavailable
           content:
@@ -2870,10 +2995,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/StatusResponse'
         '404':
-          description: Not found
           content:
             application/problem+json:
               schema: *id001
+          description: '`bnm-no-data`: the run has no data for the requested quarter
+            (show a plain message); `not-found`: unknown bank'
         '422':
           description: Invalid request or parameter
           content:
@@ -2953,10 +3079,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/QuarterResponse'
         '404':
-          description: Not found
           content:
             application/problem+json:
               schema: *id001
+          description: '`bnm-no-data`: the run has no data for the requested quarter
+            (show a plain message); `not-found`: unknown bank'
         '422':
           description: Invalid request or parameter
           content:
@@ -3196,6 +3323,40 @@ components:
       - rule_count
       - families
       title: AlertProfile
+    AlertSetting:
+      properties:
+        setting:
+          type: string
+          title: Setting
+          description: Threshold setting name, e.g. `top_10pct_per_period`, `operating_point_validation_f2`,
+            `r0_breach`
+        alert:
+          type: boolean
+          title: Alert
+        threshold:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Threshold
+          description: Probability threshold (0-1) of a fixed-threshold setting, else
+            null
+        top_share:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Top Share
+          description: Fraction of the scored banks flagged per period for a top-share
+            setting (0.1 = 10%), else null
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+      type: object
+      required:
+      - setting
+      - alert
+      title: AlertSetting
     AlertSummary:
       properties:
         period:
@@ -3264,6 +3425,32 @@ components:
       - numeric
       - non_numeric
       title: AmountSummary
+    ArtifactRefs:
+      properties:
+        job_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Job Id
+          description: The queued training job
+        bundle:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Bundle
+        model_sha256:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Model Sha256
+        result:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Result
+      additionalProperties: true
+      type: object
+      title: ArtifactRefs
     AuditRow:
       properties:
         audit_id:
@@ -3332,6 +3519,25 @@ components:
       - bank_id
       - rows
       title: BankAlerts
+    BankHistory:
+      properties:
+        bank_id:
+          type: integer
+          title: Bank Id
+        model:
+          $ref: '#/components/schemas/HistoryModel'
+        periods:
+          items:
+            $ref: '#/components/schemas/HistoryPeriod'
+          type: array
+          title: Periods
+          description: Every scored period of the bank, oldest first
+      type: object
+      required:
+      - bank_id
+      - model
+      - periods
+      title: BankHistory
     BankInfo:
       properties:
         id:
@@ -3414,6 +3620,31 @@ components:
       - name
       - status
       title: BankRef
+    BankScores:
+      properties:
+        bank_id:
+          type: integer
+          title: Bank Id
+        period_end:
+          type: string
+          format: date
+          title: Period End
+        models:
+          items:
+            $ref: '#/components/schemas/ModelScore'
+          type: array
+          title: Models
+        no_score_reason:
+          anyOf:
+          - $ref: '#/components/schemas/NoScoreReason'
+          - type: 'null'
+          description: Set when no model has a score for this bank and period
+      type: object
+      required:
+      - bank_id
+      - period_end
+      - models
+      title: BankScores
     BankSummary:
       properties:
         bank_id:
@@ -3528,6 +3759,46 @@ components:
       required:
       - files
       title: Body_create_import
+    CiBank:
+      properties:
+        roc_auc:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Roc Auc
+        pr_auc:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Pr Auc
+        brier:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Brier
+        recall_top10:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Recall Top10
+        precision_top10:
+          anyOf:
+          - items:
+              type: number
+            type: array
+          - type: 'null'
+          title: Precision Top10
+      type: object
+      title: CiBank
+      description: Bank-cluster bootstrap 95% intervals [low, high] of the test metrics.
     ColumnInfo:
       properties:
         name:
@@ -3600,6 +3871,40 @@ components:
       - nulls
       - null_pct
       title: ColumnProfile
+    Contribution:
+      properties:
+        feature:
+          type: string
+          title: Feature
+          description: Stored feature name, e.g. `npl_ratio:rank` or `sovereign_hhi:raw:missing`
+        base_indicator:
+          type: string
+          title: Base Indicator
+          description: Feature name without its variant suffix (`npl_ratio`)
+        is_missing_indicator:
+          type: boolean
+          title: Is Missing Indicator
+          description: True for a `:missing` column (the model saw that the value
+            was missing)
+        value:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Value
+          description: Feature value of the bank in the unit of the feature (ratios
+            as fractions, `:rank` 0-1, `:rz` a z-score); null when missing
+        contribution:
+          type: number
+          title: Contribution
+          description: Signed contribution to the score (SHAP value; for the logistic
+            regression coefficient x standardised value)
+      type: object
+      required:
+      - feature
+      - base_indicator
+      - is_missing_indicator
+      - contribution
+      title: Contribution
     CrossSection:
       properties:
         period:
@@ -3620,6 +3925,33 @@ components:
       - feature
       - values
       title: CrossSection
+    CvScores:
+      properties:
+        mean_pr_auc:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Mean Pr Auc
+          description: Mean over the validation years of the PR-AUC, fraction between
+            0 and 1 (0.19 = 19%)
+        pr_auc_by_year:
+          anyOf:
+          - additionalProperties:
+              type: number
+            type: object
+          - type: 'null'
+          title: Pr Auc By Year
+          description: Validation year (YYYY) -> PR-AUC
+        all_candidates:
+          anyOf:
+          - additionalProperties:
+              type: number
+            type: object
+          - type: 'null'
+          title: All Candidates
+          description: Algorithm -> mean PR-AUC of its best configuration
+      type: object
+      title: CvScores
     DatasetRequest:
       properties:
         target:
@@ -3695,7 +4027,7 @@ components:
           title: Columns
         periods:
           items:
-            $ref: '#/components/schemas/PeriodInfo'
+            $ref: '#/components/schemas/app__modules__eba_processing__presentation__schemas__PeriodInfo'
           type: array
           title: Periods
       type: object
@@ -3734,11 +4066,13 @@ components:
           - type: number
           - type: 'null'
           title: Value
+          description: Fraction (0.35 = 35%; LCR 2.5 = 250%)
         limit:
           anyOf:
           - type: number
           - type: 'null'
           title: Limit
+          description: Fraction, same unit as `value`
         limit_kind:
           type: string
           title: Limit Kind
@@ -3787,6 +4121,114 @@ components:
       required:
       - dropped
       title: DroppedStaging
+    ExperimentConfig:
+      properties:
+        target:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Target
+        grid:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Grid
+        feature_set:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Feature Set
+        content_hash:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content Hash
+        label:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Label
+        tail_quantile:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Tail Quantile
+          description: fraction between 0 and 1 (0.19 = 19%)
+        algorithms:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Algorithms
+        seed:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Seed
+        folds:
+          anyOf:
+          - items:
+              type: integer
+            type: array
+          - type: 'null'
+          title: Folds
+        budget:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Budget
+        thresholds:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Thresholds
+        design:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Design
+        features:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Features
+      additionalProperties: true
+      type: object
+      title: ExperimentConfig
+      description: What the experiment was asked to do (a training request) or, for
+        imported designs, how it was built.
+    ExperimentMetrics:
+      properties:
+        cv:
+          anyOf:
+          - $ref: '#/components/schemas/CvScores'
+          - type: 'null'
+        test:
+          anyOf:
+          - $ref: '#/components/schemas/TestMetricsFull'
+          - type: 'null'
+        pooled:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Pooled
+          description: 'T3 / training runs: pooled out-of-sample metrics (fractions)'
+        final:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Final
+          description: 'T3 / training runs: final test metrics (fractions)'
+      additionalProperties: true
+      type: object
+      title: ExperimentMetrics
     ExperimentRequest:
       properties:
         target:
@@ -3851,16 +4293,66 @@ components:
         dataset_id:
           type: integer
           title: Dataset Id
+        config:
+          $ref: '#/components/schemas/ExperimentConfig'
+        seed:
+          type: integer
+          title: Seed
+        folds:
+          items:
+            type: integer
+          type: array
+          title: Folds
+        budget:
+          type: integer
+          title: Budget
         status:
           type: string
           title: Status
-      additionalProperties: true
+          description: queued | running | completed | failed | cancelled
+        progress:
+          type: integer
+          title: Progress
+          description: Percent, 0-100 (not a fraction)
+        metrics:
+          anyOf:
+          - $ref: '#/components/schemas/ExperimentMetrics'
+          - type: 'null'
+        artifact_refs:
+          anyOf:
+          - $ref: '#/components/schemas/ArtifactRefs'
+          - type: 'null'
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+        protected:
+          type: boolean
+          title: Protected
+        created_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Created By
       type: object
       required:
       - experiment_id
       - dataset_id
+      - config
+      - seed
+      - folds
+      - budget
       - status
+      - progress
+      - created_at
+      - updated_at
+      - protected
       title: ExperimentRow
+      description: A row of `ml_experiment` (`GET /api/ml/experiments`, `/experiments/{id}`).
     FeatureDefinition:
       properties:
         name:
@@ -4237,6 +4729,81 @@ components:
       - max
       - mean
       title: HistogramStats
+    HistoryAlert:
+      properties:
+        setting:
+          type: string
+          title: Setting
+        alert:
+          type: boolean
+          title: Alert
+      type: object
+      required:
+      - setting
+      - alert
+      title: HistoryAlert
+    HistoryModel:
+      properties:
+        model_id:
+          type: integer
+          title: Model Id
+        name:
+          type: string
+          title: Name
+        algorithm:
+          type: string
+          title: Algorithm
+        status:
+          type: string
+          title: Status
+        role:
+          type: string
+          enum:
+          - champion
+          - evaluation model
+          title: Role
+      type: object
+      required:
+      - model_id
+      - name
+      - algorithm
+      - status
+      - role
+      title: HistoryModel
+    HistoryPeriod:
+      properties:
+        period_end:
+          type: string
+          format: date
+          title: Period End
+        score:
+          type: number
+          title: Score
+          description: Probability, a fraction between 0 and 1
+        rank:
+          type: integer
+          title: Rank
+        n_scored:
+          type: integer
+          title: N Scored
+        percentile:
+          type: number
+          title: Percentile
+          description: Percent, 0-100 (100 = highest score)
+        alerts:
+          items:
+            $ref: '#/components/schemas/HistoryAlert'
+          type: array
+          title: Alerts
+      type: object
+      required:
+      - period_end
+      - score
+      - rank
+      - n_scored
+      - percentile
+      - alerts
+      title: HistoryPeriod
     ImportDetail:
       properties:
         import_id:
@@ -4402,31 +4969,39 @@ components:
           - type: number
           - type: 'null'
           title: Total Capital Ratio
+          description: Fraction of risk-weighted assets (0.2364 = 23.64%)
         tier1_ratio:
           anyOf:
           - type: number
           - type: 'null'
           title: Tier1 Ratio
+          description: Fraction (0.2364 = 23.64%)
         cet1_ratio:
           anyOf:
           - type: number
           - type: 'null'
           title: Cet1 Ratio
+          description: Fraction (0.2364 = 23.64%); in the old regime it equals the
+            Tier 1 ratio
         npl_ratio:
           anyOf:
           - type: number
           - type: 'null'
           title: Npl Ratio
+          description: Fraction (0.0872 = 8.72%); BNM classification, not the EBA
+            NPE definition
         leverage_ratio:
           anyOf:
           - type: number
           - type: 'null'
           title: Leverage Ratio
+          description: Fraction (0.10 = 10%)
         lcr:
           anyOf:
           - type: number
           - type: 'null'
           title: Lcr
+          description: 'Fraction: 2.5 means 250%'
         lcr_definition:
           anyOf:
           - type: string
@@ -4442,6 +5017,8 @@ components:
       - lcr
       - lcr_definition
       title: Indicators
+      description: 'Every ratio is a FRACTION, not a percent: 0.2364 means 23.64%.
+        Multiply by 100 to show a percent.'
     IngestConfig:
       properties:
         max_upload_mb:
@@ -4640,22 +5217,79 @@ components:
       - attempts
       - created_at
       title: JobInfo
+    LabelSpec:
+      properties:
+        name:
+          type: string
+          title: Name
+        kind:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Kind
+        horizon:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Horizon
+          description: Months
+        tail:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Tail
+          description: Tail share of the weak-event definition, a fraction (0.05 =
+            5%)
+        e3:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: E3
+        e3_kind:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: E3 Kind
+        exits:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Exits
+        drop_scope_changes:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Drop Scope Changes
+      type: object
+      required:
+      - name
+      title: LabelSpec
     LicenceWithdrawal:
       properties:
         year:
           type: integer
           title: Year
+        date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Date
+          description: Full ISO date from config/bnm/banks.yaml; null when only the
+            year is recorded
         note:
           type: string
           title: Note
-        source:
+          description: Plain-text description of the withdrawal
+        source_url:
           type: string
-          title: Source
+          title: Source Url
+          description: URL of the NBM notice that records the withdrawal
       type: object
       required:
       - year
       - note
-      - source
+      - source_url
       title: LicenceWithdrawal
     LoadQueued:
       properties:
@@ -4732,6 +5366,7 @@ components:
         top_alert_share:
           type: number
           title: Top Alert Share
+          description: Share flagged per period, a fraction (0.1 = 10%)
       type: object
       required:
       - grids
@@ -4839,6 +5474,229 @@ components:
       - file_types
       - problem_types
       title: Meta
+    ModelCard:
+      properties:
+        design:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Design
+          description: e.g. `T-7 final`; the post-hoc design, T3 is the pre-specified
+            result
+        design_full:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Design Full
+        role:
+          anyOf:
+          - type: string
+            const: evaluation model
+          - type: 'null'
+          title: Role
+          description: Set on evaluation models; the champion has no role (its `status`
+            says champion)
+        default_alert_mode:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Default Alert Mode
+          description: Threshold setting shown by default, e.g. `top_10pct_per_period`
+        top_alert_share:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Top Alert Share
+          description: Share flagged per period in `top_10pct_per_period`, fraction
+            between 0 and 1 (0.19 = 19%)
+        operating_point:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Operating Point
+          description: Probability threshold of the fixed-threshold mode (0-1); null
+            when the model has none
+        operating_point_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Operating Point Name
+          description: Threshold setting name of the fixed-threshold mode
+        operating_point_source:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Operating Point Source
+        operating_point_source_file:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Operating Point Source File
+        operating_point_source_sha256:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Operating Point Source Sha256
+        operating_point_validation:
+          anyOf:
+          - $ref: '#/components/schemas/OperatingPointValidation'
+          - type: 'null'
+        operating_point_test:
+          anyOf:
+          - $ref: '#/components/schemas/OperatingPointTest'
+          - type: 'null'
+        operating_point_f2:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Operating Point F2
+          description: 'T3 cards: the F2-optimal threshold'
+        algorithm:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Algorithm
+        format:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Format
+          description: Artifact format, `joblib` or `xgboost_json`
+        feature_set:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Feature Set
+        features:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Features
+          description: '`indicator:variant` columns the model reads'
+        label:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Label
+        label_spec:
+          anyOf:
+          - $ref: '#/components/schemas/LabelSpec'
+          - type: 'null'
+        grid:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Grid
+        hyperparameters:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Hyperparameters
+        seeds:
+          anyOf:
+          - $ref: '#/components/schemas/Seeds'
+          - type: 'null'
+        cv_scores:
+          anyOf:
+          - $ref: '#/components/schemas/CvScores'
+          - type: 'null'
+        test_metrics:
+          anyOf:
+          - $ref: '#/components/schemas/TestMetricsFull'
+          - type: 'null'
+        training:
+          anyOf:
+          - $ref: '#/components/schemas/TrainingInfo'
+          - type: 'null'
+          description: Training rows, events and the training period (start, end)
+        model_sha256:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Model Sha256
+        dataset_sha256:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Dataset Sha256
+        dataset_file_sha256:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Dataset File Sha256
+        panel_hash:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Panel Hash
+        git_head:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Git Head
+        config_sha256:
+          anyOf:
+          - additionalProperties:
+              type: string
+            type: object
+          - type: 'null'
+          title: Config Sha256
+        tail_quantile:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Tail Quantile
+        dataset_hash:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Dataset Hash
+        git_commit:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Git Commit
+        space:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Space
+        r0_levels:
+          title: R0 Levels
+        source:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Source
+          description: Where the bundle came from (path)
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+        python:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Python
+        protected:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Protected
+      additionalProperties: true
+      type: object
+      title: ModelCard
+      description: 'The model card as stored. T-7 cards (champion and evaluation models)
+        carry every field below; older designs (T3, stage 5c) carry
+
+        a subset (`label`, `tail_quantile`, `dataset_hash`, `operating_point`, `operating_point_f2`,
+        `git_commit`, `space`, `r0_levels`, ...)
+
+        and any extra key they hold is passed through.'
     ModelRow:
       properties:
         model_id:
@@ -4847,24 +5705,133 @@ components:
         experiment_id:
           type: integer
           title: Experiment Id
+        name:
+          type: string
+          title: Name
+        target:
+          type: string
+          title: Target
+        grid:
+          type: string
+          title: Grid
+        algorithm:
+          type: string
+          title: Algorithm
+        hyperparameters:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Hyperparameters
+        artifact_sha256:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Artifact Sha256
+        model_card:
+          anyOf:
+          - $ref: '#/components/schemas/ModelCard'
+          - type: 'null'
+        status:
+          type: string
+          title: Status
+          description: champion | validated | archived (and training states)
+        protected:
+          type: boolean
+          title: Protected
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - model_id
+      - experiment_id
+      - name
+      - target
+      - grid
+      - algorithm
+      - status
+      - protected
+      - created_at
+      title: ModelRow
+      description: A row of `ml_model` (`GET /api/ml/models`, `/models/{id}`).
+    ModelScore:
+      properties:
+        model_id:
+          type: integer
+          title: Model Id
+        name:
+          type: string
+          title: Name
         algorithm:
           type: string
           title: Algorithm
         status:
           type: string
           title: Status
-        protected:
-          type: boolean
-          title: Protected
-      additionalProperties: true
+        role:
+          type: string
+          enum:
+          - champion
+          - evaluation model
+          title: Role
+        design:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Design
+        test_metrics:
+          $ref: '#/components/schemas/TestMetrics'
+        score:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Score
+          description: Probability, a fraction between 0 and 1 (not a percent); null
+            when the model has no score for this bank and period
+        rank:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Rank
+          description: 1 = highest score among the banks scored by this model in this
+            period; ties share the best rank
+        n_scored:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: N Scored
+          description: Banks scored by this model in this period
+        percentile:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Percentile
+          description: 'PERCENT (0-100), unlike the other rates: 100 x (n_scored -
+            rank) / (n_scored - 1); 100 for the highest score, 0 for the lowest, 100
+            when n_scored is 1'
+        alerts:
+          items:
+            $ref: '#/components/schemas/AlertSetting'
+          type: array
+          title: Alerts
+        contributions:
+          items:
+            $ref: '#/components/schemas/Contribution'
+          type: array
+          title: Contributions
       type: object
       required:
       - model_id
-      - experiment_id
+      - name
       - algorithm
       - status
-      - protected
-      title: ModelRow
+      - role
+      - test_metrics
+      - alerts
+      - contributions
+      title: ModelScore
     NewUser:
       properties:
         username:
@@ -4884,6 +5851,24 @@ components:
       - username
       - password
       title: NewUser
+    NoScoreReason:
+      properties:
+        code:
+          type: string
+          enum:
+          - specialist_institution
+          - not_a_scoring_period
+          - missing_features
+          - no_panel_row
+          title: Code
+        message:
+          type: string
+          title: Message
+      type: object
+      required:
+      - code
+      - message
+      title: NoScoreReason
     NullAnalysis:
       properties:
         file_id:
@@ -4947,6 +5932,62 @@ components:
       - nulls
       - null_pct
       title: NullGroup
+    OperatingPointTest:
+      properties:
+        rows:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Rows
+        events:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Events
+        alerts:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Alerts
+        caught:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Caught
+        precision:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Precision
+          description: fraction between 0 and 1 (0.19 = 19%)
+        recall:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Recall
+          description: fraction between 0 and 1 (0.19 = 19%)
+      type: object
+      title: OperatingPointTest
+    OperatingPointValidation:
+      properties:
+        f2_oof:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: F2 Oof
+          description: F2 of the threshold on the out-of-fold validation predictions
+        oof_rows:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Oof Rows
+        oof_events:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Oof Events
+      type: object
+      title: OperatingPointValidation
     PagedDatasets:
       properties:
         items:
@@ -5112,37 +6153,29 @@ components:
       required:
       - new_password
       title: PasswordReset
-    PeriodInfo:
+    PeriodsResponse:
       properties:
-        period:
-          type: string
-          title: Period
-          description: As in the file (YYYYMM)
-          examples:
-          - '202006'
-        year:
-          type: integer
-          title: Year
-        quarter:
-          type: integer
-          title: Quarter
-          description: 0 when the month is invalid
-        banks:
-          type: integer
-          title: Banks
-          description: Distinct banks, aggregate bucket excluded
-        rows:
-          type: integer
-          title: Rows
-          description: Rows, aggregate bucket excluded
+        run:
+          $ref: '#/components/schemas/RunInfo'
+        source:
+          $ref: '#/components/schemas/Source'
+        notes:
+          items:
+            type: string
+          type: array
+          title: Notes
+        periods:
+          items:
+            $ref: '#/components/schemas/app__modules__bnm_view__presentation__schemas__PeriodInfo'
+          type: array
+          title: Periods
       type: object
       required:
-      - period
-      - year
-      - quarter
-      - banks
-      - rows
-      title: PeriodInfo
+      - run
+      - source
+      - notes
+      - periods
+      title: PeriodsResponse
     PredictionRow:
       properties:
         model_id:
@@ -5159,6 +6192,7 @@ components:
         probability:
           type: number
           title: Probability
+          description: Probability, a fraction between 0 and 1 (not a percent)
         alert:
           type: boolean
           title: Alert
@@ -5658,6 +6692,55 @@ components:
       - processing
       - failed_last_24h
       title: QueueState
+    RegulatoryLevel:
+      properties:
+        rule_id:
+          type: string
+          title: Rule Id
+        indicator:
+          type: string
+          title: Indicator
+          description: Key of `indicators` the level applies to, e.g. total_capital_ratio
+        kind:
+          type: string
+          enum:
+          - minimum
+          - buffer_band
+          title: Kind
+        level:
+          type: number
+          title: Level
+          description: 'FRACTION like `indicators` (0.055 = 5.5%). minimum: the regulatory
+            minimum; buffer_band: the level above which the conservation buffer is
+            met'
+        band_from:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Band From
+          description: 'Fraction. buffer_band: the minimum of the same indicator (the
+            band runs from there to `level`)'
+        source:
+          type: string
+          title: Source
+          description: Regulation and paragraph, or the DRSB1 file label, from the
+            profile file
+        status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+          description: verified | to_verify, as recorded in the profile file
+      type: object
+      required:
+      - rule_id
+      - indicator
+      - kind
+      - level
+      - source
+      title: RegulatoryLevel
+      description: A regulatory level of the quarter's profile, as the profile file
+        states it (fractions, like `indicators`).
     ReportQuarter:
       properties:
         period:
@@ -5723,6 +6806,7 @@ components:
           - type: number
           - type: 'null'
           title: Value
+          description: Input value of the rule, a fraction like `indicators`
         threshold:
           title: Threshold
         threshold_source:
@@ -5931,6 +7015,25 @@ components:
           title: Spearman
       type: object
       title: ScatterStats
+    Seeds:
+      properties:
+        model:
+          type: integer
+          title: Model
+        cv_groups:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Cv Groups
+        bootstrap:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Bootstrap
+      type: object
+      required:
+      - model
+      title: Seeds
     SeriesPoint:
       properties:
         period:
@@ -5941,6 +7044,15 @@ components:
           title: Regime
         indicators:
           $ref: '#/components/schemas/Indicators'
+        minima_profile:
+          type: string
+          title: Minima Profile
+          description: Profile of this quarter's regime, e.g. `bnm_basel3 v1`
+        minima:
+          items:
+            $ref: '#/components/schemas/RegulatoryLevel'
+          type: array
+          title: Minima
         status:
           additionalProperties:
             anyOf:
@@ -5953,6 +7065,8 @@ components:
       - period
       - regime
       - indicators
+      - minima_profile
+      - minima
       - status
       title: SeriesPoint
     SeriesResponse:
@@ -6145,6 +7259,123 @@ components:
       - counts
       - banks
       title: StatusResponse
+    TestMetrics:
+      properties:
+        roc_auc:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Roc Auc
+        pr_auc:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Pr Auc
+        recall_top10:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Recall Top10
+          description: Fraction (0.38 = 38%)
+        precision_top10:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Precision Top10
+          description: Fraction (0.15 = 15%)
+        base_rate:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Base Rate
+          description: Share of events in the test rows, a fraction
+        ci_bank:
+          anyOf:
+          - $ref: '#/components/schemas/CiBank'
+          - type: 'null'
+        n_events:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: N Events
+      type: object
+      title: TestMetrics
+      description: 'Subset of the model card''s test metrics (post-hoc T-7 design:
+        wide intervals, read with `ci_bank`). All rates are fractions
+
+        between 0 and 1 (0.19 = 19%), not percents.'
+    TestMetricsFull:
+      properties:
+        roc_auc:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Roc Auc
+        pr_auc:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Pr Auc
+        base_rate:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Base Rate
+          description: Share of events in the test rows, fraction between 0 and 1
+            (0.19 = 19%)
+        brier:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Brier
+        recall_top10:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Recall Top10
+          description: Share of events in the top 10% of scores, fraction between
+            0 and 1 (0.19 = 19%)
+        precision_top10:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Precision Top10
+          description: Share of the top 10% that are events, fraction between 0 and
+            1 (0.19 = 19%)
+        ci_bank:
+          anyOf:
+          - $ref: '#/components/schemas/CiBank'
+          - type: 'null'
+          description: Bank-cluster bootstrap intervals
+        ci_country:
+          anyOf:
+          - $ref: '#/components/schemas/CiBank'
+          - type: 'null'
+          description: Country-cluster bootstrap intervals
+        n_rows:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: N Rows
+        n_events:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: N Events
+        n_banks:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: N Banks
+        n_countries:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: N Countries
+      type: object
+      title: TestMetricsFull
+      description: Test-period metrics of a model. Ratios and rates are fractions
+        (0.38 = 38%); `ci_*` are 95% bootstrap intervals [low, high].
     TopValue:
       properties:
         value:
@@ -6160,6 +7391,33 @@ components:
       - value
       - count
       title: TopValue
+    TrainingInfo:
+      properties:
+        rows:
+          type: integer
+          title: Rows
+        events:
+          type: integer
+          title: Events
+        start:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Start
+          description: First training period (ISO date)
+        end:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: End
+          description: Last training period (ISO date)
+      type: object
+      required:
+      - rows
+      - events
+      title: TrainingInfo
     UserChange:
       properties:
         role:
@@ -6332,6 +7590,50 @@ components:
       - lo
       - hi
       title: ValueRange
+    app__modules__bnm_view__presentation__schemas__PeriodInfo:
+      properties:
+        period:
+          type: string
+          title: Period
+        regime:
+          type: string
+          title: Regime
+      type: object
+      required:
+      - period
+      - regime
+      title: PeriodInfo
+    app__modules__eba_processing__presentation__schemas__PeriodInfo:
+      properties:
+        period:
+          type: string
+          title: Period
+          description: As in the file (YYYYMM)
+          examples:
+          - '202006'
+        year:
+          type: integer
+          title: Year
+        quarter:
+          type: integer
+          title: Quarter
+          description: 0 when the month is invalid
+        banks:
+          type: integer
+          title: Banks
+          description: Distinct banks, aggregate bucket excluded
+        rows:
+          type: integer
+          title: Rows
+          description: Rows, aggregate bucket excluded
+      type: object
+      required:
+      - period
+      - year
+      - quarter
+      - banks
+      - rows
+      title: PeriodInfo
   securitySchemes:
     HTTPBearer:
       type: http

@@ -6,10 +6,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Path, Query
 
 from app.core.api import problem_responses
+from app.core.api.schemas import Problem
 from app.modules.bnm_view.application.service import BnmView, build_view
 from app.modules.bnm_view.domain.model import PERIOD_PATTERN
 from app.modules.bnm_view.presentation.schemas import (
     BanksResponse,
+    PeriodsResponse,
     QuarterResponse,
     SeriesResponse,
     StatusResponse,
@@ -17,6 +19,11 @@ from app.modules.bnm_view.presentation.schemas import (
 
 TAG = "bnm"
 Period = Annotated[str, Path(pattern=PERIOD_PATTERN, description="Quarter, e.g. 2015Q1")]
+
+
+NO_DATA = {404: {"model": Problem, "content": {"application/problem+json": {}},
+                 "description": "`bnm-no-data`: the run has no data for the requested quarter (show a plain message); "
+                                "`not-found`: unknown bank"}}
 
 
 def get_view() -> BnmView:
@@ -33,8 +40,13 @@ def build_router(guard: list | None = None) -> APIRouter:
     def list_banks(view: BnmView = Depends(get_view)):
         return view.banks()
 
+    @router.get("/periods", response_model=PeriodsResponse, operation_id="list_bnm_periods", summary="Quarters present in the run, newest first",
+                responses=problem_responses(503))
+    def list_periods(view: BnmView = Depends(get_view)):
+        return view.periods()
+
     @router.get("/status", response_model=StatusResponse, operation_id="get_bnm_status", summary="Status of every bank in a quarter",
-                responses=problem_responses(404, 422, 503))
+                responses={**problem_responses(404, 422, 503), **NO_DATA})
     def get_status(profile: Annotated[str, Query(description="legal (BNM regulatory) or npl_eba (sensitivity, non-regulatory)")] = "legal",
                    period: Annotated[str | None, Query(pattern=PERIOD_PATTERN, description="Quarter YYYYQn; default: the latest quarter")] = None,
                    view: BnmView = Depends(get_view)):
@@ -46,7 +58,8 @@ def build_router(guard: list | None = None) -> APIRouter:
         return view.series(bank_id)
 
     @router.get("/banks/{bank_id}/quarters/{period}", response_model=QuarterResponse, operation_id="get_bnm_bank_quarter",
-                summary="Rules and descriptive checks behind one bank-quarter", responses=problem_responses(404, 422, 503))
+                summary="Rules and descriptive checks behind one bank-quarter",
+                responses={**problem_responses(404, 422, 503), **NO_DATA})
     def get_quarter(bank_id: str, period: Period, view: BnmView = Depends(get_view)):
         return view.quarter(bank_id, period)
 
