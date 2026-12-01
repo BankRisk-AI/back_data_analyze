@@ -98,18 +98,12 @@ class Scorer:
     shap_names_out: list[str] | None = None
 
 
-def _select_champion(cur, job: Job):
-    """(model_id, model_card, artifact sha) of the requested champion (message 'model=<id>') or the first one."""
-    cur.execute("SELECT message FROM job WHERE job_id=%s", (job.job_id,))
-    message = cur.fetchone()[0] or ""
-    model_filter = message.split("model=", 1)[1] if "model=" in message else None
-    if model_filter and model_filter.isdigit():
-        cur.execute("""SELECT model_id,model_card,artifact_sha256 FROM ml_model
-                       WHERE model_id=%s AND status='champion'""", (int(model_filter),))
-    else:
-        cur.execute("""SELECT model_id,model_card,artifact_sha256 FROM ml_model
-                       WHERE status='champion' ORDER BY model_id LIMIT 1""")
-    return cur.fetchone()
+def _scorable_models(cur):
+    """(model_id, model_card, artifact sha) of every champion and every evaluation model that is not archived, by model id.
+    (The claim overwrites the job message, so a job cannot name one model: one job rescoring them all is the unit.)"""
+    cur.execute("""SELECT model_id,model_card,artifact_sha256 FROM ml_model
+                   WHERE status='champion' OR (model_card->>'role'='evaluation model' AND status<>'archived') ORDER BY model_id""")
+    return cur.fetchall()
 
 
 def _base_feature_groups(columns: list[str]) -> tuple[dict[str, list[int]], dict[str, int]]:
@@ -238,33 +232,33 @@ def _store_top_share(cur, model_id: int, compliant_rows: list, share: float) -> 
 
 
 def _score(job: Job, progress: ProgressReporter):
-    """Score the champion on the active panel (recipe): select -> load -> replace predictions -> score -> top share."""
-    import yaml
+    """Score every champion and evaluation model on the active panel."""
     with connect(job.schema) as conn, conn.cursor() as cur:
-        champion = _select_champion(cur, job)
-        if not champion:
-            return
-        model_id, card, sha = champion
-        card = card or {}
-        if not card.get("format"):
-            raise ValueError("champion has no fitted model format")
-        share = float(yaml.safe_load(open("config/ml.yaml").read()).get("top_alert_share", 0.10))
-        if card.get("feature_set") == "t7_final":
-            from app.modules.eba_ml.application.score_t7 import score_t7
-            from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
-            score_t7(cur, model_id, card, ArtifactStore().load_model(sha, card["format"]), progress,
-                     UPSERT_PREDICTION, share)
-            return
-        scorer, dataset = _load_scorer(conn, model_id, card, sha)
-        panel_rows = [(r["bank_id"], r["dataset_version"], r["period"]) for r in load_panel(cur).rows]
-        cur.execute("DELETE FROM ml_prediction WHERE model_id=%s", (model_id,))
-        cur.execute("""INSERT INTO audit_log(action,entity,entity_id,detail) VALUES (%s,%s,%s,%s)""",
-                    ("score_panel replace predictions", "ml_model", str(model_id), json.dumps({"deleted": cur.rowcount})))
-        compliant_rows, n_scored, n_breach = _score_rows(cur, scorer, dataset, panel_rows, progress)
-        n_top = _store_top_share(cur, model_id, compliant_rows, share)
-        cur.execute("""INSERT INTO audit_log(action,entity,entity_id,detail) VALUES ('score_panel','ml_model',%s,%s)""",
-                    (str(model_id), json.dumps({"scored": n_scored, "r0_breach": n_breach, "top_10pct_alerts": n_top})))
-        progress("panel scored", 99)
+        for model_id, card, sha in _scorable_models(cur):
+            _score_model(conn, cur, model_id, card or {}, sha, progress)
+
+
+def _score_model(conn, cur, model_id: int, card: dict, sha: str, progress: ProgressReporter):
+    """One model (recipe): load -> replace predictions -> score -> top share."""
+    import yaml
+    if not card.get("format"):
+        raise ValueError("model has no fitted model format")
+    share = float(yaml.safe_load(open("config/ml.yaml").read()).get("top_alert_share", 0.10))
+    if card.get("feature_set") == "t7_final":
+        from app.modules.eba_ml.application.score_t7 import score_t7
+        from app.modules.eba_ml.infrastructure.artifacts import ArtifactStore
+        score_t7(cur, model_id, card, ArtifactStore().load_model(sha, card["format"]), progress, UPSERT_PREDICTION, share)
+        return
+    scorer, dataset = _load_scorer(conn, model_id, card, sha)
+    panel_rows = [(r["bank_id"], r["dataset_version"], r["period"]) for r in load_panel(cur).rows]
+    cur.execute("DELETE FROM ml_prediction WHERE model_id=%s", (model_id,))
+    cur.execute("""INSERT INTO audit_log(action,entity,entity_id,detail) VALUES (%s,%s,%s,%s)""",
+                ("score_panel replace predictions", "ml_model", str(model_id), json.dumps({"deleted": cur.rowcount})))
+    compliant_rows, n_scored, n_breach = _score_rows(cur, scorer, dataset, panel_rows, progress)
+    n_top = _store_top_share(cur, model_id, compliant_rows, share)
+    cur.execute("""INSERT INTO audit_log(action,entity,entity_id,detail) VALUES ('score_panel','ml_model',%s,%s)""",
+                (str(model_id), json.dumps({"scored": n_scored, "r0_breach": n_breach, "top_10pct_alerts": n_top})))
+    progress("panel scored", 99)
 
 
 def register_handlers(registry: JobHandlerRegistry):

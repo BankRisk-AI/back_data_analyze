@@ -1,0 +1,120 @@
+{
+  "design": "T-7 revised design (post-hoc)",
+  "model": "LR",
+  "role": "evaluation model",
+  "model_file": "model.joblib",
+  "model_sha256": "cc04963fc597f1b0ea84d75bfaf9d6fe06aec8917bcb8e7bb24ad1a8c14b4e02",
+  "features": [
+    "total_capital_ratio:rz",
+    "npl_ratio:rank",
+    "npl_ratio:vol",
+    "roe_annualised:raw",
+    "roe_annualised:vol",
+    "sovereign_hhi:raw",
+    "loan_growth_yoy:raw"
+  ],
+  "label_spec": {
+    "kind": "weak",
+    "horizon": 12,
+    "tail": 0.05,
+    "e3": true,
+    "e3_kind": "weak",
+    "exits": true,
+    "drop_scope_changes": true,
+    "name": "weak_12m_e3weak_exits_noscope"
+  },
+  "hyperparameters": {
+    "penalty": "l1",
+    "solver": "liblinear",
+    "C": 0.1
+  },
+  "cv_scores": {
+    "mean_pr_auc": 0.2095961485349353,
+    "pr_auc_by_year": {
+      "2016": 0.29966801535428983,
+      "2017": 0.26008548977298973,
+      "2018": 0.0587002386603318,
+      "2019": 0.2934909627180225,
+      "2020": 0.1360360361690426
+    }
+  },
+  "test_metrics_with_ci": {
+    "roc_auc": 0.7976190476190476,
+    "pr_auc": 0.11237961900732127,
+    "base_rate": 0.03969754253308128,
+    "brier": 0.10519485778162084,
+    "recall_top10": 0.19047619047619047,
+    "precision_top10": 0.07547169811320754,
+    "ci_bank": {
+      "roc_auc": [
+        0.7203665530039575,
+        0.8710368389780154
+      ],
+      "pr_auc": [
+        0.047429034209412836,
+        0.2788947854806388
+      ],
+      "brier": [
+        0.07863390949210057,
+        0.13386733530284975
+      ],
+      "recall_top10": [
+        0.0,
+        0.48049999999999726
+      ],
+      "precision_top10": [
+        0.0,
+        0.2
+      ]
+    },
+    "ci_country": {
+      "roc_auc": [
+        0.6980958103171612,
+        0.895245046923879
+      ],
+      "pr_auc": [
+        0.03883322092073589,
+        0.3823964073628803
+      ],
+      "brier": [
+        0.07343784803182993,
+        0.14621705111322408
+      ],
+      "recall_top10": [
+        0.0,
+        0.6
+      ],
+      "precision_top10": [
+        0.0,
+        0.23914574402939376
+      ]
+    },
+    "n_rows": 529,
+    "n_events": 21,
+    "n_banks": 117,
+    "n_countries": 26
+  },
+  "training": {
+    "rows": 1375,
+    "events": 64
+  },
+  "seeds": {
+    "model": 20261121,
+    "cv_groups": 20261121,
+    "bootstrap": 20261121
+  },
+  "git_head": "fc4ab58c889eceb6a3ca7a7375bd3a221702f847",
+  "config_sha256": {
+    "config/panel.yaml": "0274504a536113154b668b1ab652825e1bf658d360cdb69a129406bb925da60c",
+    "config/bank_crosswalk.yaml": "41e884e1336ef0cf2c13fc0dbc3f177cc0aac0defefe72bf54728ad617d7f530",
+    "config/ml.yaml": "6760b2bb38a5bb387a740069af18c57c439e04fe025c5c19cae7ae2e80a0d8ff",
+    "app/modules/eba_rules/config/module.yaml": "c1078ae97919b070d1018f8cc43b5874436d9d81e62d343c2a08f52ce1810c11",
+    "app/modules/eba_rules/config/profiles/bnm.yaml": "bc4706fd5971c5904838cd52a4fe1502121ce7a9e85eed51bff69804f931c31b",
+    "app/modules/eba_rules/config/profiles/eu_eba_v1.1.yaml": "28a28fa0f89da8435abdb0d6042a69cb2bff421c456926374dd202e0089f7e40",
+    "app/modules/eba_rules/config/regulatory_levels.yaml": "85cdf01f5a0c8ae17ae2abbdc1b1f4e67a10b6ae50023b1afdb3b04cf90cf61e"
+  },
+  "panel_hash": "71b718f15d65862e8565aac134421494950f8d3670429ddc6dfaedb121d09333",
+  "dataset_sha256": "8f87f538daeeee11032d9aaabf55989ee2f8d5f65e0180d86e81a78e9d536598",
+  "source_bundle": "data/ml/T7_final",
+  "note": "evaluation model of the post-hoc T-7 design (selected configuration of this algorithm); not the champion; the pre-specified result stays T3 (thesis-T3-primary-lr)"
+}

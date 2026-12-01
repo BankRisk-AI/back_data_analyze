@@ -8,7 +8,7 @@ from app.core import protected
 from app.core.protected import ProtectedPathError, assert_deletable, assert_writable, is_protected
 
 ROOT = protected.PROJECT_ROOT
-FROZEN = ["data/ml/reference", "data/ml/T7_final", "data/bnm/H4_run",
+FROZEN = ["data/ml/reference", "data/ml/T7_final", "data/ml/T7_eval", "data/bnm/H4_run",
           "app/modules/eba_rules/config/profiles/eu_eba_v1.1.yaml", "eba_prepared", "eba_data"]
 
 
