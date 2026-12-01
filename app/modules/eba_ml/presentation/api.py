@@ -11,6 +11,7 @@ from app.modules.eba_ml.application import service
 from app.core.exceptions import InvalidParameter
 from app.modules.eba_ml.application import bank_scores
 from app.modules.eba_ml.presentation.bank_schemas import BankHistory, BankScores
+from app.modules.eba_ml.presentation.ml_schemas import ExperimentRow, ModelRow
 
 TAG = "ml"
 PageParam = Annotated[int, Query(ge=1)]
@@ -30,7 +31,7 @@ class MLOptions(BaseModel):
     folds: list[int]
     labels: list[str]
     tail_quantiles: list[float]
-    top_alert_share: float
+    top_alert_share: float = Field(description="Share flagged per period, a fraction (0.1 = 10%)")
 
 
 class DatasetRow(BaseModel):
@@ -42,29 +43,13 @@ class DatasetRow(BaseModel):
     status: str
 
 
-class ExperimentRow(BaseModel):
-    model_config = ConfigDict(extra="allow")
-    experiment_id: int
-    dataset_id: int
-    status: str
-
-
-class ModelRow(BaseModel):
-    model_config = ConfigDict(extra="allow")
-    model_id: int
-    experiment_id: int
-    algorithm: str
-    status: str
-    protected: bool
-
-
 class PredictionRow(BaseModel):
     model_config = ConfigDict(extra="allow")
     model_id: int
     bank_id: str
     period_end: Any
     threshold_setting: str
-    probability: float
+    probability: float = Field(description="Probability, a fraction between 0 and 1 (not a percent)")
     alert: bool
 
 

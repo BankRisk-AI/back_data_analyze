@@ -49,9 +49,29 @@ def test_evaluation_model_is_protected_not_champion_and_hashes_match(evaluation,
     assert card["role"] == "evaluation model" and card["design"] == "T-7 final" and card["algorithm"] == algorithm
     assert card["default_alert_mode"] == "top_10pct_per_period" and card["operating_point"] is None
     assert card["dataset_sha256"] == json.loads((BUNDLE / "manifest.json").read_text())["sha256"]
+    assert card["training"] == {"rows": 1375, "events": 64, "start": "2014-12-31", "end": "2020-12-31"}
     assert import_t7_eval(evaluation.conn, EVAL)[algorithm] == model_id                       # idempotent
     with pytest.raises(ProtectedModelError):
         service.archive_model(model_id)
+
+
+def test_refreshing_the_cards_keeps_models_files_and_hashes_and_the_api_returns_the_typed_row(evaluation):
+    from app.main import create_app
+    from app.modules.eba_ml.application.registry_t7_eval import refresh_t7_eval_cards
+    from fastapi.testclient import TestClient
+    evaluation.cur.execute("SELECT model_id,artifact_sha256 FROM ml_model ORDER BY 1")
+    before = evaluation.cur.fetchall()
+    assert refresh_t7_eval_cards(evaluation.conn, EVAL) == evaluation.ids
+    evaluation.cur.execute("SELECT model_id,artifact_sha256 FROM ml_model ORDER BY 1")
+    assert evaluation.cur.fetchall() == before
+    http = TestClient(create_app(schema=evaluation.schema), headers=evaluation.bearer("user"))
+    body = http.get(f"/api/ml/models/{evaluation.ids['LR']}").json()
+    assert set(body) == {"model_id", "experiment_id", "name", "target", "grid", "algorithm", "hyperparameters", "artifact_sha256",
+                         "model_card", "status", "protected", "created_at"}
+    card = body["model_card"]
+    assert card["role"] == "evaluation model" and card["training"]["start"] == "2014-12-31" and card["training"]["end"] == "2020-12-31"
+    assert card["test_metrics"]["ci_bank"]["roc_auc"] and card["default_alert_mode"] == "top_10pct_per_period"
+    assert http.get(f"/api/ml/models/{evaluation.champion_id}").json()["model_card"]["operating_point_name"] == "operating_point_validation_f2"
 
 
 def test_champion_is_unchanged_and_only_one(evaluation):

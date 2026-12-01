@@ -35,9 +35,9 @@ class Wrapped(BaseModel):
 
 class LicenceWithdrawal(BaseModel):
     year: int
-    date: dt.date | None = None        # full ISO date when config/bnm/banks.yaml records it, else null (year only)
-    note: str
-    source: str
+    date: dt.date | None = Field(None, description="Full ISO date from config/bnm/banks.yaml; null when only the year is recorded")
+    note: str = Field(description="Plain-text description of the withdrawal")
+    source_url: str = Field(description="URL of the NBM notice that records the withdrawal")
 
 
 class BankInfo(BaseModel):
@@ -93,12 +93,13 @@ class BankRef(BaseModel):
 
 
 class Indicators(BaseModel):
-    total_capital_ratio: float | None
-    tier1_ratio: float | None
-    cet1_ratio: float | None
-    npl_ratio: float | None
-    leverage_ratio: float | None
-    lcr: float | None
+    """Every ratio is a FRACTION, not a percent: 0.2364 means 23.64%. Multiply by 100 to show a percent."""
+    total_capital_ratio: float | None = Field(description="Fraction of risk-weighted assets (0.2364 = 23.64%)")
+    tier1_ratio: float | None = Field(description="Fraction (0.2364 = 23.64%)")
+    cet1_ratio: float | None = Field(description="Fraction (0.2364 = 23.64%); in the old regime it equals the Tier 1 ratio")
+    npl_ratio: float | None = Field(description="Fraction (0.0872 = 8.72%); BNM classification, not the EBA NPE definition")
+    leverage_ratio: float | None = Field(description="Fraction (0.10 = 10%)")
+    lcr: float | None = Field(description="Fraction: 2.5 means 250%")
     lcr_definition: str | None
 
 
@@ -114,8 +115,8 @@ class RegulatoryLevel(BaseModel):
     rule_id: str
     indicator: str = Field(description="Key of `indicators` the level applies to, e.g. total_capital_ratio")
     kind: Literal["minimum", "buffer_band"]
-    level: float = Field(description="minimum: the regulatory minimum; buffer_band: the level above which the conservation buffer is met")
-    band_from: float | None = Field(None, description="buffer_band: the minimum of the same indicator (the band runs from there to `level`)")
+    level: float = Field(description="FRACTION like `indicators` (0.055 = 5.5%). minimum: the regulatory minimum; buffer_band: the level above which the conservation buffer is met")
+    band_from: float | None = Field(None, description="Fraction. buffer_band: the minimum of the same indicator (the band runs from there to `level`)")
     source: str = Field(description="Regulation and paragraph, or the DRSB1 file label, from the profile file")
     status: str | None = Field(None, description="verified | to_verify, as recorded in the profile file")
 
@@ -148,7 +149,7 @@ class RuleDetail(BaseModel):
     rule_id: str
     family: str | None
     severity: float | None
-    value: float | None
+    value: float | None = Field(description="Input value of the rule, a fraction like `indicators`")
     threshold: Any
     threshold_source: str | None
     threshold_status: str | None
@@ -166,8 +167,8 @@ class DescriptiveCheck(BaseModel):
     group: str
     indicator: str
     source_row: int
-    value: float | None
-    limit: float | None
+    value: float | None = Field(description="Fraction (0.35 = 35%; LCR 2.5 = 250%)")
+    limit: float | None = Field(description="Fraction, same unit as `value`")
     limit_kind: str
     threshold_text: str | None
     breach: bool | None

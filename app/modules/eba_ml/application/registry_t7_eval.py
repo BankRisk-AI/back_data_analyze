@@ -37,6 +37,34 @@ def _registry_card(card: dict, champion_card: dict, folder: Path) -> dict:
     return out
 
 
+def refresh_t7_eval_cards(conn, directory: str | Path) -> dict[str, int]:
+    """Rewrite the registry cards of the registered evaluation models from the champion's current card (database row and artifact
+    folder); the models, their files in data/ml/T7_eval and their predictions are not touched."""
+    directory = Path(directory)
+    ids: dict[str, int] = {}
+    store = ArtifactStore()
+    with conn.cursor() as cur:
+        cur.execute("SELECT model_card FROM ml_model WHERE name=%s", (t7.MODEL_NAME,))
+        champion = cur.fetchone()
+        if not champion:
+            raise RuntimeError(f"{t7.MODEL_NAME} must be registered first")
+        for algorithm, name in ALGORITHMS.items():
+            folder = directory / algorithm.lower()
+            card = verify_eval_folder(folder)
+            cur.execute("SELECT model_id, artifact_sha256 FROM ml_model WHERE name=%s FOR UPDATE", (name,))
+            row = cur.fetchone()
+            if not row:
+                raise RuntimeError(f"{name} is not registered")
+            model_id, sha = row
+            registry_card = _registry_card(card, champion[0], folder)
+            store.update_card(sha, registry_card)
+            cur.execute("UPDATE ml_model SET model_card=%s WHERE model_id=%s", (json.dumps(registry_card), model_id))
+            cur.execute("INSERT INTO audit_log(action,entity,entity_id,detail) VALUES ('update','ml_model',%s,%s)",
+                        (str(model_id), json.dumps({"model_card": "registry card rewritten (training period)", "role": ROLE})))
+            ids[algorithm] = model_id
+    return ids
+
+
 def import_t7_eval(conn, directory: str | Path) -> dict[str, int]:
     """Register LR and RF (status 'validated', protected, not champion). Idempotent: returns {algorithm: model_id}."""
     directory = Path(directory)

@@ -10,6 +10,7 @@ from app.modules.bnm_view.domain.model import (
     H4_RECORD,
     NOTES,
     PROFILES,
+    BnmNoData,
     BnmUnavailable,
     bank_status,
     check_period,
@@ -42,7 +43,7 @@ def _withdrawal(bank: dict) -> dict:
             raise BnmUnavailable(f"config/bnm/banks.yaml: licence_withdrawal.date of {bank['id']} is not an ISO date: {raw!r}") from exc
         if day.year != record["year"]:
             raise BnmUnavailable(f"config/bnm/banks.yaml: licence_withdrawal of {bank['id']}: date {day} does not match year {record['year']}")
-    return {"year": record["year"], "date": day.isoformat() if day else None, "note": record["note"], "source": record["source"]}
+    return {"year": record["year"], "date": day.isoformat() if day else None, "note": record["note"], "source_url": record["source_url"]}
 
 
 def regulatory_levels(profile: dict) -> list[dict]:
@@ -148,7 +149,7 @@ class BnmView:
         names = self._names()
         selected = [r for r in rows if r["quarter"] == period]
         if not selected:
-            raise NotFoundError(f"no BNM status for {period}")
+            raise BnmNoData(f"no BNM status for {period}")
         regime = regime_of(period)
         profile_name, _ = self._rule_index(kind.key, regime)
         banks = [{"id": r["bank"], "name": names[r["bank"]]["name_in_file"], "status": r["status"], "reason": r["reason"],
@@ -204,7 +205,7 @@ class BnmView:
         status_rows = {key: next((r for r in self.files.status_rows(key) if r["bank"] == bank_id and r["quarter"] == period), None)
                        for key in PROFILES}
         if panel is None and status_rows["legal"] is None:
-            raise NotFoundError(f"{bank_id} has no BNM data for {period}")
+            raise BnmNoData(f"{bank_id} has no BNM data for {period}")
         regime = regime_of(period)
         profiles = {}
         for key in PROFILES:

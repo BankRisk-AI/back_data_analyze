@@ -21,8 +21,8 @@ def test_banks_lists_the_registry_and_the_benchmark_apart(view):
     assert [b["id"] for b in body["banks"]] == ["bank_a", "failed", "gone"]
     assert {b["id"]: b["status"] for b in body["banks"]} == {"bank_a": "active", "failed": "failed", "gone": "no_longer_reported"}
     by = {b["id"]: b for b in body["banks"]}
-    assert by["failed"]["licence_withdrawal"] == {"year": 2015, "date": "2015-10-16", "note": "licence withdrawn in 2015 (2014 fraud)",
-                                                "source": "to verify: BNM decision"}
+    assert by["failed"]["licence_withdrawal"] == {"year": 2015, "date": "2015-10-16", "note": "licence withdrawn by the NBM Executive Board (2014 fraud)",
+                                                "source_url": "https://www.bnm.md/en/print/content/withdrawal-licences-banca-de-economii-sa-bc-banca-sociala-sa-and-bc-unibank-sa-and"}
     assert by["gone"]["licence_withdrawal"] is None and by["gone"]["last_reported_quarter"] == "2016Q4"
     assert by["bank_a"]["last_reported_quarter"] is None and "ceased" not in str(body["banks"])
     assert body["benchmark"]["role"] == "sector_total" and "total pe sectorul bancar" not in [b["name"] for b in body["banks"]]
@@ -140,7 +140,7 @@ def test_failed_needs_a_recorded_withdrawal_with_a_source():
     ended = {"last_quarter": "2015Q3"}
     assert bank_status(ended, "2025Q4") == "no_longer_reported"
     assert bank_status({**ended, "licence_withdrawal": {"year": 2015, "note": "x"}}, "2025Q4") == "no_longer_reported"      # no source
-    assert bank_status({**ended, "licence_withdrawal": {"year": 2015, "note": "x", "source": "to verify: BNM decision"}}, "2025Q4") == "failed"
+    assert bank_status({**ended, "licence_withdrawal": {"year": 2015, "note": "x", "source_url": "https://example.test/notice"}}, "2025Q4") == "failed"
     assert bank_status({"last_quarter": "2025Q4"}, "2025Q4") == "active"
 
 
@@ -249,6 +249,21 @@ def test_the_real_run_lists_every_quarter_and_the_real_registry_dates_are_iso_or
     view = BnmView(H4Files(), FakePanel())
     periods = [p["period"] for p in view.periods()["periods"]]
     assert periods == sorted(periods, reverse=True) and len(set(periods)) == len(periods) and periods[0] >= "2025Q1"
-    for b in view.banks()["banks"]:
-        w = b["licence_withdrawal"]
-        assert w is None or w["date"] is None or w["date"].startswith(str(w["year"]))
+    withdrawn = {b["id"]: b["licence_withdrawal"] for b in view.banks()["banks"] if b["licence_withdrawal"]}
+    assert set(withdrawn) == {"banca_economii", "banca_sociala", "unibank"}
+    for w in withdrawn.values():                                                                # config/bnm/banks.yaml: full date, text note, URL
+        assert w["date"] == "2015-10-16" and w["year"] == 2015 and w["note"] == "licence withdrawn by the NBM Executive Board (2014 fraud)"
+        assert w["source_url"].startswith("https://www.bnm.md/en/print/content/withdrawal-licences-banca-de-economii-sa-bc-banca-sociala-sa-and-bc-unibank-sa-and")
+        assert "source" not in w
+
+
+def test_no_data_quarters_raise_the_documented_problem_code(view):
+    from app.modules.bnm_view.domain.model import BnmNoData
+    assert BnmNoData.kind == "bnm-no-data" and BnmNoData.status == 404
+    with pytest.raises(BnmNoData):
+        view.status("legal", "2020Q1")
+    with pytest.raises(BnmNoData):
+        view.quarter("bank_a", "2019Q1")
+    with pytest.raises(NotFoundError) as unknown:
+        view.quarter("nobody", "2018Q3")
+    assert not isinstance(unknown.value, BnmNoData)                                            # unknown bank stays not-found

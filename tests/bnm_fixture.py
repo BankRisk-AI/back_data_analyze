@@ -29,7 +29,8 @@ def build_run(root: Path, run_dir: str = "data/bnm/H4_run", run_date: str | None
     (root / "config/bnm/banks.yaml").write_text(yaml.safe_dump({"jurisdiction": "bnm", "banks": [
         {"id": "bank_a", "lei": LEI_A, "name_in_file": "Bank A S.A.", "first_quarter": "2018Q2", "last_quarter": "2018Q3", "historical_names": []},
         {"id": "failed", "lei": LEI_F, "name_in_file": "Failed Bank S.A.", "first_quarter": "2015Q1", "last_quarter": "2015Q1",
-         "licence_withdrawal": {"year": 2015, "date": "2015-10-16", "note": "licence withdrawn in 2015 (2014 fraud)", "source": "to verify: BNM decision"},
+         "licence_withdrawal": {"year": 2015, "date": "2015-10-16", "note": "licence withdrawn by the NBM Executive Board (2014 fraud)",
+                               "source_url": "https://www.bnm.md/en/print/content/withdrawal-licences-banca-de-economii-sa-bc-banca-sociala-sa-and-bc-unibank-sa-and"},
          "historical_names": []},
         {"id": "gone", "lei": "BNMMD000000000000003", "name_in_file": "Gone Bank S.A.", "first_quarter": "2015Q1", "last_quarter": "2016Q4", "historical_names": []}],
         "benchmark": {"name_in_file": "total pe sectorul bancar", "role": "sector_total"}}, allow_unicode=True), encoding="utf-8")

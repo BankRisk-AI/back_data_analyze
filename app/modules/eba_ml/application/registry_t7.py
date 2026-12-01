@@ -1,7 +1,9 @@
 """Registration of the final T-7 model (data/ml/T7_final, read only) in the eba_ml registry."""
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import platform
 from pathlib import Path
@@ -34,7 +36,16 @@ def verify_bundle(directory: Path) -> tuple[dict, dict, dict]:
     if manifest["sha256"] not in (hashlib.sha256(raw).hexdigest(), hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest()):
         raise RuntimeError("dataset.csv does not match the sha256 of manifest.json")
     manifest["file_sha256"] = hashlib.sha256(raw).hexdigest()
+    manifest["training_period"] = training_period(raw)
     return card, results, manifest
+
+
+def training_period(raw: bytes) -> dict:
+    """First and last period (ISO dates) of the training rows (`split == train`) of dataset.csv."""
+    periods = [r["period"] for r in csv.DictReader(io.StringIO(raw.decode("utf-8"))) if r["split"] == "train"]
+    if not periods:
+        raise RuntimeError("dataset.csv has no training rows")
+    return {"start": min(periods), "end": max(periods)}
 
 
 def load_validation_threshold(path: Path, card: dict) -> dict:
@@ -63,7 +74,7 @@ def _model_card(card: dict, manifest: dict, directory: Path, operating: dict) ->
         "feature_set": FEATURE_SET, "features": card["features"], "label": card["label_spec"]["name"], "label_spec": card["label_spec"],
         "grid": GRID, "hyperparameters": card["hyperparameters"], "seeds": card["seeds"],
         "cv_scores": card["cv_scores"], "test_metrics": card["test_metrics_with_ci"],
-        "training": card["training"], "model_sha256": card["model_sha256"], "dataset_sha256": manifest["sha256"],
+        "training": {**card["training"], **manifest["training_period"]}, "model_sha256": card["model_sha256"], "dataset_sha256": manifest["sha256"],
         "dataset_file_sha256": manifest["file_sha256"],
         "panel_hash": card["panel_hash"], "git_head": card["git_head"], "config_sha256": card["config_sha256"],
         "default_alert_mode": DEFAULT_MODE, "top_alert_share": TOP_SHARE,

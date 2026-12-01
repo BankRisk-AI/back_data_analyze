@@ -15,14 +15,18 @@ def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--dir", required=True, help="data/ml/T7_eval (read only)")
     p.add_argument("--skip-score", action="store_true")
+    p.add_argument("--refresh-card", action="store_true", help="rewrite the registry cards of the registered models (no scoring)")
     a = p.parse_args(argv)
     from app.core.config import get_schema
     from app.core.database import connect
     from app.core.worker import Worker
     from app.modules.eba_ml.application.hooks import queue_score_jobs
-    from app.modules.eba_ml.application.registry_t7_eval import import_t7_eval
+    from app.modules.eba_ml.application.registry_t7_eval import import_t7_eval, refresh_t7_eval_cards
     from app.worker import build_registry
     with connect(get_schema()) as conn:
+        if a.refresh_card:
+            print(json.dumps({"card_refreshed": refresh_t7_eval_cards(conn, a.dir)}))
+            return
         ids = import_t7_eval(conn, a.dir)
     print(json.dumps({"registered": ids}))
     if a.skip_score:

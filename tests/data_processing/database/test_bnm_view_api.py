@@ -60,10 +60,19 @@ def test_a_plain_user_reads_every_route(bnm_db, tmp_path, monkeypatch):
     assert quarter["source"]["name"] == "BNM DRSB1" and quarter["notes"]
 
 
+def test_a_quarter_without_data_is_404_bnm_no_data(bnm_db, tmp_path, monkeypatch):
+    http = client(bnm_db, tmp_path, monkeypatch)
+    for url in ("/api/bnm/status?period=2020Q1", "/api/bnm/banks/bank_a/quarters/2019Q1"):
+        response = http.get(url)
+        assert response.status_code == 404 and response.headers["content-type"].startswith("application/problem+json")
+        assert response.json()["type"] == "bnm-no-data" and response.json()["detail"]
+    assert http.get("/api/bnm/banks/nobody/series").json()["type"] == "not-found"
+
+
 def test_unknown_bank_period_and_profile_are_problem_json(bnm_db, tmp_path, monkeypatch):
     http = client(bnm_db, tmp_path, monkeypatch)
     for url, code, kind in (("/api/bnm/banks/nobody/series", 404, "not-found"), ("/api/bnm/status?profile=x", 422, "invalid-parameter"),
-                            ("/api/bnm/banks/bank_a/quarters/2018-Q3", 422, None), ("/api/bnm/status?period=2020Q1", 404, "not-found")):
+                            ("/api/bnm/banks/bank_a/quarters/2018-Q3", 422, None), ("/api/bnm/status?period=2020Q1", 404, "bnm-no-data")):
         response = http.get(url)
         assert response.status_code == code and response.headers["content-type"].startswith("application/problem+json")
         if kind:

@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from app.core.exceptions import AppError, InvalidParameter
+from app.core.exceptions import AppError, InvalidParameter, NotFoundError
 
 PERIOD_PATTERN = r"^\d{4}Q[1-4]$"
 _PERIOD = re.compile(PERIOD_PATTERN)
@@ -17,6 +17,13 @@ class BnmUnavailable(AppError):
     kind = "bnm-unavailable"
     status = 503
     title = "BNM data unavailable"
+
+
+class BnmNoData(NotFoundError):
+    """The run holds no data for the requested quarter (404 problem+json `bnm-no-data`: the UI shows a plain message, not an error page)."""
+
+    kind = "bnm-no-data"
+    title = "No BNM data for this quarter"
 
 
 @dataclass(frozen=True)
@@ -69,8 +76,8 @@ H4_RECORD = {"kind": "h4_record", "label": "H4 record (thesis result, tag h4-res
 
 
 def bank_status(bank: dict, overall_last_quarter: str) -> str:
-    """failed: a licence withdrawal is recorded with a source; no_longer_reported: the series ends before the last quarter."""
+    """failed: a licence withdrawal is recorded with a source_url; no_longer_reported: the series ends before the last quarter."""
     withdrawal = bank.get("licence_withdrawal") or {}
-    if withdrawal.get("source"):
+    if withdrawal.get("source_url"):
         return FAILED
     return NO_LONGER_REPORTED if str(bank["last_quarter"]) < overall_last_quarter else ACTIVE
