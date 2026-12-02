@@ -4616,16 +4616,16 @@ components:
         rows:
           type: integer
           title: Rows
+          description: Rows of the item and period
         bins:
           items:
-            additionalProperties: true
-            type: object
+            $ref: '#/components/schemas/PublicHistogramBin'
           type: array
           title: Bins
+          description: Empty when there are no rows or every amount is the same
         stats:
-          additionalProperties: true
-          type: object
-          title: Stats
+          $ref: '#/components/schemas/PublicAmountStats'
+      additionalProperties: false
       type: object
       required:
       - version_id
@@ -6776,14 +6776,12 @@ components:
           title: Rows
         columns:
           items:
-            additionalProperties: true
-            type: object
+            $ref: '#/components/schemas/PublicProfileColumn'
           type: array
           title: Columns
         amount:
-          additionalProperties: true
-          type: object
-          title: Amount
+          $ref: '#/components/schemas/PublicAmountStats'
+      additionalProperties: false
       type: object
       required:
       - version_id
@@ -6889,6 +6887,32 @@ components:
       - amount
       - elapsed_ms
       title: ProfileResponse
+    PublicAmountStats:
+      properties:
+        min:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Min
+        max:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Max
+        mean:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Mean
+      additionalProperties: false
+      type: object
+      required:
+      - min
+      - max
+      - mean
+      title: PublicAmountStats
+      description: Statistics of `amount`; all null when the selection is empty or
+        every amount is NULL.
     PublicHealth:
       properties:
         status:
@@ -6901,6 +6925,26 @@ components:
       required:
       - status
       title: PublicHealth
+    PublicHistogramBin:
+      properties:
+        x0:
+          type: number
+          title: X0
+          description: Lower edge of the bin
+        x1:
+          type: number
+          title: X1
+          description: Upper edge of the bin (equal-width bins from min to max)
+        count:
+          type: integer
+          title: Count
+      additionalProperties: false
+      type: object
+      required:
+      - x0
+      - x1
+      - count
+      title: PublicHistogramBin
     PublicPeriod:
       properties:
         version_id:
@@ -6942,6 +6986,51 @@ components:
       - rows_mrk
       - rows_sov
       title: PublicPeriod
+    PublicProfileColumn:
+      properties:
+        name:
+          type: string
+          title: Name
+          description: Column of the public view
+        nulls:
+          type: integer
+          title: Nulls
+          description: Rows of the version where the column is NULL
+        distinct:
+          type: integer
+          title: Distinct
+          description: Distinct non-NULL values of the column in the version
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      - nulls
+      - distinct
+      title: PublicProfileColumn
+    PublicScatterPoint:
+      properties:
+        lei_code:
+          type: string
+          title: Lei Code
+        x:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: X
+          description: Amount of item_x (NULL when the source amount is empty)
+        y:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Y
+          description: Amount of item_y (NULL when the source amount is empty)
+      additionalProperties: false
+      type: object
+      required:
+      - lei_code
+      - x
+      - y
+      title: PublicScatterPoint
     QuarterResponse:
       properties:
         run:
@@ -7217,10 +7306,10 @@ components:
           title: Period
         points:
           items:
-            additionalProperties: true
-            type: object
+            $ref: '#/components/schemas/PublicScatterPoint'
           type: array
           title: Points
+      additionalProperties: false
       type: object
       required:
       - version_id

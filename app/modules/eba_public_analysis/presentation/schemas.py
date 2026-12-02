@@ -1,6 +1,11 @@
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class Strict(BaseModel):
+    """Response models whose shape is fixed by the code: an extra or misspelt field fails validation."""
+    model_config = ConfigDict(extra="forbid")
 
 
 class PublicPeriod(BaseModel):
@@ -26,22 +31,41 @@ class Preview(BaseModel):
     pages: int
 
 
-class Profile(BaseModel):
+class PublicProfileColumn(Strict):
+    name: str = Field(description="Column of the public view")
+    nulls: int = Field(description="Rows of the version where the column is NULL")
+    distinct: int = Field(description="Distinct non-NULL values of the column in the version")
+
+
+class PublicAmountStats(Strict):
+    """Statistics of `amount`; all null when the selection is empty or every amount is NULL."""
+    min: float | None
+    max: float | None
+    mean: float | None
+
+
+class Profile(Strict):
     version_id: int
     dataset: str
     rows: int
-    columns: list[dict[str, Any]]
-    amount: dict[str, Any]
+    columns: list[PublicProfileColumn]
+    amount: PublicAmountStats
 
 
-class Histogram(BaseModel):
+class PublicHistogramBin(Strict):
+    x0: float = Field(description="Lower edge of the bin")
+    x1: float = Field(description="Upper edge of the bin (equal-width bins from min to max)")
+    count: int
+
+
+class Histogram(Strict):
     version_id: int
     dataset: str
     item: str
     period: str
-    rows: int
-    bins: list[dict[str, Any]]
-    stats: dict[str, Any]
+    rows: int = Field(description="Rows of the item and period")
+    bins: list[PublicHistogramBin] = Field(description="Empty when there are no rows or every amount is the same")
+    stats: PublicAmountStats
 
 
 class Aggregate(BaseModel):
@@ -53,13 +77,19 @@ class Aggregate(BaseModel):
     value: float | int | None
 
 
-class Scatter(BaseModel):
+class PublicScatterPoint(Strict):
+    lei_code: str
+    x: float | None = Field(description="Amount of item_x (NULL when the source amount is empty)")
+    y: float | None = Field(description="Amount of item_y (NULL when the source amount is empty)")
+
+
+class Scatter(Strict):
     version_id: int
     dataset: str
     item_x: str
     item_y: str
     period: str
-    points: list[dict[str, Any]]
+    points: list[PublicScatterPoint]
 
 
 class ReportType(BaseModel):
