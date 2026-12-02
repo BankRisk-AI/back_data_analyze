@@ -1,0 +1,22 @@
+unit,bank_id,bank_name,country,period,event_type,score,level_v11,red_v11,xgb_top22,xgb_per_period_22,xgb_per_period_10pct,red_or_pp22,red_or_top22,red_or_pp10pct
+171,171,Bank Polska Kasa Opieki S.A.,PL,2022-06-30,E3,0.156886,amber,no,no,yes,yes,yes,no,yes
+magyar_bankholding,931,MBH bankcsoport,HU,2022-06-30,E3,0.064959,amber,no,no,no,no,no,no,no
+23,23,Raiffeisenbankengruppe OÖ Verbund eGen,AT,2022-12-31,E3,0.201196,amber,no,no,no,no,no,no,no
+49,49,OP Osuuskunta,FI,2022-12-31,E3,0.117752,amber,no,no,no,no,no,no,no
+69,69,Hellenic Bank Public Company Ltd,CY,2022-12-31,E4,0.252673,red,yes,yes,no,yes,yes,yes,yes
+480,480,Banque Internationale à Luxembourg,LU,2022-12-31,E3,0.031482,amber,no,no,no,no,no,no,no
+hsh_hamburg_commercial_bank,102,Hamburg Commercial Bank AG,DE,2022-12-31,E3,0.050522,amber,no,no,no,no,no,no,no
+hypo_real_estate_to_pfandbriefbank,127,Deutsche Pfandbriefbank AG,DE,2022-12-31,E3,0.042122,amber,no,no,no,no,no,no,no
+23,23,Raiffeisenbankengruppe OÖ Verbund eGen,AT,2023-06-30,E3,0.072233,amber,no,no,no,no,no,no,no
+69,69,Hellenic Bank Public Company Ltd,CY,2023-06-30,E4,0.077917,amber,no,no,no,no,no,no,no
+480,480,Banque Internationale à Luxembourg,LU,2023-06-30,E3,0.034179,amber,no,no,no,no,no,no,no
+hsh_hamburg_commercial_bank,102,Hamburg Commercial Bank AG,DE,2023-06-30,E3,0.093155,amber,no,no,no,no,no,no,no
+hypo_real_estate_to_pfandbriefbank,127,Deutsche Pfandbriefbank AG,DE,2023-06-30,E3,0.074931,red,yes,no,no,no,yes,yes,yes
+volksbank_wien,222,VOLKSBANK WIEN AG VB,AT,2023-06-30,E3,0.060486,green,no,no,no,no,no,no,no
+23,23,Raiffeisenbankengruppe OÖ Verbund eGen,AT,2023-12-31,E3,0.08009,amber,no,no,no,no,no,no,no
+72,72,Landesbank Hessen-Thüringen Girozentrale,DE,2023-12-31,E3,0.119203,red,yes,no,no,yes,yes,yes,yes
+hypo_real_estate_to_pfandbriefbank,127,Deutsche Pfandbriefbank AG,DE,2023-12-31,E3,0.216562,red,yes,yes,yes,yes,yes,yes,yes
+volksbank_wien,222,VOLKSBANK WIEN AG VB,AT,2023-12-31,E3,0.075946,green,no,no,no,no,no,no,no
+23,23,Raiffeisenbankengruppe OÖ Verbund eGen,AT,2024-06-30,E3,0.063631,amber,no,no,no,no,no,no,no
+hypo_real_estate_to_pfandbriefbank,127,Deutsche Pfandbriefbank AG,DE,2024-06-30,E3,0.199744,red,yes,no,yes,yes,yes,yes,yes
+volksbank_wien,222,VOLKSBANK WIEN AG VB,AT,2024-06-30,E3,0.12308,red,yes,no,no,yes,yes,yes,yes

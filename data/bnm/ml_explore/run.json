@@ -1,0 +1,122 @@
+{
+  "banks_per_period": {
+    "2015-06-30": 14,
+    "2015-12-31": 11,
+    "2016-06-30": 11,
+    "2016-12-31": 11,
+    "2017-06-30": 11,
+    "2017-12-31": 11,
+    "2018-06-30": 11,
+    "2018-12-31": 11,
+    "2019-06-30": 11,
+    "2019-12-31": 11,
+    "2020-06-30": 11,
+    "2020-12-31": 11,
+    "2021-06-30": 11,
+    "2021-12-31": 11,
+    "2022-06-30": 11,
+    "2022-12-31": 11,
+    "2023-06-30": 11,
+    "2023-12-31": 11,
+    "2024-06-30": 11,
+    "2024-12-31": 11,
+    "2025-06-30": 10,
+    "2025-12-31": 10
+  },
+  "cases_sha256": "8e7a504de37a3336e448ec41a1d141658a59b36fe150f503f6a74c6e26e41688",
+  "design": "docs/design/bnm_ml.md (BNM-ML-0, amended before scoring: sections 4a and 5a)",
+  "drsb1": {
+    "file": "bnm_data/drsb1_all_banks_2015Q1_2025Q4.xlsx",
+    "sha256": "b7389763880a985774ebb2ac5a22dc58701abcd84916ab8598482b917d95aacb"
+  },
+  "eba_bnm_panel_hash": "256e039d0795708f58458296d61e23b034de5bd0995e8a7f5007db68f32d62d2",
+  "git_dirty_files": [
+    "M app/core/protected.py",
+    " M docs/memory/CURRENT.md",
+    " M tests/unit/test_protected_paths.py",
+    "?? config/bnm/ml_cases.yaml",
+    "?? docs/design/bnm_ml.md",
+    "?? docs/design/bnm_ml_files/",
+    "?? docs/memory/sessions/2026-12-02-bnm-ml-0.md",
+    "?? scripts/bnm/ml_explore.py",
+    "?? tests/unit/test_bnm_ml_explore.py"
+  ],
+  "git_head": "f89fbe0d0d4425d2045688d3f0535a0f5b7cacda",
+  "loan_growth_check_vs_eba_bnm": {
+    "cells_compared": 392,
+    "max_abs_diff": 0.0
+  },
+  "model": {
+    "dir": "data/ml/T7_final",
+    "features": [
+      "total_capital_ratio:rz",
+      "npl_ratio:rank",
+      "npl_ratio:vol",
+      "roe_annualised:raw",
+      "roe_annualised:vol",
+      "sovereign_hhi:raw",
+      "loan_growth_yoy:raw"
+    ],
+    "name": "XGB",
+    "sha256": "917803d4c4eedb1023b54c43954a514cd905078c3b02e8d082c4cb52f1dab6dd"
+  },
+  "npl_break": null,
+  "panel_rows": 489,
+  "python": "3.12.3",
+  "script_sha256": "f79eb252a249d6ddd863102e07e42f66ae6c73c32e2a0bb8ccedb6999bb64e07",
+  "semiannual_rows": 243,
+  "sensitivities": {
+    "S1_1.0": {
+      "max_abs_score_change": 0.06433570384979248,
+      "rows_from_alert": 0,
+      "rows_status_changed": 7,
+      "rows_to_alert": 7
+    },
+    "S1_median": {
+      "max_abs_score_change": 0.265669047832489,
+      "rows_from_alert": 5,
+      "rows_status_changed": 9,
+      "rows_to_alert": 4
+    },
+    "S1_p10": {
+      "max_abs_score_change": 0.5792721509933472,
+      "rows_from_alert": 15,
+      "rows_status_changed": 15,
+      "rows_to_alert": 0
+    },
+    "S1_p90": {
+      "max_abs_score_change": 0.06433570384979248,
+      "rows_from_alert": 0,
+      "rows_status_changed": 5,
+      "rows_to_alert": 5
+    },
+    "S2_no_npl_vol_across_2016": {
+      "max_abs_score_change": 0.032929182052612305,
+      "rows_from_alert": 0,
+      "rows_status_changed": 1,
+      "rows_to_alert": 1
+    },
+    "S3_no_roe": {
+      "max_abs_score_change": 0.7128534317016602,
+      "rows_from_alert": 29,
+      "rows_status_changed": 31,
+      "rows_to_alert": 2
+    }
+  },
+  "sovereign_1.0_note": "assumption, not data: Moldovan banks assumed to hold almost only Moldovan government securities",
+  "sovereign_hhi": "missing for every row (no BNM source)",
+  "sovereign_sensitivity_values": {
+    "S1_1.0": 1.0,
+    "S1_median": 0.43200073805631356,
+    "S1_p10": 0.15182009392422322,
+    "S1_p90": 0.8132687037580553
+  },
+  "status": "experimental: EU model, not validated on Moldova; descriptive, no performance metric",
+  "threshold": {
+    "file": "data/ml/current/T7/validation_threshold.json",
+    "file_sha256": "f66f9c1c9f9c6c7dc12c59427bb12b3dc5d9e729f587a33ba2a5ccbd9be9e570",
+    "nominal": 0.17282,
+    "source": "F2-optimal threshold (beta=2) on the pooled out-of-fold validation predictions 2016-2020 of the T-7 model (card operating_point_validation_f2); the test rows play no part in it",
+    "value": 0.17282040417194366
+  }
+}

@@ -1,0 +1,23 @@
+# BNM-ML reference cases (docs/design/bnm_ml.md section 4 and 4a, amended 2026-12-02 before scoring).
+# A bank is "under a regime" in a semiannual period when start <= period end <= end (end null = open).
+# Every case has a BNM page as source; dates were checked against the verbatim page text on 2026-12-02.
+# `rows_before_start` and the label are computed by scripts/bnm/ml_explore.py; nothing is hard-coded here.
+cases:
+  - {id: banca_economii_licence, bank: banca_economii, regime: licence_withdrawal, start: 2015-10-16, end: null,
+     source_url: "https://www.bnm.md/en/content/withdrawal-licences-banca-de-economii-sa-bc-banca-sociala-sa-and-bc-unibank-sa-and"}
+  - {id: banca_sociala_licence, bank: banca_sociala, regime: licence_withdrawal, start: 2015-10-16, end: null,
+     source_url: "https://www.bnm.md/en/content/withdrawal-licences-banca-de-economii-sa-bc-banca-sociala-sa-and-bc-unibank-sa-and"}
+  - {id: unibank_licence, bank: unibank, regime: licence_withdrawal, start: 2015-10-16, end: null,
+     source_url: "https://www.bnm.md/en/content/withdrawal-licences-banca-de-economii-sa-bc-banca-sociala-sa-and-bc-unibank-sa-and"}
+  - {id: maib_special_supervision, bank: maib, regime: special_then_intensive_supervision, start: 2015-06-11, end: 2019-04-04,
+     markers: {intensive_supervision_from: 2016-10-04},
+     source_url: "https://www.bnm.md/ro/content/banca-nationala-ridicat-regimul-de-supraveghere-intensiva-bc-moldova-agroindbank-sa"}
+  - {id: victoriabank_special_supervision, bank: victoriabank, regime: special_then_intensive_supervision, start: 2015-06-11, end: 2018-08-22,
+     markers: {intensive_supervision_from: 2016-10-04},
+     source_url: "https://bnm.md/ro/content/banca-nationala-ridicat-regimul-de-supraveghere-intensiva-bc-victoriabanksa"}
+  - {id: moldindconbank_supervision_and_early_intervention, bank: moldindconbank, regime: special_supervision_then_early_intervention,
+     start: 2015-06-11, end: 2020-02-10, markers: {early_intervention_from: 2016-10-20},
+     source_url: "https://www.bnm.md/ro/content/raport-anual-2015"}
+  - {id: energbank_early_intervention, bank: energbank, regime: early_intervention, start: 2019-01-11, end: 2023-01-20,
+     source_url: "https://www.bnm.md/ro/content/banca-nationala-ridicat-regimul-de-interventie-timpurie-bc-energbank-sa"}
+# Excluded (docs/design/bnm_ml.md section 4): Banca de Finante si Comert (not in the DRSB1 export), BCR Chisinau (merger, not distress).

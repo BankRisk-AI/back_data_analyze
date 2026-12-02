@@ -114,6 +114,45 @@ dc --profile tools stop files            # switch it off again
 
 It shows `eba_storage`, `data/ml`, `data/bnm` and `bnm_data`, all mounted read-only, and the user cannot create, modify, rename or delete.
 
+## LAN access
+
+Other devices on the same Wi-Fi or hotspot can open the app at `http://SERVER_IP:8080`. Only the frontend is published to the LAN; postgres (5433),
+the file browser (8081), api and worker stay on loopback or unpublished. The frontend calls `/api/` with relative URLs and nginx passes `Host`, so no
+CORS or cookie change is needed (cookies are `samesite=lax`, `EBA_COOKIE_SECURE=false`, plain http works).
+
+**Warnings.** Traffic is plain HTTP: on a shared network passwords and session cookies can be read by others. There is no login rate limiting yet
+(SEC-03). Docker-published ports bypass `ufw` INPUT rules, so `ufw deny 8080` does not protect the port: use the DOCKER-USER rule below. Use a network
+you trust, never forward the port on the router.
+
+```bash
+# a. validate
+docker compose --env-file .env.docker -f deploy/docker-compose.yml config --quiet
+# b. recreate only the frontend with LAN binding (or set FRONTEND_BIND=0.0.0.0 in .env.docker)
+FRONTEND_BIND=0.0.0.0 docker compose --env-file .env.docker -f deploy/docker-compose.yml up -d --no-deps frontend
+# c. check: the frontend must show 0.0.0.0:8080; 5433 and 8081 must still show 127.0.0.1
+docker compose --env-file .env.docker -f deploy/docker-compose.yml port frontend 8080
+ss -tlnp | grep -E ':(8080|5433|8081)\b'
+# d. server IP (the address on the Wi-Fi interface, e.g. 192.168.x.y)
+hostname -I          # or: ip -4 addr show
+```
+
+**e. Firewall (restrict to the LAN subnet).** `<SUBNET>` is the network of the Wi-Fi address from `ip -4 addr show` (e.g. `192.168.1.23/24` -> `192.168.1.0`;
+a phone hotspot is often `192.168.43.0/24` or `172.20.10.0/28`: use the prefix shown). `--ctorigdstport` matches the published port before Docker's NAT:
+
+```bash
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 8080 ! -s <SUBNET>/24 -j DROP
+sudo iptables -L DOCKER-USER -n -v --line-numbers          # list (note the rule number)
+sudo iptables -D DOCKER-USER <number>                      # remove
+```
+
+The rule is not persistent: it is lost at reboot unless saved (`sudo apt install iptables-persistent`, then `sudo netfilter-persistent save`). Docker may
+recreate the DOCKER-USER chain empty after a Docker restart or reboot, so check the list again.
+
+**f. Test from another device.** Open `http://SERVER_IP:8080`; `http://SERVER_IP:8080/api/health` must answer ok; log in and open a bank page; do not
+start anything destructive. Negative check: `SERVER_IP:5433` and `SERVER_IP:8081` must refuse the connection.
+
+**g. Back to local only.** Run b again without `FRONTEND_BIND` (and remove it from `.env.docker` if you set it there); remove the iptables rule (e).
+
 ## Going back to the host setup
 
 The host databases and files were only read, never changed. To use the host setup again: `dc stop` (or `dc down`) and start the application
