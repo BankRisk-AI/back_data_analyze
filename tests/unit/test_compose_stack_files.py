@@ -26,7 +26,8 @@ def test_images_are_pinned_and_only_loopback_ports_are_published():
     assert re.fullmatch(r"filebrowser/filebrowser:v\d+\.\d+\.\d+", SERVICES["files"]["image"])
     published = {n: s["ports"] for n, s in SERVICES.items() if s.get("ports")}
     assert set(published) == {"postgres", "frontend", "files"}                      # api and worker have no public port
-    assert all(p.startswith("127.0.0.1:") for ports in published.values() for p in ports)
+    assert all(p.startswith("127.0.0.1:") for n, ports in published.items() if n != "frontend" for p in ports)
+    assert SERVICES["frontend"]["ports"] == ["${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_PORT:-8080}:8080"]   # default loopback, LAN opt-in
     assert SERVICES["postgres"]["ports"][0].endswith(":5432") and "5433" in SERVICES["postgres"]["ports"][0]
     assert SERVICES["frontend"]["ports"][0].endswith(":8080") and "8081" in SERVICES["files"]["ports"][0]
 
@@ -40,7 +41,8 @@ def test_no_secret_value_is_in_the_compose_file_or_the_env_example():
     for line in example.splitlines():
         if line and not line.startswith("#"):
             name, _, value = line.partition("=")
-            assert value == "" and re.fullmatch(r"[A-Z_]+", name), line             # names only
+            assert re.fullmatch(r"[A-Z_]+", name), line
+            assert value == ("127.0.0.1" if name == "FRONTEND_BIND" else ""), line   # names only; the one non-secret default is loopback
     assert ".env.docker" in (ROOT / ".gitignore").read_text(encoding="utf-8").split()
 
 
@@ -52,7 +54,7 @@ def test_data_folders_are_mounted_read_only_and_the_volume_is_shared_by_api_and_
         assert mounts["/data/storage"]["source"] == "eba_storage" and not mounts["/data/storage"].get("read_only")
     for m in SERVICES["files"]["volumes"]:
         assert m["read_only"] is True
-    assert SERVICES["worker"]["healthcheck"] == {"disable": True} and "healthcheck" not in SERVICES["api"]      # api: the image HEALTHCHECK
+    assert SERVICES["worker"]["healthcheck"] == {"test": ["NONE"]} and "healthcheck" not in SERVICES["api"]      # api: the image HEALTHCHECK
 
 
 def test_api_and_worker_use_the_least_privilege_roles():
