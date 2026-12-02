@@ -1,5 +1,5 @@
 """Paths the application and the scripts never delete or write into, whoever asks (even an admin): the reference model, the T-7
-final run and its evaluation models, the frozen H4 record, the frozen v1.1 rule profile, the raw source files. Every code path that removes a file calls
+final run and its evaluation models, the frozen H4 record, the BNM-ML-1 run, the frozen v1.1 rule profile, the raw source files. Every code path that removes a file calls
 `assert_deletable`, every one that writes an output to a caller-chosen path calls `assert_writable` first.
 
 Paths are compared after resolution, so `..` segments and symbolic links (also in a parent that does not exist yet) cannot be used
@@ -14,6 +14,7 @@ PROTECTED = (
     PROJECT_ROOT / "data" / "ml" / "T7_final",
     PROJECT_ROOT / "data" / "ml" / "T7_eval",
     PROJECT_ROOT / "data" / "bnm" / "H4_run",
+    PROJECT_ROOT / "data" / "bnm" / "ml_explore",          # BNM-ML-1 exploratory run (written once by scripts/bnm/ml_explore.py)
     PROJECT_ROOT / "app" / "modules" / "eba_rules" / "config" / "profiles" / "eu_eba_v1.1.yaml",
     PROJECT_ROOT / "eba_data",
     PROJECT_ROOT / "eba_prepared",
