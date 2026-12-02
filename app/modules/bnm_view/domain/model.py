@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from app.core.exceptions import AppError, InvalidParameter, NotFoundError
 
 PERIOD_PATTERN = r"^\d{4}Q[1-4]$"
+ML_EXPLORE_LABEL = "experimental, EU model, not validated on Moldova"       # shown next to every exploratory score (BNM-ML)
 _PERIOD = re.compile(PERIOD_PATTERN)
 OLD_REGIME_LAST = "2018Q2"            # up to 2018Q2 the old BNM capital definition, from 2018Q3 Basel III (decision 109/2018)
 
